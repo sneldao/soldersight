@@ -22,5 +22,6 @@
     "basis": "token usage returned by endpoint multiplied by Nebius catalog list prices ($0.30/M input, $0.90/M output); not an independently reconciled invoice"
   },
   "privacy_note": "seed images were uploaded to Nebius Token Factory for this approved smoke run; no API key or credential is stored in this file",
-  "interpretation_note": "low-detail smoke sample only; not a full-corpus benchmark result or production validation"
+  "interpretation_note": "low-detail smoke sample only; not a full-corpus benchmark result or production validation",
+  "label_revision_note": "predictions were later regraded unchanged against u1-printsight-seed-v0.2-audited labels; see results/audit_sheets/AUDIT_REVIEW.md. The original smoke metrics are superseded by the regraded smoke report and full 61-task pilot report."
 }

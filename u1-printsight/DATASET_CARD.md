@@ -1,8 +1,8 @@
 # U1 PrintSight seed dataset card
 
-Version: `u1-printsight-seed-v0.1`
+Version: `u1-printsight-seed-v0.2-audited`
 Created: 2026-12-14
-Status: **expanded pilot seed, not the final benchmark**
+Status: **expanded pilot seed after first audit revision, not the final benchmark**
 
 ## Summary
 
@@ -11,8 +11,8 @@ Status: **expanded pilot seed, not the final benchmark**
 | Class | Tasks | Severity/action mapping |
 | --- | ---: | --- |
 | none | 34 | none / continue |
-| spaghetti | 19 | print-kill / pause recommended |
-| stringing | 4 | recoverable / pause recommended |
+| spaghetti | 23 | print-kill / pause recommended |
+| stringing | 0 | vocabulary-only; no scored examples in this seed |
 | underextrusion | 4 | recoverable / inspect |
 
 Camera/printer source:
@@ -22,9 +22,9 @@ Camera/printer source:
 | Snapmaker U1 chamber-camera frames from Alex Ultra | 22 | CC BY 4.0 | U1 visual-domain pilot |
 | SKZ platform-camera frames redistributed through the Alex-Ultra collection | 39 | CC BY-SA 4.0 | licensed defect-diversity seed |
 
-The U1 subset contains 18 clean negatives and 4 loose-filament/stringing examples. The SKZ subset contains 16 clean negatives, 19 spaghetti examples, and 4 underextrusion examples.
+The U1 subset contains 18 clean negatives and 4 spaghetti/print-kill frames from one loose-filament event. The SKZ subset contains 16 clean negatives, 19 spaghetti examples, and 4 underextrusion examples.
 
-Five tasks are `frame_pair` tasks with an earlier frame from the same SKZ print profile as a visual reference. The remaining 56 are single-frame tasks. No telemetry beyond printer type is currently available; missing telemetry is explicitly null.
+Five tasks are `frame_pair` tasks with an earlier frame from the same SKZ print profile as a visual reference. Those earlier frames are failure-progression references, not clean templates; several already contain loose or disordered material. The remaining 56 are single-frame tasks. No telemetry beyond printer type is currently available; missing telemetry is explicitly null.
 
 The image payload is approximately 18 MiB across 65 images because reference images are stored in addition to the 61 primary task images.
 
@@ -51,15 +51,17 @@ Upstream rows, files, hashes, original labels, review status, license, and attri
 
 ## Labeling process and limitations
 
-Labels are **agent-assisted pilot labels**, not expert-confirmed truth:
+Labels are **agent-assisted pilot labels**, not expert-confirmed truth. The first documented audit pass is in [`results/audit_sheets/AUDIT_REVIEW.md`](results/audit_sheets/AUDIT_REVIEW.md); independent human/expert confirmation remains desirable.
 
 - SKZ defect labels originate as upstream object-detection annotations. This benchmark converts them to frame-level defect/severity/action labels. That conversion is a benchmark judgment and can be wrong.
 - SKZ rows labelled `no_annotated_failure` are not automatically healthy. Scored negatives were preferentially drawn from groups with no upstream failure annotations or rows with upstream no-visible-failure spotchecks, then visually reviewed in contact sheets.
 - Some `no_annotated_failure` rows in groups that later contain failures show visible loose material or otherwise ambiguous states. Those rows were not used as scored clean negatives; a small number are used only as reference frames where explicitly documented.
 - U1 legacy labels are unverified in the upstream dataset. The included U1 labels come from agent-assisted visual pilot review for this benchmark. They are not expert human confirmation.
-- The four U1 loose-filament frames come from the same physical event. They are labelled `stringing` rather than `spaghetti` because the object remains coherent; they are not independent physical events.
+- The four U1 loose-filament frames come from the same physical event and are not independent physical events. First-pass pilot review incorrectly treated them as recoverable stringing because the object remained upright; the 2026-12-14 audit reclassified them as `spaghetti/print_kill` because the frames show extensive uncontrolled loops/webbing and missing deposition.
+- `stringing` remains in the output vocabulary, but this seed has **zero scored cosmetic-stringing examples**. Do not claim stringing recognition coverage until examples are added.
 - Two pilot underextrusion rows whose frames appeared smooth on visual review were removed from this version. A `poor_first_layer` upstream candidate was also excluded because the visible frame did not support the defect label. This is evidence of upstream label noise, not proof that the removed print jobs were healthy.
-- Some normal prints have complex support-like, lattice, or organic geometry. They are included intentionally as hard negatives, but final human audit is still required before public benchmark claims.
+- The four retained underextrusion rows show porous, sparse, pitted, or incomplete extrusion, but they remain difficult frame-level conversions because some images contain multiple print regions or priming geometry.
+- Some normal prints have complex support-like, lattice, or organic geometry. They are included intentionally as hard negatives, but final independent human/expert audit is still recommended before strong public benchmark claims.
 - Other negatives are comparatively easy: early-print frames, nearly empty plates, priming lines, skirts, or small objects. Do not interpret clean-negative accuracy as proof of robust recognition of complex healthy geometry.
 - Several U1 print sequences contain multiple frames from the same print. Group leakage is visible through `group_id`; do not treat rows as independent physical events.
 

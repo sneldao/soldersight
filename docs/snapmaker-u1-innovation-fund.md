@@ -78,7 +78,7 @@ These are methods, not a finished U1 product. The new contribution must be expli
 6. U1 validation protocol for stock firmware, chamber camera, and Moonraker-compatible telemetry.
 7. Documentation and examples that let other monitoring tools be evaluated.
 
-Because the core builds on prior SolderSight work, the originality field must be **Derivative / Improvement**, not “Original New Idea.” Misrepresenting this would create exactly the kind of originality dispute Phase 1 attracted.
+Because the core builds on prior SolderSight work, the originality field must be **Improvement / optimization based on an existing project**, not “Original New Idea.” Misrepresenting this would create exactly the kind of originality dispute Phase 1 attracted.
 
 ## 5. Non-goals
 
@@ -159,7 +159,9 @@ Minimum credible baseline set:
 
 Each result must report accuracy, false-alarm rate on clean inputs, missed print-kill rate, cost, latency, and confidence behavior. Small-sample uncertainty must be visible rather than hidden.
 
-**First smoke evidence, Dec 14:** `nvidia/Nemotron-3.5-Super-VL` through Nebius Token Factory completed all 20 stratified smoke tasks at low image detail with no API/parse failures. On that matched sample it reached exact accuracy 0.550, defect-type accuracy 0.600, action accuracy 0.750, false alarm 0/8, missed defect 4/12, mean latency 4.327 s, and estimated list-price cost **$0.035811 total**. It beat constant/image-diff floors on detection, but the failure modes are important: U1 loose-filament/stringing cases were overcalled as print-kill spaghetti and underextrusion was missed or renamed. This validates the harness plumbing and demonstrates the value of deterministic error analysis; it is **not** a full-corpus benchmark claim or evidence that the model is production-ready.
+**Pilot vision evidence, Dec 14:** after the first label audit, `nvidia/Nemotron-3.5-Super-VL` and `zai-org/GLM-5.3-Flash` each completed all 61 low-detail pilot tasks through Nebius Token Factory with no API/parse failures. Nemotron reached exact accuracy 0.836, false alarm 1/34, missed defect 5/27, mean latency 4.839 s, and estimated list-price cost **$0.109970**. GLM reached exact accuracy 0.754, false alarm 6/34, missed defect 1/27, mean latency 13.697 s, and estimated cost **$0.059050**. The comparison exposes a useful operating tradeoff — conservative precision versus sensitive but noisy detection — rather than a single winner. Nemotron named underextrusion correctly in 0/4 cases; GLM named it in 2/4 but often under-escalated print-kill severity. Both reached 0.955 exact accuracy on the U1 slice, but that slice is mostly clean negatives and all four positives are one physical event, so it is **not** broad U1 validation or production-readiness evidence.
+
+The earlier 20-task Nemotron smoke run is now mainly label-audit evidence: regrading the unchanged predictions after correcting four U1 loose-filament rows changed exact accuracy from 0.550 to 0.700. That improvement came from fixing benchmark truth, not from improving the model.
 
 ## 7. Dataset and licensing strategy
 
@@ -170,7 +172,7 @@ Dataset quality and licensing are the highest-risk part of the build.
 - CC-BY-4.0 Snapmaker U1 chamber-camera frames — visually U1-specific, but legacy/unverified upstream and therefore only usable after explicit review/disclosure;
 - CC-BY-SA-4.0 SKZ platform-camera frames with upstream defect annotations — not U1-domain, but licensed and useful for spaghetti/underextrusion/negative diversity.
 
-The current package builds a **61-task pilot seed across 42 source groups** by targeted download (~18 MiB, not a dataset-archive bulk download), preserves hashes/provenance/licenses, and labels the remaining uncertainty honestly in `u1-printsight/DATASET_CARD.md`. This passes the initial licensing gate and the minimum scale gate for a carefully documented pilot. It is still not audited enough or domain-diverse enough for final benchmark claims.
+The current package builds a **61-task pilot seed across 42 source groups** by targeted download (~18 MiB, not a dataset-archive bulk download), preserves hashes/provenance/licenses, and labels the remaining uncertainty honestly in `u1-printsight/DATASET_CARD.md`. This passes the initial licensing gate and the minimum scale gate for a carefully documented pilot. A first agent-assisted audit pass is complete and corrected four U1 loose-filament rows to print-kill spaghetti, but independent expert review, cosmetic-stringing coverage, and defect/domain diversification are still missing.
 
 Backup/expansion sources:
 
@@ -186,12 +188,12 @@ Acceptance gates:
 1. Every image has a traceable source and license or explicit permission.
 2. Clean/okay cases are included, not just obvious catastrophic failures.
 3. At least one print-kill class and one subtle/cosmetic class are included.
-4. The final seed corpus is stratified and small enough to audit — target **150–300 tasks** if label quality can be maintained; treat **60+ carefully documented tasks** as the minimum credible public benchmark. The current 61-task seed meets that scale minimum but still needs audit and defect/domain diversification.
+4. The final seed corpus is stratified and small enough to audit — target **150–300 tasks** if label quality can be maintained; treat **60+ carefully documented tasks** as the minimum credible public benchmark. The current 61-task seed meets that scale minimum and has one documented audit pass, but still needs defect/domain diversification and ideally independent expert review.
 5. Redistribution is separate from download scripts; do not commit assets the license does not permit us to redistribute. CC-BY-SA assets and derived annotations must retain ShareAlike notices rather than being absorbed into the repo's eventual code license.
 6. Dataset cards name viewpoint, printer type, lighting, capture geometry, labeling method, label provenance, group leakage risks, and known domain mismatch with the U1 chamber camera.
 7. U1 legacy/unverified frames cannot become scored truth merely because the upstream dataset calls them healthy; each inclusion needs explicit review status and limitation language.
 
-The initial licensing gate and 60-task minimum scale gate are now passed at pilot scale. The remaining Dec 16 gate is auditability and diversity: either improve human review, reference/negative coverage, and defect breadth, or narrow the public claims to the working pilot rather than inflating it.
+The initial licensing gate and 60-task minimum scale gate are now passed at pilot scale. The remaining Dec 16 gate is diversity and independent auditability: either improve reference/negative coverage, cosmetic/subtle defect breadth, and independent review, or narrow the public claims to the working pilot rather than inflating it.
 
 ## 8. U1 Hardware Sponsorship justification
 
@@ -225,12 +227,12 @@ Today is Dec 14 UTC. This schedule assumes the owner can put real time into the 
 
 | Date | Deliverable |
 | --- | --- |
-| Dec 14 | **Done:** package boundary created; schema/validator/grader/selftest implemented; constant and image-diff baselines running with cost/latency fields; 61-task licensed real-image pilot seed across 42 groups built with provenance, attribution, label-noise notes, and five reference pairs; integration contract, draft cover/evidence sheet, audit sheets, and optional paid-API vision runner added. Owner approved MIT for original software/docs with per-row CC data notices. Forum check completed: no existing browser session; signup starts with email-only continue/verification, while login supports password, one-time email code, Discourse ID, or passkey. Owner-approved 20-task Nebius/Nemotron vision smoke completed successfully and the exposed temporary API key was revoked afterward. **Still open:** owner must complete/verify the forum account before posting. |
-| Dec 15 | Human/owner review of pilot labels using `u1-printsight/results/audit_sheets/`, especially U1 negatives, the single U1 stringing event, and CC-BY-SA handling. Expand reference pairs and hard negatives only where visual evidence is defensible. |
-| Dec 16 | **Audit/diversity gate.** The 60-task scale minimum is already met. Improve auditability, defect breadth, and reference/negative coverage; do not expand toward 150+ if that would reintroduce frame-level label noise. Freeze task schema and label vocabulary. |
-| Dec 17 | Human/owner audit pass on the expanded seed; visual evidence review; small vision-runner smoke test only if API cost/upload is approved. |
+| Dec 14 | **Done:** package boundary created; schema/validator/grader/selftest implemented; constant and image-diff baselines running with cost/latency fields; 61-task licensed real-image pilot seed across 42 groups built with provenance, attribution, label-noise notes, and five reference pairs; integration contract, draft cover/evidence sheet, audit sheets, and optional paid-API vision runner added. Owner approved MIT for original software/docs with per-row CC data notices. Forum check completed: no existing browser session; signup starts with email-only continue/verification, while login supports password, one-time email code, Discourse ID, or passkey. Owner-approved 20-task Nebius/Nemotron vision smoke completed successfully and the exposed temporary API key was revoked afterward. Later the same day, the owner completed forum login; the GitHub project URL rendered a preview card in a discarded draft; the first label-audit pass corrected four U1 rows; full 61-task Nemotron and GLM comparison runs completed with combined estimated list-price cost $0.16902; the fresh temporary Nebius key was revoked afterward and the local temporary key file/vision environment were removed. **Still open:** independent/expert label review, final submission username/details, and final posting decision. |
+| Dec 15 | Independent owner/expert spotcheck of pilot labels using `u1-printsight/results/audit_sheets/`, especially complex U1 negatives, sparse/priming hard negatives, underextrusion frame conversion, and CC-BY-SA handling. Expand reference pairs, cosmetic stringing, and hard negatives only where visual evidence and licensing are defensible. |
+| Dec 16 | **Audit/diversity gate.** The 60-task scale minimum is already met. Improve defect breadth and reference/negative coverage; do not expand toward 150+ if that would reintroduce frame-level label noise. Freeze task schema and label vocabulary. |
+| Dec 17 | Visual evidence review, failure-example selection, cover-image finalization, and label-policy freeze. No additional paid vision run without explicit owner approval. |
 | Dec 18 | Reference-arm analysis, per-modality/per-source interpretation, integration examples, and explicit negative-result analysis where references are absent or contaminated. |
-| Dec 19 | Vision-model baseline results on a small stratified slice if owner approves API cost; cost/latency capture. **Reproducibility gate:** another person must be able to run the grader without private state. |
+| Dec 19 | **Reproducibility gate:** another person must be able to run the grader, seed validation, baselines, and report generation without private state. Paid vision rows are frozen evidence, not something every reproducer must rerun. |
 | Dec 20 | Reference/telemetry ablations where data permits; integration examples for monitoring tools. |
 | Dec 21 | README, user guide, dataset card, validation protocol, limitations, screenshots/figures. Submission copy updated with real metrics only. **Initial forum post target** once the minimum benchmark is reproducible. |
 | Dec 22 | **Latest safe posting date.** Fix link/account problems, answer questions, and add one concise evidence reply. No scope expansion. |
@@ -288,7 +290,8 @@ Fallback is Clawdy's print pipeline, documented in the separate Clawdy repositor
 ## 13. Decisions still open
 
 - Final project name: **U1 PrintSight Eval** is available in the visible submission titles as of Dec 14, but recheck before posting.
-- Exact project URL: default is the existing public repo deep-linked to `u1-printsight/` once the package is pushed; use the repo root only if the package boundary slips.
+- Exact project URL: `https://github.com/sneldao/soldersight/tree/main/u1-printsight` is public and rendered a GitHub preview card in a discarded forum draft; final server-side posting acceptance is still untested because no post was submitted.
+- Final public-display username and whether the owner wants any final manual/expert label spotcheck before posting.
 - Corpus redistribution default: small curated images and provenance live in-repo with per-row licenses/attribution; bulky or uncertain sources stay behind download scripts.
-- Whether the owner approves a larger/full-corpus vision run or additional low-cost/high-detail comparison models; the only completed vision evidence so far is the approved 20-task low-detail Nemotron smoke.
+- Whether to approve any additional high-detail or third-model comparison run; the current evidence is low-detail Nemotron plus GLM on the 61-task pilot and is sufficient for the initial submission if cost/time need to be conserved.
 - Whether to approach U1 Guardian/U1 Doctor/PrintGuard authors after posting to offer the harness as a complement.

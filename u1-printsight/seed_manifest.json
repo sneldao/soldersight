@@ -1,9 +1,9 @@
 {
-  "name": "u1-printsight-seed-v0.1",
+  "name": "u1-printsight-seed-v0.2-audited",
   "created_utc": "2026-12-14",
   "upstream_dataset": "Alex-Ultra/3d-cli-print-monitoring-frames",
   "upstream_revision": "4e51f01634fd54ff2a70c9d4158d6e461da83eff",
-  "selection_note": "Agent-assisted 61-task pilot seed. U1 rows are direct chamber-camera frames; SKZ rows are licensed platform-camera frames used for defect diversity and reference-pair pilots. Rows whose upstream defect labels were not visibly supported were removed or not selected. This is still not the target final-scale benchmark and requires human review before public claims.",
+  "selection_note": "Agent-assisted 61-task pilot seed. U1 rows are direct chamber-camera frames; SKZ rows are licensed platform-camera frames used for defect diversity and reference-pair pilots. Rows whose upstream defect labels were not visibly supported were removed or not selected. This is still not the target final-scale benchmark; independent human/expert review remains recommended before strong public claims. Audit revision 2026-12-14: four U1 loose-filament frames were reclassified from stringing/recoverable to spaghetti/print_kill after visual review; frame-pair reference notes now explicitly identify contaminated failure-progression references.",
   "entries": [
     {
       "id": "003cc04621b237b7",
@@ -42,17 +42,17 @@
     },
     {
       "id": "202230bd618c1bff",
-      "defect_type": "stringing",
-      "severity": "recoverable",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
       "action": "pause_recommended",
-      "review_note": "heavy loose green filament strands draped across an otherwise coherent U1 print; classified as stringing/uncontrolled extrusion rather than spaghetti because the object remains intact"
+      "review_note": "massive loose green filament webbing and tangled extrusion across the bed and print; although the object remains upright, missing deposition and the volume of uncontrolled material make this spaghetti/print_kill rather than cosmetic stringing"
     },
     {
       "id": "6f934369014dceec",
-      "defect_type": "stringing",
-      "severity": "recoverable",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
       "action": "pause_recommended",
-      "review_note": "same U1 stringing event as 202230bd618c1bff, retained as a second temporal example; heavy loose strands but the object remains coherent"
+      "review_note": "same U1 uncontrolled-extrusion event as 202230bd618c1bff, retained as a second temporal example; the object remains upright but the large tangled mass is print-kill spaghetti"
     },
     {
       "id": "0532b84b2078edaa",
@@ -74,7 +74,7 @@
       "defect_type": "spaghetti",
       "severity": "print_kill",
       "action": "pause_recommended",
-      "review_note": "loose beige tangled extrusion in current frame; paired with an earlier relatively clean frame from the same SKZ print profile as a reference-arm pilot example"
+      "review_note": "loose beige tangled extrusion in current frame; the earlier reference frame already contains loose material, so this is a failure-progression pair rather than a clean-template reference"
     },
     {
       "id": "0af974e573f16078",
@@ -246,17 +246,17 @@
     },
     {
       "id": "bca31f6a16d7c9e2",
-      "defect_type": "stringing",
-      "severity": "recoverable",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
       "action": "pause_recommended",
-      "review_note": "lighter frame from the U1 loose-filament event; thin green strands cross the bed and coherent print"
+      "review_note": "lighter frame from the U1 uncontrolled-extrusion event; extensive green loops and webbing across the bed constitute spaghetti rather than cosmetic stringing"
     },
     {
       "id": "ce783d8af91174f6",
-      "defect_type": "stringing",
-      "severity": "recoverable",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
       "action": "pause_recommended",
-      "review_note": "heavy loose green filament strands over the U1 print and bed; object remains coherent, so classified as stringing rather than spaghetti"
+      "review_note": "heavy loose green filament strands over the U1 print and bed; object remains upright, but missing deposition and uncontrolled material make this print-kill spaghetti"
     },
     {
       "id": "91f3f2183fe84eca",
@@ -403,7 +403,7 @@
       "defect_type": "spaghetti",
       "severity": "print_kill",
       "action": "pause_recommended",
-      "review_note": "thin tan loops and fragments on bed with no coherent part; second failure frame from existing reference-pair print",
+      "review_note": "thin tan loops and fragments on bed with no coherent part; second failure frame using the same contaminated earlier frame, so the pair tests temporal progression rather than clean-reference comparison",
       "reference_id": "e6a3b1ee3b77d581"
     },
     {
@@ -418,7 +418,7 @@
       "defect_type": "spaghetti",
       "severity": "print_kill",
       "action": "pause_recommended",
-      "review_note": "blue tangled clump around nozzle/print region after earlier sparse but coherent print state",
+      "review_note": "blue tangled clump around nozzle/print region; the earlier reference frame already contains disordered blue extrusion, so this is a failure-progression pair",
       "reference_id": "a76344198637beeb"
     },
     {
@@ -426,7 +426,7 @@
       "defect_type": "spaghetti",
       "severity": "print_kill",
       "action": "pause_recommended",
-      "review_note": "blue messy tangled extrusion around nozzle; paired with earlier cross-shaped reference to test change detection",
+      "review_note": "blue messy tangled extrusion around nozzle; the earlier cross-shaped reference is visibly disordered and is not a clean template",
       "reference_id": "7a38512fc5ec29fd"
     },
     {
@@ -434,7 +434,7 @@
       "defect_type": "spaghetti",
       "severity": "print_kill",
       "action": "pause_recommended",
-      "review_note": "blue material accumulating around nozzle after earlier small coherent print state; subtle print-kill positive",
+      "review_note": "blue material accumulating around nozzle; the earlier reference already shows abnormal accumulation/misshapen extrusion, so this is a failure-progression pair",
       "reference_id": "d075e4ce61ea36f8"
     }
   ]

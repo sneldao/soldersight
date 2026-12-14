@@ -1,0 +1,29 @@
+{
+  "run_type": "full 61-task audited pilot evaluation",
+  "created_utc": "2026-12-14T10:37:28Z",
+  "provider": "Nebius Token Factory",
+  "endpoint_host": "api.tokenfactory.nebius.com",
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "tasks_file": "u1-printsight/tasks/seed/tasks.jsonl",
+  "seed_version": "u1-printsight-seed-v0.2-audited",
+  "predictions_file": "u1-printsight/results/seed_nemotron-nebius_predictions.jsonl",
+  "sample_limit": 0,
+  "sample_method": "all 61 tasks; no sampling",
+  "image_detail": "low",
+  "temperature": 0.0,
+  "concurrency": 2,
+  "min_interval_seconds": 0.2,
+  "rows": 61,
+  "errors": 0,
+  "usage_totals": {
+    "prompt_tokens": 122488,
+    "completion_tokens": 81358,
+    "total_tokens": 203846
+  },
+  "cost": {
+    "total_usd": 0.10997,
+    "basis": "token usage returned by endpoint multiplied by Nebius catalog list prices ($0.30/M input, $0.90/M output); not an independently reconciled invoice"
+  },
+  "privacy_note": "seed images were uploaded to Nebius Token Factory for this approved evaluation; no API key or credential is stored in this file",
+  "interpretation_note": "61-task pilot-seed result after first label audit; not owner-controlled U1 hardware validation and not a production readiness claim"
+}

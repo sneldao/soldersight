@@ -10,11 +10,12 @@ deterministic. There is no LLM judge deciding its own benchmark.
 
 **Status, 2026-12-14:** working pre-hardware pilot infrastructure. The schema,
 validator, deterministic grader, self-test, constant baseline, image-difference
-baseline, synthetic fixtures, and a **61-task licensed real-image seed corpus
-across 42 source groups** exist. This passes the minimum scale gate for a
-carefully documented pilot, but it is not the target final-scale benchmark, has
-not been validated on owner-controlled U1 hardware, and has no vision-model
-baseline results yet.
+baseline, synthetic fixtures, a **61-task licensed real-image seed corpus
+across 42 source groups**, and full pilot-seed results for two hosted vision
+models exist. This passes the minimum scale gate for a carefully documented
+pilot, but it is not the target final-scale benchmark, has not been validated
+on owner-controlled U1 hardware, and must not be read as production monitoring
+evidence.
 
 ## What exists now
 
@@ -29,9 +30,9 @@ baseline results yet.
 - `VALIDATION_PROTOCOL.md` — planned owner-controlled U1 capture/labeling/evaluation protocol; explicitly not evidence yet.
 - `tasks/fixtures/` — four tiny synthetic schematic tasks used only to test the harness.
 - `tasks/seed/` — 61 real-image pilot tasks:
-  - 22 Snapmaker U1 chamber-camera frames (18 reviewed clean negatives, 4 stringing/loose-filament examples from one event);
+  - 22 Snapmaker U1 chamber-camera frames (18 reviewed clean negatives, 4 spaghetti/print-kill frames from one loose-filament event);
   - 39 SKZ platform-camera frames (19 spaghetti, 4 underextrusion, 16 negatives);
-  - five real reference-frame pairs for the reference-arm pilot.
+  - five real failure-progression reference-frame pairs for the reference-arm pilot.
 - `build_seed.py` + `seed_manifest.json` — targeted, pinned reconstruction of the seed corpus without downloading multi-GB dataset archives.
 - `make_evidence_assets.py` — reproducible draft cover/evidence-sheet generation with attribution notices.
 - `results/` — generated fixture and seed baseline reports plus draft visual evidence assets.
@@ -73,21 +74,21 @@ From `results/seed_report.md` on 61 pilot tasks:
 | model | exact acc | false alarm | missed defect | missed print-kill | Youden J |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | constant-continue | 0.557 | 0.000 | 1.000 | 1.000 | 0.000 |
-| image-diff | 0.557 | 0.000 | 0.815 | 0.947 | 0.185 |
+| image-diff | 0.557 | 0.000 | 0.815 | 0.957 | 0.185 |
 
 This is a floor/self-check, not evidence that print monitoring works. Exact
 accuracy is dominated by clean negatives because the constant baseline always
 answers clean/continue. The image-difference baseline flags all five paired
-failures as changed, but four only as `other/unsafe_unknown/inspect` rather than
-print-kill spaghetti; it still misses every unpaired failure by construction.
+failures as changed, but four only as `other/unsafe_unknown/inspect` rather
+than print-kill spaghetti; it still misses every unpaired failure by
+construction.
 The slice tables in the same report make the domain imbalance visible: U1 exact
-accuracy is 0.818 because 18 of 22 U1 tasks are clean negatives, while both
-baselines miss all U1 stringing examples; SKZ exact accuracy is only 0.410
-because that slice contains most of the defect positives. That negative result
-is exactly why the benchmark needs reference coverage and stronger vision
-baselines before strong claims are made. Prediction rows also carry
-`latency_ms` and `cost_usd`; the JSON/Markdown reports aggregate them so later
-vision-model runs cannot hide cost or latency behind accuracy numbers.
+accuracy is 0.818 because 18 of 22 U1 tasks are clean negatives, while SKZ exact
+accuracy is only 0.410 because that slice contains most of the defect positives.
+That negative result is exactly why the benchmark needs reference coverage and
+stronger vision baselines before strong claims are made. Prediction rows also
+carry `latency_ms` and `cost_usd`; the JSON/Markdown reports aggregate them so
+later vision-model runs cannot hide cost or latency behind accuracy numbers.
 
 ## Human label audit
 
@@ -97,46 +98,51 @@ Generate or inspect the review sheets with:
 python3 u1-printsight/make_audit_sheets.py
 ```
 
-The sheets in `u1-printsight/results/audit_sheets/` intentionally show the current labels, source group, printer domain, and image filename. They are a review aid, not blind evaluation evidence. Before public benchmark claims, a human owner/expert should inspect every row and record disagreements in the relevant `ground_truth.review_note` or remove unsupported rows. Pay particular attention to:
+The sheets in `u1-printsight/results/audit_sheets/` intentionally show the current labels, source group, printer domain, and image filename. They are a review aid, not blind evaluation evidence. A first agent-assisted audit pass is recorded in `results/audit_sheets/AUDIT_REVIEW.md`:
 
-- U1 clean negatives with complex geometry or nearly empty plates;
-- whether the four U1 loose-filament frames should remain `stringing/recoverable/pause_recommended`;
-- frame-level conversion of SKZ object-detection labels, especially underextrusion and early-print negatives.
+- four U1 loose-filament frames were corrected from `stringing/recoverable` to `spaghetti/print_kill` after full-resolution review;
+- the seed now has **zero scored cosmetic-stringing examples** even though `stringing` remains in the output vocabulary;
+- frame-pair references are failure-progression references, not guaranteed clean templates;
+- the original 20-task smoke predictions changed substantially when regraded against the corrected labels, demonstrating why label audit must precede benchmark claims.
 
-## Vision-model smoke result — 20-task sample only
+Independent human/expert audit is still recommended before strong public claims. Pay particular attention to U1 clean negatives with complex geometry, frame-level conversion of SKZ object-detection labels, and ambiguous sparse/priming geometry.
 
-A first paid vision smoke run has been completed through **Nebius Token Factory** with `nvidia/Nemotron-3.5-Super-VL`, low image detail, temperature 0, and one attempt per task. Run provenance and cost accounting are in `results/seed_nemotron-nebius_smoke_run.json`; matched baseline comparison is in `results/seed_smoke20_report.md`.
+## Vision-model pilot result — 61-task audited seed
+
+Two approved low-detail vision evaluations have been completed through **Nebius Token Factory** at temperature 0. Run provenance and cost accounting are in `results/seed_nemotron-nebius_run.json` and `results/seed_glm-flash-nebius_run.json`; the combined deterministic report is `results/seed_report.md`; curated failure-mode analysis is in `results/VISION_FAILURE_MODES.md`.
 
 | model | exact acc | type acc | action acc | false alarm | missed defect | missed print-kill | Youden J | mean latency | total cost |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| constant-continue | 0.400 | 0.400 | 0.400 | 0.000 | 1.000 | 1.000 | 0.000 | 0.001 ms | $0.0000 |
-| image-diff | 0.400 | 0.400 | 0.400 | 0.000 | 0.750 | 1.000 | 0.250 | 8.838 ms | $0.0000 |
-| Nemotron smoke | 0.550 | 0.600 | 0.750 | 0.000 | 0.333 | 0.333 | 0.667 | 4326.695 ms | $0.0358 |
+| constant-continue | 0.557 | 0.557 | 0.557 | 0.000 | 1.000 | 1.000 | 0.000 | 0.000 ms | $0.0000 |
+| image-diff | 0.557 | 0.557 | 0.574 | 0.000 | 0.815 | 0.957 | 0.185 | 7.930 ms | $0.0000 |
+| Nemotron Super VL | 0.836 | 0.836 | 0.852 | 0.029 | 0.185 | 0.217 | 0.785 | 4839.469 ms | $0.1100 |
+| GLM-5.3-Flash | 0.754 | 0.836 | 0.918 | 0.176 | 0.037 | 0.000 | 0.786 | 13697.143 ms | $0.0590 |
 
-This is a small stratified smoke sample — **8 clean and 12 defective tasks**, not a full-corpus benchmark claim. It is still useful evidence:
+Both hosted runs completed 61/61 rows with no API or parse errors. The comparison is genuinely useful, but the headline numbers are easy to misread:
 
-- all 8 clean negatives were correctly left as `none/continue` in this sample, but that is too few examples to support a false-alarm claim;
-- spaghetti detection was partly successful (type accuracy 4/6), including some print-kill cases;
-- all sampled U1 loose-filament/stringing examples were detected as abnormal but overcalled as `spaghetti/print_kill` rather than `stringing/recoverable`;
-- underextrusion was missed or renamed in all 3 sampled cases, often because intentional lattice/priming geometry looked plausible at low detail;
-- some spaghetti cases were missed when loose extrusion resembled intentional straight lines;
-- the run returned 43,909 prompt tokens and 25,152 completion tokens. Completion token usage is high even though final JSON is short, consistent with endpoint-side reasoning tokens being billed; estimated list-price cost was **$0.035811 total**, not an independently reconciled invoice.
+- exact accuracy is inflated by 34 clean negatives and 23 spaghetti positives; the seed has only four underextrusion positives and no scored stringing examples;
+- Nemotron was more conservative: only 1/34 clean false alarms, but it missed 5/27 defective tasks and 5/23 print-kill tasks, and it named underextrusion correctly in **0/4** cases;
+- GLM was cheaper and much more sensitive: it missed only 1/27 defective tasks and its pause intervention was not missed on any print-kill-labeled task, but it false-alarmed on 6/34 clean negatives and often under-escalated print-kill severity to recoverable, which is why its exact accuracy is lower despite equal defect-type accuracy;
+- GLM's mean latency was about 2.8× Nemotron's in this endpoint/configuration;
+- both models reached 0.955 exact accuracy on the U1 slice, but that slice is 18/22 clean negatives and all four positives are one physical event, so it is not evidence of broad U1 generalization;
+- the five frame-pair tasks use contaminated failure-progression references, so they do not measure the benefit of a clean known-good reference template;
+- combined list-price cost was **$0.16902** ($0.109970 Nemotron + $0.059050 GLM), computed from returned token usage and Nebius catalog prices rather than a reconciled invoice. Completion-token usage was high relative to the short visible JSON, consistent with endpoint-side reasoning tokens being billed.
 
 Running a vision model uploads seed images to the configured OpenAI-compatible endpoint and may cost money, so it requires an explicit owner decision even when an API key is already present in the environment.
 
 ```bash
 python3 -m pip install -r u1-printsight/requirements-vision.txt
-python3 u1-printsight/run_vision.py \
+EVAL_API_KEY=... python3 u1-printsight/run_vision.py \
   --tasks u1-printsight/tasks/seed/tasks.jsonl \
   --model nvidia/Nemotron-3.5-Super-VL \
-  --sample-limit 20 \
   --image-detail low \
   --temperature 0 \
-  --out u1-printsight/results/seed_nemotron-nebius_smoke_predictions.jsonl \
+  --base-url https://api.tokenfactory.nebius.com/v1 \
+  --out u1-printsight/results/seed_nemotron-nebius_predictions.jsonl \
   --i-understand-paid-api
 ```
 
-The sample is deterministic and class/printer/modality-stratified. Prediction rows include token usage, latency, cost where the model price is known, raw output, and parse errors. Do not run all 61 tasks until the smoke rows and failures have been reviewed; low-detail inference is a plumbing/screening arm, not the final resolution arm.
+Prediction rows include token usage, latency, cost where the model price is known, raw output, endpoint provenance, and parse errors. Low-detail inference is a screening/comparison arm, not the final resolution or production-monitoring arm.
 
 ## Rebuilding the seed corpus
 
@@ -166,7 +172,8 @@ The seed images are real, not synthetic, but the current labels are a pilot:
   are benchmark judgments, not upstream ground truth.
 - Upstream labels are noisy at frame level. Rows whose visible image did not
   support the defect label were removed or excluded; see the dataset card for
-  examples. Final human audit is still required.
+  examples. A first audit pass is complete, but independent human/expert audit
+  is still recommended before strong public claims.
 - The corpus is small, camera-biased, sequence-biased, and not a valid measure
   of real-time printer control performance.
 

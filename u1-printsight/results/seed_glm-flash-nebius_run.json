@@ -1,0 +1,29 @@
+{
+  "run_type": "full 61-task audited pilot comparison evaluation",
+  "created_utc": "2026-12-14T10:46:38Z",
+  "provider": "Nebius Token Factory",
+  "endpoint_host": "api.tokenfactory.nebius.com",
+  "model": "zai-org/GLM-5.3-Flash",
+  "tasks_file": "u1-printsight/tasks/seed/tasks.jsonl",
+  "seed_version": "u1-printsight-seed-v0.2-audited",
+  "predictions_file": "u1-printsight/results/seed_glm-flash-nebius_predictions.jsonl",
+  "sample_limit": 0,
+  "sample_method": "all 61 tasks; no sampling",
+  "image_detail": "low",
+  "temperature": 0.0,
+  "concurrency": 2,
+  "min_interval_seconds": 0.2,
+  "rows": 61,
+  "errors": 0,
+  "usage_totals": {
+    "prompt_tokens": 153563,
+    "completion_tokens": 72031,
+    "total_tokens": 225594
+  },
+  "cost": {
+    "total_usd": 0.05905,
+    "basis": "token usage returned by endpoint multiplied by Nebius catalog list prices ($0.15/M input, $0.50/M output); not an independently reconciled invoice"
+  },
+  "privacy_note": "seed images were uploaded to Nebius Token Factory for this approved evaluation; no API key or credential is stored in this file",
+  "interpretation_note": "61-task pilot-seed comparison result after first label audit; not owner-controlled U1 hardware validation and not a production readiness claim"
+}

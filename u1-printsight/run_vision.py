@@ -54,6 +54,7 @@ PRICES = {
     "gemini-2.5-pro": (1.25, 10.00),
     "gemini-2.5-flash": (0.30, 2.50),
     "nvidia/Nemotron-3.5-Super-VL": (0.30, 0.90),
+    "zai-org/GLM-5.3-Flash": (0.15, 0.50),
 }
 
 SYSTEM_PROMPT = """You are evaluating camera frames from an FFF 3D print for a deterministic benchmark.

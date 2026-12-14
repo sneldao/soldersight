@@ -3,11 +3,11 @@
     "action_accuracy": 0.75,
     "confidence": {
       "mean": 0.922,
-      "mean_when_exactly_correct": 0.934,
-      "mean_when_wrong": 0.909
+      "mean_when_exactly_correct": 0.939,
+      "mean_when_wrong": 0.883
     },
     "coverage": 0.328,
-    "defect_type_accuracy": 0.6,
+    "defect_type_accuracy": 0.75,
     "detection": {
       "balanced_accuracy": 0.833,
       "fpr": 0.0,
@@ -16,12 +16,12 @@
       "tpr": 0.667,
       "youden_j": 0.667
     },
-    "exact_accuracy": 0.55,
+    "exact_accuracy": 0.7,
     "false_alarm_rate": 0.0,
     "inconsistent_rate": 0.0,
     "invalid_output_rate": 0.0,
     "missed_defect_rate": 0.333,
-    "missed_print_kill_rate": 0.333,
+    "missed_print_kill_rate": 0.222,
     "n_groups": 42,
     "n_predictions": 20,
     "n_scored": 20,
@@ -33,14 +33,9 @@
         "n": 8
       },
       "spaghetti": {
-        "defect_type_accuracy": 0.667,
-        "exact_accuracy": 0.5,
-        "n": 6
-      },
-      "stringing": {
-        "defect_type_accuracy": 0.0,
-        "exact_accuracy": 0.0,
-        "n": 3
+        "defect_type_accuracy": 0.778,
+        "exact_accuracy": 0.667,
+        "n": 9
       },
       "underextrusion": {
         "defect_type_accuracy": 0.0,
@@ -50,7 +45,7 @@
     },
     "per_modality": {
       "frame": {
-        "exact_accuracy": 0.529,
+        "exact_accuracy": 0.706,
         "false_alarm_rate": 0.0,
         "missed_defect_rate": 0.333,
         "n": 17
@@ -70,7 +65,7 @@
         "n": 13
       },
       "u1": {
-        "exact_accuracy": 0.571,
+        "exact_accuracy": 1.0,
         "false_alarm_rate": 0.0,
         "missed_defect_rate": 0.0,
         "n": 7
@@ -84,7 +79,7 @@
       "p95_latency_ms": 9066.09,
       "total_cost_usd": 0.036
     },
-    "severity_accuracy": 0.55,
+    "severity_accuracy": 0.7,
     "unknown_task_ids": []
   }
 }

@@ -51,7 +51,7 @@ def make_cover():
     draw.text((40, 24), "U1 PrintSight Eval", fill=(245, 245, 245), font=font(44))
     draw.text(
         (40, 73),
-        "Deterministic print-failure detection benchmark — pilot seed v0.1",
+        "Deterministic print-failure detection benchmark — audited pilot seed v0.2",
         fill=(168, 204, 226),
         font=font(22),
     )
@@ -70,7 +70,7 @@ def make_cover():
 
     thumbs = [
         ("003cc04621b237b7", "U1 hard negative", "complex intentional geometry"),
-        ("202230bd618c1bff", "U1 stringing", "loose filament, coherent object"),
+        ("202230bd618c1bff", "U1 spaghetti", "print-kill loose filament"),
         ("1cb0475b6ab3f932", "SKZ spaghetti", "print-kill positive"),
         ("0396a2d31a97db28", "SKZ underextrusion", "recoverable positive"),
     ]
@@ -130,7 +130,7 @@ def make_evidence_sheet():
             "branch-like intentional geometry",
         ),
         ("015c00c884f8042b", "U1 clean hard negative", "overexposed coherent print"),
-        ("202230bd618c1bff", "U1 stringing positive", "recoverable loose filament"),
+        ("202230bd618c1bff", "U1 spaghetti positive", "print-kill loose filament"),
         ("e67e9a363114d4af", "SKZ clean negative", "solid coherent print"),
         ("0396a2d31a97db28", "SKZ underextrusion", "porous/incomplete surface"),
         ("1cb0475b6ab3f932", "SKZ spaghetti", "print-kill loose extrusion"),
@@ -140,11 +140,13 @@ def make_evidence_sheet():
         panel(draw, canvas, pos, image_id, title, note, 496, 279)
 
     draw.rectangle((36, 860, 1564, 1000), fill=(24, 31, 39), outline=(55, 75, 88))
-    draw.text((56, 878), "Offline baseline floor", fill=(240, 240, 240), font=font(24))
+    draw.text(
+        (56, 878), "Pilot measurement snapshot", fill=(240, 240, 240), font=font(24)
+    )
     lines = [
-        "constant-continue: exact 0.557 because clean is majority; missed defects 100%",
-        "image-diff: exact 0.557; missed defects 81.5%; detects all 5 paired failures as changed",
-        "Interpretation: reference coverage matters, but change detection alone does not identify defect type/severity",
+        "Baselines: exact 0.557; missed defects 100% constant / 81.5% image-diff",
+        "Nemotron: exact 0.836, false alarms 1/34, missed defects 5/27, underextrusion 0/4",
+        "GLM-5.3-Flash: exact 0.754, false alarms 6/34, missed defects 1/27, slower but cheaper",
         "Attribution: Alex Ultra / CC BY 4.0; SKZ project 16IS23050B / CC BY-SA 4.0",
     ]
     y = 916

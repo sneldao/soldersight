@@ -24,7 +24,7 @@ on
 
 `https://github.com/sneldao/soldersight/tree/main/u1-printsight`
 
-Canonical package URL once pushed. Do **not** post it before confirming the directory is public on GitHub; use the existing repo rather than creating a fresh GitHub repo late because new links have triggered the forum spam filter.
+Canonical package URL. Confirmed on Dec 14: the directory is public on GitHub, and the forum composer accepted the URL and rendered a GitHub preview card in a discarded draft. That does **not** prove the server-side spam filter will accept final submission because no post was submitted; use the existing repo rather than creating a fresh GitHub repo late because new links have triggered the forum spam filter.
 
 ### Project cover
 
@@ -54,7 +54,7 @@ Original SolderSight/U1 PrintSight software and documentation are MIT-licensed. 
 
 ### Originality
 
-**Derivative / Improvement**
+**Improvement / optimization based on an existing project**
 
 ### If based on an existing project — your independent contribution
 
@@ -82,14 +82,15 @@ AI print monitoring is only useful if we can measure when it works. A detector t
 
 The project builds on evaluation methods I developed for SolderSight, a PCB visual-inspection benchmark and triage system. That prior work showed why this measurement layer matters: strong vision models can over-flag clean manufacturing inputs, miss fatal defects, and state high confidence even when wrong. For the U1, the same question is sharper because normal operation includes four toolheads, toolchanges, multicolor material transitions, nozzle parking, prime-tower motion, and chamber-camera lighting shifts.
 
-The initial competition deliverable is a working seed benchmark. The pilot infrastructure already exists and is being expanded before posting:
+The initial competition deliverable is a working seed benchmark. The pilot infrastructure exists now:
 
-- a licensed real-image print-failure task corpus, including clean-print negatives — **61 pilot tasks across 42 source groups as of Dec 14; human audit and defect-domain expansion remain necessary before posting**;
+- a licensed real-image print-failure task corpus, including clean-print negatives — **61 pilot tasks across 42 source groups as of Dec 14**;
 - deterministic grader, selftest, and reproduction commands;
 - image-only and reference-frame evaluation arms, with telemetry-conditioned arms where data permits;
-- constant and image-difference baselines, plus an owner-approved 20-task vision-model smoke arm for plumbing and failure-mode inspection;
+- constant and image-difference baselines, plus owner-approved full-pilot vision runs for two hosted models;
 - false-alarm, missed print-kill, confidence, cost, and latency analysis;
 - dataset cards with license, source, capture geometry, label provenance, and U1 domain-mismatch notes;
+- a documented first audit pass, including correction of four mislabeled U1 loose-filament rows;
 - integration schema for print-monitoring tools.
 
 I am applying for **U1 Hardware Sponsorship** because the missing evidence is specifically owner-controlled U1 evidence. A small number of licensed third-party U1 frames can seed the visual domain, but public datasets cannot establish stock-firmware camera access, live frame timing, repeatable lighting/filament conditions, toolchange artifacts synchronized with telemetry, four-toolhead state, or controlled multicolor failure appearance. With a U1 I would validate the benchmark on stock firmware, build a clean-print negative corpus, record controlled sacrificial failures, and publish a U1-specific version other monitoring projects can test against.
@@ -101,13 +102,14 @@ This is not a printer-control system and does not modify firmware. It is measure
 Use this only after replacing bracketed slots with facts. Current verified pilot status as of Dec 14:
 
 - Implemented and reproducible now: task schema, JSONL validator, deterministic grader, clean-room selftest, constant baseline, reference-frame image-difference baseline, dataset card, attribution, provenance, SHA256-pinned seed builder, integration contract, draft evidence assets, and an optional paid-API vision runner. Final submission must add the exact pushed commit hash.
-- Pilot seed corpus: **61 real-image tasks across 42 source groups** spanning `none` (34), `spaghetti` (19), `stringing` (4), and `underextrusion` (4); licenses/provenance documented in `u1-printsight/tasks/seed/ATTRIBUTION.md` and `u1-printsight/DATASET_CARD.md`.
+- Pilot seed corpus: **61 real-image tasks across 42 source groups** spanning `none` (34), `spaghetti` (23), and `underextrusion` (4). `stringing` remains in the vocabulary but has **zero scored examples** in this seed; licenses/provenance documented in `u1-printsight/tasks/seed/ATTRIBUTION.md` and `u1-printsight/DATASET_CARD.md`.
 - Domain split: **22 upstream-labeled Snapmaker U1 chamber-camera frames** and **39 non-U1 SKZ platform-camera frames**. The U1 rows are visually useful but legacy/unverified upstream and must not be described as owner-controlled validation.
-- Reference coverage: **five pilot frame pairs**; the other 56 tasks are single-frame.
-- Label audit: two upstream underextrusion rows whose visible frames looked smooth were removed; a poor-first-layer candidate was excluded because the image did not support the label. This is documented as upstream label noise, not hidden.
-- Measured pilot headline: the constant baseline reaches 0.557 exact accuracy only because clean/continue is the majority class, while missing every defective case; the image-diff baseline also reaches 0.557 exact accuracy with zero false alarms, misses 81.5% of defective cases overall, but detects all five reference-paired failures as changed while usually failing to name the exact defect/severity. These are baseline diagnostics on a small pilot, not evidence that print monitoring is solved.
-- Measured vision smoke: `nvidia/Nemotron-3.5-Super-VL` through Nebius Token Factory completed 20/20 stratified tasks with no parse/API errors at low detail, exact accuracy 0.550, defect-type accuracy 0.600, action accuracy 0.750, no false alarms on 8 clean negatives, missed 4/12 defective tasks, mean latency 4.327 s, and estimated list-price cost $0.035811 total. It correctly flagged all sampled U1 stringing cases as abnormal but overcalled them as print-kill spaghetti; underextrusion remains a hard failure mode. This is a smoke sample, not a full benchmark claim.
-- Not yet validated: owner-controlled U1 chamber-camera footage, stock firmware camera behavior, U1 telemetry timing, four-toolhead-specific artifacts, broad reference pairing, full-corpus vision-model performance, high-detail/small-model comparisons, and final-scale corpus quality.
+- Reference coverage: **five pilot frame pairs**; the other 56 tasks are single-frame. The reference frames are failure-progression references, not guaranteed clean templates.
+- Label audit: two upstream underextrusion rows whose visible frames looked smooth were removed; a poor-first-layer candidate was excluded because the image did not support the label. A first audit pass also corrected four U1 loose-filament rows from recoverable stringing to print-kill spaghetti. This is documented as upstream/pilot label noise, not hidden.
+- Measured baseline floor: the constant baseline reaches 0.557 exact accuracy only because clean/continue is the majority class, while missing every defective case; the image-diff baseline also reaches 0.557 exact accuracy with zero false alarms, misses 81.5% of defective cases overall, but detects all five reference-paired failures as changed while usually failing to name the exact defect/severity. These are baseline diagnostics on a small pilot, not evidence that print monitoring is solved.
+- Measured vision pilot: `nvidia/Nemotron-3.5-Super-VL` and `zai-org/GLM-5.3-Flash` through Nebius Token Factory each completed 61/61 low-detail tasks with no parse/API errors. Nemotron reached exact accuracy 0.836, false alarm 1/34, missed defect 5/27, mean latency 4.839 s, estimated cost $0.109970. GLM reached exact accuracy 0.754, false alarm 6/34, missed defect 1/27, mean latency 13.697 s, estimated cost $0.059050. The comparison exposes a real operating tradeoff — conservative precision versus sensitive but noisy detection — rather than a single winner.
+- Important failure evidence: Nemotron named underextrusion correctly in 0/4 cases; GLM named it in 2/4 but often under-escalated print-kill severity. Both models reached 0.955 exact accuracy on the U1 slice, but that slice is mostly clean negatives and all four U1 positives are one physical event, so this is not broad U1 validation.
+- Not yet validated: owner-controlled U1 chamber-camera footage, stock firmware camera behavior, U1 telemetry timing, four-toolhead-specific artifacts, broad clean-reference pairing, high-detail inference, additional model families, final-scale corpus quality, cosmetic stringing, and production monitoring readiness.
 - Synthetic data: none in the current pilot seed.
 
 ## Why hardware sponsorship is needed
@@ -147,7 +149,7 @@ Keep the main post compact, then add one evidence reply after posting:
 
 - [ ] Project URL points at the existing public repo's U1 package or README section; no last-minute fresh repository unless necessary.
 - [ ] License decision is final and consistent across form/repo.
-- [ ] Originality is marked **Derivative / Improvement**.
+- [ ] Originality is marked **Improvement / optimization based on an existing project**.
 - [ ] README states what is proven now vs awaiting U1 validation.
 - [ ] Grader selftest passes from a clean checkout.
 - [ ] No unlicensed images are redistributed.
