@@ -1,6 +1,17 @@
 {
   "constant-continue": {
     "action_accuracy": 0.557,
+    "action_confusion": {
+      "continue": {
+        "continue": 34
+      },
+      "inspect": {
+        "continue": 4
+      },
+      "pause_recommended": {
+        "continue": 23
+      }
+    },
     "confidence": {
       "mean": 1.0,
       "mean_when_exactly_correct": 1.0,
@@ -8,6 +19,17 @@
     },
     "coverage": 1.0,
     "defect_type_accuracy": 0.557,
+    "defect_type_confusion": {
+      "none": {
+        "none": 34
+      },
+      "spaghetti": {
+        "none": 23
+      },
+      "underextrusion": {
+        "none": 4
+      }
+    },
     "detection": {
       "balanced_accuracy": 0.5,
       "fpr": 0.0,
@@ -42,6 +64,12 @@
         "exact_accuracy": 0.0,
         "n": 4
       }
+    },
+    "per_group": {
+      "all_rows_exact_rate": 0.524,
+      "largest_group_size": 4,
+      "macro_exact_accuracy": 0.524,
+      "n_groups_scored": 42
     },
     "per_modality": {
       "frame": {
@@ -84,6 +112,19 @@
   },
   "image-diff": {
     "action_accuracy": 0.574,
+    "action_confusion": {
+      "continue": {
+        "continue": 34
+      },
+      "inspect": {
+        "continue": 4
+      },
+      "pause_recommended": {
+        "continue": 18,
+        "inspect": 4,
+        "pause_recommended": 1
+      }
+    },
     "confidence": {
       "mean": 0.102,
       "mean_when_exactly_correct": 0.05,
@@ -91,6 +132,18 @@
     },
     "coverage": 1.0,
     "defect_type_accuracy": 0.557,
+    "defect_type_confusion": {
+      "none": {
+        "none": 34
+      },
+      "spaghetti": {
+        "none": 18,
+        "other": 5
+      },
+      "underextrusion": {
+        "none": 4
+      }
+    },
     "detection": {
       "balanced_accuracy": 0.593,
       "fpr": 0.0,
@@ -125,6 +178,12 @@
         "exact_accuracy": 0.0,
         "n": 4
       }
+    },
+    "per_group": {
+      "all_rows_exact_rate": 0.524,
+      "largest_group_size": 4,
+      "macro_exact_accuracy": 0.524,
+      "n_groups_scored": 42
     },
     "per_modality": {
       "frame": {
@@ -167,6 +226,19 @@
   },
   "nvidia/Nemotron-3.5-Super-VL": {
     "action_accuracy": 0.852,
+    "action_confusion": {
+      "continue": {
+        "continue": 34
+      },
+      "inspect": {
+        "continue": 4
+      },
+      "pause_recommended": {
+        "continue": 4,
+        "inspect": 1,
+        "pause_recommended": 18
+      }
+    },
     "confidence": {
       "mean": 0.922,
       "mean_when_exactly_correct": 0.932,
@@ -174,6 +246,22 @@
     },
     "coverage": 1.0,
     "defect_type_accuracy": 0.836,
+    "defect_type_confusion": {
+      "none": {
+        "none": 33,
+        "stringing": 1
+      },
+      "spaghetti": {
+        "blobbing": 1,
+        "none": 3,
+        "spaghetti": 18,
+        "stringing": 1
+      },
+      "underextrusion": {
+        "none": 2,
+        "stringing": 2
+      }
+    },
     "detection": {
       "balanced_accuracy": 0.893,
       "fpr": 0.029,
@@ -208,6 +296,12 @@
         "exact_accuracy": 0.0,
         "n": 4
       }
+    },
+    "per_group": {
+      "all_rows_exact_rate": 0.786,
+      "largest_group_size": 4,
+      "macro_exact_accuracy": 0.804,
+      "n_groups_scored": 42
     },
     "per_modality": {
       "frame": {
@@ -250,6 +344,21 @@
   },
   "zai-org/GLM-5.3-Flash": {
     "action_accuracy": 0.918,
+    "action_confusion": {
+      "continue": {
+        "continue": 32,
+        "inspect": 1,
+        "pause_recommended": 1
+      },
+      "inspect": {
+        "continue": 2,
+        "inspect": 1,
+        "pause_recommended": 1
+      },
+      "pause_recommended": {
+        "pause_recommended": 23
+      }
+    },
     "confidence": {
       "mean": 0.76,
       "mean_when_exactly_correct": 0.793,
@@ -257,6 +366,23 @@
     },
     "coverage": 1.0,
     "defect_type_accuracy": 0.836,
+    "defect_type_confusion": {
+      "none": {
+        "detachment": 1,
+        "none": 28,
+        "stringing": 4,
+        "underextrusion": 1
+      },
+      "spaghetti": {
+        "blobbing": 2,
+        "spaghetti": 21
+      },
+      "underextrusion": {
+        "none": 1,
+        "stringing": 1,
+        "underextrusion": 2
+      }
+    },
     "detection": {
       "balanced_accuracy": 0.893,
       "fpr": 0.176,
@@ -291,6 +417,12 @@
         "exact_accuracy": 0.25,
         "n": 4
       }
+    },
+    "per_group": {
+      "all_rows_exact_rate": 0.69,
+      "largest_group_size": 4,
+      "macro_exact_accuracy": 0.708,
+      "n_groups_scored": 42
     },
     "per_modality": {
       "frame": {

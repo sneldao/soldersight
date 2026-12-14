@@ -1,0 +1,68 @@
+{
+  "other": {
+    "failure_types": {
+      "none": 137,
+      "poor_first_layer": 1,
+      "spaghetti": 124,
+      "spaghetti+double_print": 3,
+      "spaghetti+underextrusion": 5,
+      "spaghetti+underextrusion+double_print": 1,
+      "underextrusion": 14
+    },
+    "groups": 78,
+    "labels": {
+      "no_annotated_failure": 137,
+      "poor_first_layer": 1,
+      "spaghetti": 133,
+      "underextrusion": 14
+    },
+    "review_verdicts": {
+      "no_visible_failure": 5,
+      "not_independently_reviewed": 264,
+      "uncertain": 6,
+      "visible_failure": 10
+    },
+    "rows": 285
+  },
+  "printer_counts": {
+    "snapmaker-u1": 435,
+    "upstream_unspecified": 285
+  },
+  "selection": {
+    "by_defect_type": {
+      "none": 34,
+      "spaghetti": 23,
+      "underextrusion": 4
+    },
+    "by_printer": {
+      "other": 39,
+      "u1": 22
+    },
+    "groups": 42,
+    "rows": 61,
+    "u1_positive_groups": [
+      "u1-fail-a"
+    ]
+  },
+  "total_rows": 720,
+  "u1": {
+    "fail_a_rows": 6,
+    "fail_b_rows": 1,
+    "failure_types": {
+      "none": 435
+    },
+    "groups": 10,
+    "labels": {
+      "empty_bed": 7,
+      "healthy": 421,
+      "uncertain": 7
+    },
+    "review_verdicts": {
+      "not_rechecked": 428,
+      "stringing": 6,
+      "uncertain": 1
+    },
+    "rows": 435
+  },
+  "upstream": "Alex-Ultra/3d-cli-print-monitoring-frames@4e51f01634fd54ff2a70c9d4158d6e461da83eff"
+}

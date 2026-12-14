@@ -8,12 +8,18 @@ This file summarizes the important errors behind `seed_report.md`. It is evidenc
 
 ## Headline operating tradeoff
 
-| model | exact | false alarm | missed defect | missed print-kill intervention | mean latency | estimated cost |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `nvidia/Nemotron-3.5-Super-VL` | 0.836 | 1/34 | 5/27 | 5/23 | 4.839 s | $0.109970 |
-| `zai-org/GLM-5.3-Flash` | 0.754 | 6/34 | 1/27 | 0/23 | 13.697 s | $0.059050 |
+| model | row exact | group-macro exact | all-in-group exact | false alarm | missed defect | missed print-kill intervention | mean latency | estimated cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `nvidia/Nemotron-3.5-Super-VL` | 0.836 | 0.804 | 0.786 | 1/34 | 5/27 | 5/23 | 4.839 s | $0.109970 |
+| `zai-org/GLM-5.3-Flash` | 0.754 | 0.708 | 0.690 | 6/34 | 1/27 | 0/23 | 13.697 s | $0.059050 |
 
-`missed print-kill intervention` means the print-kill-labelled task was either called clean or was not assigned `pause_recommended`; it does not require the exact defect type or severity to be correct.
+`missed print-kill intervention` means the print-kill-labelled task was either called clean or was not assigned `pause_recommended`; it does not require the exact defect type or severity to be correct. Group-macro exact averages exact accuracy within each source group before averaging groups, reducing the influence of multi-frame events; all-in-group exact is stricter and requires every scored row in the group to be exact.
+
+## Confidence and confusion evidence
+
+- Nemotron mean confidence was **0.932 when exactly correct** versus **0.870 when wrong**; GLM was **0.793 versus 0.657**. Confidence therefore carries some signal, especially for GLM, but not enough to justify an uncalibrated abstention/pause threshold.
+- The defect-type confusion matrices in `seed_report.md` show the core tradeoff directly: Nemotron turned 3 spaghetti rows clean and renamed both underextrusion rows it detected as stringing; GLM detected every spaghetti row as abnormal but shifted 2 to blobbing and false-alarmed 6 clean rows as stringing, underextrusion, or detachment.
+- These are not symmetric failure costs. A false pause costs owner time and machine availability; a missed print-kill can cost the whole print. The benchmark exposes that operating-point tradeoff rather than collapsing it into one leaderboard number.
 
 ## Nemotron failure modes
 

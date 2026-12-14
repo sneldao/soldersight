@@ -26,6 +26,8 @@ evidence.
 - `run_baselines.py` — constant-action and image-difference baselines with cost/latency fields.
 - `run_vision.py` — optional OpenAI-compatible vision-model runner with resume, JSON parsing, token/cost capture, and an explicit paid-API acknowledgement flag.
 - `make_audit_sheets.py` — reproducible labelled contact sheets for human label review in `results/audit_sheets/`.
+- `audit_upstream_coverage.py` — reproducible upstream-pool coverage audit showing why more healthy U1 frames would not solve positive-event diversity.
+- `COMPETITIVE_POSITIONING.md` — contemporary/prior-art review and explicit claims-to-avoid before posting.
 - `INTEGRATION.md` — adapter contract for monitoring tools to export gradeable predictions.
 - `VALIDATION_PROTOCOL.md` — planned owner-controlled U1 capture/labeling/evaluation protocol; explicitly not evidence yet.
 - `tasks/fixtures/` — four tiny synthetic schematic tasks used only to test the harness.
@@ -35,7 +37,7 @@ evidence.
   - five real failure-progression reference-frame pairs for the reference-arm pilot.
 - `build_seed.py` + `seed_manifest.json` — targeted, pinned reconstruction of the seed corpus without downloading multi-GB dataset archives.
 - `make_evidence_assets.py` — reproducible draft cover/evidence-sheet generation with attribution notices.
-- `results/` — generated fixture and seed baseline reports plus draft visual evidence assets.
+- `results/` — generated fixture/seed reports, frozen hosted-run ledgers, coverage audit, failure-mode analysis, and draft visual evidence assets.
 
 ## Quick start
 
@@ -48,33 +50,42 @@ python3 u1-printsight/selftest.py
 # Validate the licensed real-image seed.
 python3 u1-printsight/validate_tasks.py u1-printsight/tasks/seed/tasks.jsonl
 
-# Reproduce offline baseline predictions and metrics.
-python3 u1-printsight/run_baselines.py \
-  --tasks u1-printsight/tasks/seed/tasks.jsonl \
-  --baseline constant-continue \
-  --out u1-printsight/results/seed_constant_predictions.jsonl
-python3 u1-printsight/run_baselines.py \
-  --tasks u1-printsight/tasks/seed/tasks.jsonl \
-  --baseline image-diff \
-  --out u1-printsight/results/seed_image_diff_predictions.jsonl
+# Reproduce the committed combined report from frozen baseline and hosted-run
+# ledgers. This does not overwrite evidence or require any paid API key.
 python3 u1-printsight/grader.py \
   --tasks u1-printsight/tasks/seed/tasks.jsonl \
   --predictions u1-printsight/results/seed_constant_predictions.jsonl \
                 u1-printsight/results/seed_image_diff_predictions.jsonl \
-  --report u1-printsight/results/seed_report.md
+                u1-printsight/results/seed_nemotron-nebius_predictions.jsonl \
+                u1-printsight/results/seed_glm-flash-nebius_predictions.jsonl \
+  --report /tmp/u1-printsight-seed-report.md
+
+# Optionally regenerate the two offline baseline ledgers in /tmp. Their scoring
+# outputs should match, but latency values naturally vary with the local machine.
+python3 u1-printsight/run_baselines.py \
+  --tasks u1-printsight/tasks/seed/tasks.jsonl \
+  --baseline constant-continue \
+  --out /tmp/u1-printsight-constant-predictions.jsonl
+python3 u1-printsight/run_baselines.py \
+  --tasks u1-printsight/tasks/seed/tasks.jsonl \
+  --baseline image-diff \
+  --out /tmp/u1-printsight-image-diff-predictions.jsonl
 
 # Regenerate the draft cover and evidence sheet.
 python3 u1-printsight/make_evidence_assets.py
+
+# Regenerate the upstream-pool coverage audit.
+python3 u1-printsight/audit_upstream_coverage.py
 ```
 
 ## Current baseline result — pilot seed, not a headline benchmark
 
 From `results/seed_report.md` on 61 pilot tasks:
 
-| model | exact acc | false alarm | missed defect | missed print-kill | Youden J |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| constant-continue | 0.557 | 0.000 | 1.000 | 1.000 | 0.000 |
-| image-diff | 0.557 | 0.000 | 0.815 | 0.957 | 0.185 |
+| model | row exact | group-macro exact | false alarm | missed defect | missed print-kill | Youden J |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| constant-continue | 0.557 | 0.524 | 0.000 | 1.000 | 1.000 | 0.000 |
+| image-diff | 0.557 | 0.524 | 0.000 | 0.815 | 0.957 | 0.185 |
 
 This is a floor/self-check, not evidence that print monitoring works. Exact
 accuracy is dominated by clean negatives because the constant baseline always
@@ -82,6 +93,10 @@ answers clean/continue. The image-difference baseline flags all five paired
 failures as changed, but four only as `other/unsafe_unknown/inspect` rather
 than print-kill spaghetti; it still misses every unpaired failure by
 construction.
+The report also includes group-macro exact accuracy, all-in-group exact
+accuracy, confidence split by correctness, and defect-type confusion matrices
+so several frames from one print event cannot silently dominate the row-level
+result.
 The slice tables in the same report make the domain imbalance visible: U1 exact
 accuracy is 0.818 because 18 of 22 U1 tasks are clean negatives, while SKZ exact
 accuracy is only 0.410 because that slice contains most of the defect positives.
@@ -111,16 +126,18 @@ Independent human/expert audit is still recommended before strong public claims.
 
 Two approved low-detail vision evaluations have been completed through **Nebius Token Factory** at temperature 0. Run provenance and cost accounting are in `results/seed_nemotron-nebius_run.json` and `results/seed_glm-flash-nebius_run.json`; the combined deterministic report is `results/seed_report.md`; curated failure-mode analysis is in `results/VISION_FAILURE_MODES.md`.
 
-| model | exact acc | type acc | action acc | false alarm | missed defect | missed print-kill | Youden J | mean latency | total cost |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| constant-continue | 0.557 | 0.557 | 0.557 | 0.000 | 1.000 | 1.000 | 0.000 | 0.000 ms | $0.0000 |
-| image-diff | 0.557 | 0.557 | 0.574 | 0.000 | 0.815 | 0.957 | 0.185 | 7.930 ms | $0.0000 |
-| Nemotron Super VL | 0.836 | 0.836 | 0.852 | 0.029 | 0.185 | 0.217 | 0.785 | 4839.469 ms | $0.1100 |
-| GLM-5.3-Flash | 0.754 | 0.836 | 0.918 | 0.176 | 0.037 | 0.000 | 0.786 | 13697.143 ms | $0.0590 |
+| model | row exact | group-macro exact | type acc | action acc | false alarm | missed defect | missed print-kill | Youden J | mean latency | total cost |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| constant-continue | 0.557 | 0.524 | 0.557 | 0.557 | 0.000 | 1.000 | 1.000 | 0.000 | 0.000 ms | $0.0000 |
+| image-diff | 0.557 | 0.524 | 0.557 | 0.574 | 0.000 | 0.815 | 0.957 | 0.185 | 7.930 ms | $0.0000 |
+| Nemotron Super VL | 0.836 | 0.804 | 0.836 | 0.852 | 0.029 | 0.185 | 0.217 | 0.785 | 4839.469 ms | $0.1100 |
+| GLM-5.3-Flash | 0.754 | 0.708 | 0.836 | 0.918 | 0.176 | 0.037 | 0.000 | 0.786 | 13697.143 ms | $0.0590 |
 
 Both hosted runs completed 61/61 rows with no API or parse errors. The comparison is genuinely useful, but the headline numbers are easy to misread:
 
 - exact accuracy is inflated by 34 clean negatives and 23 spaghetti positives; the seed has only four underextrusion positives and no scored stringing examples;
+- row-level exact accuracy still overstates event-level robustness: Nemotron drops to 0.804 group-macro exact (0.786 all-in-group exact), while GLM drops to 0.708 group-macro exact (0.690 all-in-group exact);
+- confidence separation is limited: Nemotron mean confidence is 0.932 when exactly correct versus 0.870 when wrong; GLM is 0.793 versus 0.657, so raw confidence should not be treated as a safe abstention threshold without calibration;
 - Nemotron was more conservative: only 1/34 clean false alarms, but it missed 5/27 defective tasks and 5/23 print-kill tasks, and it named underextrusion correctly in **0/4** cases;
 - GLM was cheaper and much more sensitive: it missed only 1/27 defective tasks and its pause intervention was not missed on any print-kill-labeled task, but it false-alarmed on 6/34 clean negatives and often under-escalated print-kill severity to recoverable, which is why its exact accuracy is lower despite equal defect-type accuracy;
 - GLM's mean latency was about 2.8× Nemotron's in this endpoint/configuration;
@@ -156,6 +173,10 @@ upstream revision `4e51f01634fd54ff2a70c9d4158d6e461da83eff`. It verifies each
 image SHA-256 against the upstream manifest. Do not replace this with a bulk
 archive download; the point is targeted extraction.
 
+## Upstream coverage audit
+
+Run `python3 u1-printsight/audit_upstream_coverage.py` or read `results/UPSTREAM_COVERAGE_AUDIT.md`. The important result is negative but decision-relevant: the pinned upstream pool has 435 U1 rows, but 421 are healthy, 7 are empty-bed idle frames, and 7 are uncertain. The only multi-candidate failure-like U1 group is one physical loose-filament event; the pool does not contain diverse independently verified U1 failure events. Adding more healthy U1 frames would inflate clean-negative accuracy without solving U1-positive diversity. This is a central reason owner-controlled U1 data collection requires hardware sponsorship.
+
 ## Data status and license boundaries
 
 Read [DATASET_CARD.md](DATASET_CARD.md) and
@@ -181,7 +202,10 @@ The seed images are real, not synthetic, but the current labels are a pilot:
 
 This project is measurement infrastructure. It does not pause or control a
 printer, modify firmware, or claim production monitoring readiness. Hardware
-validation on a U1 is a separate sponsorship milestone.
+validation on a U1 is a separate sponsorship milestone. Contemporary and
+prior-art positioning is documented in [COMPETITIVE_POSITIONING.md](COMPETITIVE_POSITIONING.md);
+the short version is that PrintSight is an evaluation harness for monitoring
+tools, not another monitor and not the first print-defect benchmark.
 
 Strategy and submission copy live in:
 

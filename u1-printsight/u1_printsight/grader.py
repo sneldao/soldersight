@@ -210,10 +210,56 @@ def grade_rows(tasks, prediction_rows):
             ),
         }
 
+    task_group = {
+        task["task_id"]: task.get("group_id") or task["task_id"] for task in tasks
+    }
+    rows_by_group = {}
+    for row in valid:
+        rows_by_group.setdefault(
+            task_group.get(row["task_id"], row["task_id"]), []
+        ).append(row)
+    group_exact_means = [
+        _rate(sum(r["exact_correct"] for r in group_rows), len(group_rows))
+        for group_rows in rows_by_group.values()
+    ]
+    defect_confusion = {}
+    action_confusion = {}
+    for row in valid:
+        truth_type = row["ground_truth"]["defect_type"]
+        pred_type = row["prediction"]["defect_type"]
+        defect_confusion.setdefault(truth_type, {})
+        defect_confusion[truth_type][pred_type] = (
+            defect_confusion[truth_type].get(pred_type, 0) + 1
+        )
+        truth_action = row["ground_truth"]["action"]
+        pred_action = row["prediction"]["action"]
+        action_confusion.setdefault(truth_action, {})
+        action_confusion[truth_action][pred_action] = (
+            action_confusion[truth_action].get(pred_action, 0) + 1
+        )
+    group_metrics = {
+        "n_groups_scored": len(rows_by_group),
+        "macro_exact_accuracy": _round(
+            _rate(sum(group_exact_means), len(group_exact_means))
+        ),
+        "all_rows_exact_rate": _round(
+            _rate(
+                sum(
+                    all(r["exact_correct"] for r in group_rows)
+                    for group_rows in rows_by_group.values()
+                ),
+                len(rows_by_group),
+            )
+        ),
+        "largest_group_size": max(
+            (len(group_rows) for group_rows in rows_by_group.values()), default=0
+        ),
+    }
+
     metrics = {
         "n_predictions": len(rows),
         "n_tasks": len(tasks),
-        "n_groups": len({task.get("group_id", task["task_id"]) for task in tasks}),
+        "n_groups": len({task.get("group_id") or task["task_id"] for task in tasks}),
         "n_scored": len(valid),
         "coverage": _round(_rate(len(valid), len(tasks))),
         "invalid_output_rate": _round(_rate(len(invalid), len(rows))),
@@ -269,6 +315,9 @@ def grade_rows(tasks, prediction_rows):
         "per_defect_type": by_class,
         "per_printer": by_printer,
         "per_modality": by_modality,
+        "per_group": group_metrics,
+        "defect_type_confusion": defect_confusion,
+        "action_confusion": action_confusion,
         "unknown_task_ids": sorted(missing_tasks),
     }
     return {"metrics": metrics, "rows": rows}
@@ -331,6 +380,31 @@ def markdown_report(reports):
     lines.append("")
     lines.extend(
         [
+            "## Group robustness and confidence",
+            "",
+            "| model | groups | row exact | group-macro exact | all-in-group exact | mean conf correct | mean conf wrong |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for model, report in sorted(reports.items()):
+        m = report["metrics"]
+        group = m.get("per_group", {})
+        confidence = m.get("confidence", {})
+        row_exact = m.get("exact_accuracy")
+        lines.append(
+            "| {model} | {groups} | {row_exact} | {group_exact} | {group_all} | {conf_correct} | {conf_wrong} |".format(
+                model=model,
+                groups=group.get("n_groups_scored", 0),
+                row_exact="n/a" if row_exact is None else f"{row_exact:.3f}",
+                group_exact=_slice_fmt(group.get("macro_exact_accuracy")),
+                group_all=_slice_fmt(group.get("all_rows_exact_rate")),
+                conf_correct=_slice_fmt(confidence.get("mean_when_exactly_correct")),
+                conf_wrong=_slice_fmt(confidence.get("mean_when_wrong")),
+            )
+        )
+    lines.append("")
+    lines.extend(
+        [
             "## Printer-domain slices",
             "",
             "| model | printer | n | exact acc | false alarm | missed defect |",
@@ -357,6 +431,37 @@ def markdown_report(reports):
                 f"| {model} | {modality} | {row['n']} | {_slice_fmt(row.get('exact_accuracy'))} | {_slice_fmt(row.get('false_alarm_rate'))} | {_slice_fmt(row.get('missed_defect_rate'))} |"
             )
     lines.append("")
+    confusion_types = sorted(
+        {
+            defect_type
+            for report in reports.values()
+            for truth_row in report["metrics"].get("defect_type_confusion", {}).values()
+            for defect_type in truth_row
+        }
+        | {
+            truth_type
+            for report in reports.values()
+            for truth_type in report["metrics"].get("defect_type_confusion", {})
+        }
+    )
+    if confusion_types:
+        lines.extend(
+            [
+                "## Defect-type confusion",
+                "",
+                "| model | truth → predicted | " + " | ".join(confusion_types) + " |",
+                "| --- | --- | " + " | ".join("---:" for _ in confusion_types) + " |",
+            ]
+        )
+        for model, report in sorted(reports.items()):
+            confusion = report["metrics"].get("defect_type_confusion", {})
+            for truth_type in sorted(confusion):
+                counts = [
+                    str(confusion[truth_type].get(pred_type, 0))
+                    for pred_type in confusion_types
+                ]
+                lines.append(f"| {model} | {truth_type} | " + " | ".join(counts) + " |")
+        lines.append("")
     lines.extend(
         [
             "## Defect-type slices",
@@ -374,7 +479,7 @@ def markdown_report(reports):
             )
     lines.append("")
     lines.append(
-        "Exact accuracy requires defect type, severity, and recommended action all to match the task label. Detection metrics ignore defect naming and measure only whether any defect was flagged."
+        "Exact accuracy requires defect type, severity, and recommended action all to match the task label. Detection metrics ignore defect naming and measure only whether any defect was flagged. Group-macro exact accuracy averages per-source-group exact accuracy so multi-frame events do not dominate the row-level score; all-in-group exact is stricter and requires every scored row in a group to be exact."
     )
     return "\n".join(lines) + "\n"
 

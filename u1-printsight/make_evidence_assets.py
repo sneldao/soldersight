@@ -144,9 +144,9 @@ def make_evidence_sheet():
         (56, 878), "Pilot measurement snapshot", fill=(240, 240, 240), font=font(24)
     )
     lines = [
-        "Baselines: exact 0.557; missed defects 100% constant / 81.5% image-diff",
-        "Nemotron: exact 0.836, false alarms 1/34, missed defects 5/27, underextrusion 0/4",
-        "GLM-5.3-Flash: exact 0.754, false alarms 6/34, missed defects 1/27, slower but cheaper",
+        "Baselines: row exact 0.557; missed defects 100% constant / 81.5% image-diff",
+        "Nemotron: row exact 0.836 / group-macro 0.804, false alarms 1/34, missed defects 5/27",
+        "GLM-5.3-Flash: row exact 0.754 / group-macro 0.708, false alarms 6/34, missed defects 1/27",
         "Attribution: Alex Ultra / CC BY 4.0; SKZ project 16IS23050B / CC BY-SA 4.0",
     ]
     y = 916

@@ -56,6 +56,25 @@ def main():
                 reference["inconsistent_rate"],
             ),
             (
+                "reference group macro exact == 1.0",
+                reference["per_group"]["macro_exact_accuracy"] == 1.0,
+                reference["per_group"]["macro_exact_accuracy"],
+            ),
+            (
+                "reference all-in-group exact == 1.0",
+                reference["per_group"]["all_rows_exact_rate"] == 1.0,
+                reference["per_group"]["all_rows_exact_rate"],
+            ),
+            (
+                "reference defect confusion diagonal exact",
+                sum(
+                    row.get(defect_type, 0)
+                    for defect_type, row in reference["defect_type_confusion"].items()
+                )
+                == reference["n_scored"],
+                reference["defect_type_confusion"],
+            ),
+            (
                 "null missed_defect_rate == 1.0",
                 null["missed_defect_rate"] == 1.0,
                 null["missed_defect_rate"],

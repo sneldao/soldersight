@@ -1,6 +1,17 @@
 {
   "constant-continue": {
     "action_accuracy": 0.25,
+    "action_confusion": {
+      "continue": {
+        "continue": 1
+      },
+      "inspect": {
+        "continue": 1
+      },
+      "pause_recommended": {
+        "continue": 2
+      }
+    },
     "confidence": {
       "mean": 1.0,
       "mean_when_exactly_correct": 1.0,
@@ -8,6 +19,20 @@
     },
     "coverage": 1.0,
     "defect_type_accuracy": 0.25,
+    "defect_type_confusion": {
+      "detachment": {
+        "none": 1
+      },
+      "none": {
+        "none": 1
+      },
+      "spaghetti": {
+        "none": 1
+      },
+      "stringing": {
+        "none": 1
+      }
+    },
     "detection": {
       "balanced_accuracy": 0.5,
       "fpr": 0.0,
@@ -48,6 +73,12 @@
         "n": 1
       }
     },
+    "per_group": {
+      "all_rows_exact_rate": 0.25,
+      "largest_group_size": 1,
+      "macro_exact_accuracy": 0.25,
+      "n_groups_scored": 4
+    },
     "per_modality": {
       "frame_pair": {
         "exact_accuracy": 0.25,
@@ -77,6 +108,18 @@
   },
   "image-diff": {
     "action_accuracy": 0.5,
+    "action_confusion": {
+      "continue": {
+        "continue": 1
+      },
+      "inspect": {
+        "continue": 1
+      },
+      "pause_recommended": {
+        "inspect": 1,
+        "pause_recommended": 1
+      }
+    },
     "confidence": {
       "mean": 0.775,
       "mean_when_exactly_correct": 0.8,
@@ -84,6 +127,20 @@
     },
     "coverage": 1.0,
     "defect_type_accuracy": 0.25,
+    "defect_type_confusion": {
+      "detachment": {
+        "other": 1
+      },
+      "none": {
+        "none": 1
+      },
+      "spaghetti": {
+        "other": 1
+      },
+      "stringing": {
+        "none": 1
+      }
+    },
     "detection": {
       "balanced_accuracy": 0.833,
       "fpr": 0.0,
@@ -124,6 +181,12 @@
         "n": 1
       }
     },
+    "per_group": {
+      "all_rows_exact_rate": 0.25,
+      "largest_group_size": 1,
+      "macro_exact_accuracy": 0.25,
+      "n_groups_scored": 4
+    },
     "per_modality": {
       "frame_pair": {
         "exact_accuracy": 0.25,
@@ -143,9 +206,9 @@
     "performance": {
       "cost_rows": 4,
       "latency_rows": 4,
-      "mean_latency_ms": 5.277,
-      "p50_latency_ms": 0.682,
-      "p95_latency_ms": 16.587,
+      "mean_latency_ms": 4.029,
+      "p50_latency_ms": 0.439,
+      "p95_latency_ms": 12.786,
       "total_cost_usd": 0.0
     },
     "severity_accuracy": 0.5,
@@ -153,6 +216,17 @@
   },
   "null-continue": {
     "action_accuracy": 0.25,
+    "action_confusion": {
+      "continue": {
+        "continue": 1
+      },
+      "inspect": {
+        "continue": 1
+      },
+      "pause_recommended": {
+        "continue": 2
+      }
+    },
     "confidence": {
       "mean": 1.0,
       "mean_when_exactly_correct": 1.0,
@@ -160,6 +234,20 @@
     },
     "coverage": 1.0,
     "defect_type_accuracy": 0.25,
+    "defect_type_confusion": {
+      "detachment": {
+        "none": 1
+      },
+      "none": {
+        "none": 1
+      },
+      "spaghetti": {
+        "none": 1
+      },
+      "stringing": {
+        "none": 1
+      }
+    },
     "detection": {
       "balanced_accuracy": 0.5,
       "fpr": 0.0,
@@ -200,6 +288,12 @@
         "n": 1
       }
     },
+    "per_group": {
+      "all_rows_exact_rate": 0.25,
+      "largest_group_size": 1,
+      "macro_exact_accuracy": 0.25,
+      "n_groups_scored": 4
+    },
     "per_modality": {
       "frame_pair": {
         "exact_accuracy": 0.25,
@@ -229,6 +323,17 @@
   },
   "reference": {
     "action_accuracy": 1.0,
+    "action_confusion": {
+      "continue": {
+        "continue": 1
+      },
+      "inspect": {
+        "inspect": 1
+      },
+      "pause_recommended": {
+        "pause_recommended": 2
+      }
+    },
     "confidence": {
       "mean": 1.0,
       "mean_when_exactly_correct": 1.0,
@@ -236,6 +341,20 @@
     },
     "coverage": 1.0,
     "defect_type_accuracy": 1.0,
+    "defect_type_confusion": {
+      "detachment": {
+        "detachment": 1
+      },
+      "none": {
+        "none": 1
+      },
+      "spaghetti": {
+        "spaghetti": 1
+      },
+      "stringing": {
+        "stringing": 1
+      }
+    },
     "detection": {
       "balanced_accuracy": 1.0,
       "fpr": 0.0,
@@ -275,6 +394,12 @@
         "exact_accuracy": 1.0,
         "n": 1
       }
+    },
+    "per_group": {
+      "all_rows_exact_rate": 1.0,
+      "largest_group_size": 1,
+      "macro_exact_accuracy": 1.0,
+      "n_groups_scored": 4
     },
     "per_modality": {
       "frame_pair": {

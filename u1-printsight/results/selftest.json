@@ -41,6 +41,34 @@
       0.0
     ],
     [
+      "reference group macro exact == 1.0",
+      true,
+      1.0
+    ],
+    [
+      "reference all-in-group exact == 1.0",
+      true,
+      1.0
+    ],
+    [
+      "reference defect confusion diagonal exact",
+      true,
+      {
+        "none": {
+          "none": 1
+        },
+        "stringing": {
+          "stringing": 1
+        },
+        "spaghetti": {
+          "spaghetti": 1
+        },
+        "detachment": {
+          "detachment": 1
+        }
+      }
+    ],
+    [
       "null missed_defect_rate == 1.0",
       true,
       1.0
@@ -164,6 +192,37 @@
           "false_alarm_rate": 0.0
         }
       },
+      "per_group": {
+        "n_groups_scored": 4,
+        "macro_exact_accuracy": 1.0,
+        "all_rows_exact_rate": 1.0,
+        "largest_group_size": 1
+      },
+      "defect_type_confusion": {
+        "none": {
+          "none": 1
+        },
+        "stringing": {
+          "stringing": 1
+        },
+        "spaghetti": {
+          "spaghetti": 1
+        },
+        "detachment": {
+          "detachment": 1
+        }
+      },
+      "action_confusion": {
+        "continue": {
+          "continue": 1
+        },
+        "inspect": {
+          "inspect": 1
+        },
+        "pause_recommended": {
+          "pause_recommended": 2
+        }
+      },
       "unknown_task_ids": []
     },
     "null-continue": {
@@ -238,6 +297,37 @@
           "exact_accuracy": 0.25,
           "missed_defect_rate": 1.0,
           "false_alarm_rate": 0.0
+        }
+      },
+      "per_group": {
+        "n_groups_scored": 4,
+        "macro_exact_accuracy": 0.25,
+        "all_rows_exact_rate": 0.25,
+        "largest_group_size": 1
+      },
+      "defect_type_confusion": {
+        "none": {
+          "none": 1
+        },
+        "stringing": {
+          "none": 1
+        },
+        "spaghetti": {
+          "none": 1
+        },
+        "detachment": {
+          "none": 1
+        }
+      },
+      "action_confusion": {
+        "continue": {
+          "continue": 1
+        },
+        "inspect": {
+          "continue": 1
+        },
+        "pause_recommended": {
+          "continue": 2
         }
       },
       "unknown_task_ids": []
@@ -316,6 +406,37 @@
           "false_alarm_rate": 0.0
         }
       },
+      "per_group": {
+        "n_groups_scored": 4,
+        "macro_exact_accuracy": 0.25,
+        "all_rows_exact_rate": 0.25,
+        "largest_group_size": 1
+      },
+      "defect_type_confusion": {
+        "none": {
+          "none": 1
+        },
+        "stringing": {
+          "none": 1
+        },
+        "spaghetti": {
+          "none": 1
+        },
+        "detachment": {
+          "none": 1
+        }
+      },
+      "action_confusion": {
+        "continue": {
+          "continue": 1
+        },
+        "inspect": {
+          "continue": 1
+        },
+        "pause_recommended": {
+          "continue": 2
+        }
+      },
       "unknown_task_ids": []
     },
     "image-diff": {
@@ -348,9 +469,9 @@
       },
       "performance": {
         "latency_rows": 4,
-        "mean_latency_ms": 5.277,
-        "p50_latency_ms": 0.682,
-        "p95_latency_ms": 16.587,
+        "mean_latency_ms": 4.029,
+        "p50_latency_ms": 0.439,
+        "p95_latency_ms": 12.786,
         "cost_rows": 4,
         "total_cost_usd": 0.0
       },
@@ -390,6 +511,38 @@
           "exact_accuracy": 0.25,
           "missed_defect_rate": 0.333,
           "false_alarm_rate": 0.0
+        }
+      },
+      "per_group": {
+        "n_groups_scored": 4,
+        "macro_exact_accuracy": 0.25,
+        "all_rows_exact_rate": 0.25,
+        "largest_group_size": 1
+      },
+      "defect_type_confusion": {
+        "none": {
+          "none": 1
+        },
+        "stringing": {
+          "none": 1
+        },
+        "spaghetti": {
+          "other": 1
+        },
+        "detachment": {
+          "other": 1
+        }
+      },
+      "action_confusion": {
+        "continue": {
+          "continue": 1
+        },
+        "inspect": {
+          "continue": 1
+        },
+        "pause_recommended": {
+          "inspect": 1,
+          "pause_recommended": 1
         }
       },
       "unknown_task_ids": []

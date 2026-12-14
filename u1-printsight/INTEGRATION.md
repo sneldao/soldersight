@@ -74,8 +74,9 @@ python3 u1-printsight/grader.py \
 ```
 
 The generated `.json` report includes per-defect, per-printer, per-modality,
-confidence, cost, and latency slices. A monitoring tool should report those
-rather than a single accuracy number.
+per-group robustness, defect-type confusion, confidence, cost, and latency
+slices. A monitoring tool should report those rather than a single accuracy
+number.
 
 ## Boundary
 

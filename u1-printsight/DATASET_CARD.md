@@ -45,9 +45,13 @@ The corpus is a curated subset of
 [`Alex-Ultra/3d-cli-print-monitoring-frames`](https://huggingface.co/datasets/Alex-Ultra/3d-cli-print-monitoring-frames),
 pinned at revision `4e51f01634fd54ff2a70c9d4158d6e461da83eff`.
 
-Upstream rows, files, hashes, original labels, review status, license, and attribution are preserved in `tasks/seed/provenance.jsonl`. The upstream label manifest is cached at `data/source_cache/alex-ultra-labels-4e51f016.jsonl` so the selection is auditable offline after the first build.
+Upstream rows, files, hashes, original labels, review status, license, and attribution are preserved in `tasks/seed/provenance.jsonl`. `build_seed.py` can cache the roughly 1 MiB upstream label manifest at the gitignored path `data/source_cache/alex-ultra-labels-4e51f016.jsonl` for offline rebuilds; that cache is not committed and may be deleted to save disk, in which case the same pinned metadata is downloaded again.
 
 `seed_manifest.json` is the selection of record. `build_seed.py` downloads only the curated images, verifies SHA-256 against the upstream manifest, and regenerates `tasks/seed/tasks.jsonl` plus provenance.
+
+## Upstream pool coverage
+
+`results/UPSTREAM_COVERAGE_AUDIT.md` analyzes the full pinned upstream label metadata, not just the selected rows. The key limitation is that the U1 pool is large but overwhelmingly healthy: 421 of 435 U1 rows are labeled healthy, 7 are empty-bed idle frames, and 7 are uncertain. It does not provide diverse independently verified U1 failure events. Therefore adding more U1 rows from this source would mostly inflate clean-negative accuracy rather than strengthen positive-event coverage.
 
 ## Labeling process and limitations
 
