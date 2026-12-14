@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Prove the U1 PrintSight grader accepts correct answers and rejects bad ones.
+
+python3 u1-printsight/selftest.py
+"""
+
+import json
+import sys
+from pathlib import Path
+
+from u1_printsight.baselines import run_baseline
+from u1_printsight.grader import grade_rows, write_report
+from u1_printsight.io import load_jsonl, write_jsonl
+from validate_tasks import validate_file
+
+ROOT = Path(__file__).resolve().parent
+
+
+def main():
+    tasks_path = ROOT / "tasks" / "fixtures" / "tasks.jsonl"
+    ref_path = ROOT / "reference" / "reference_predictions.jsonl"
+    null_path = ROOT / "reference" / "null_predictions.jsonl"
+    inconsistent_path = ROOT / "reference" / "inconsistent_predictions.jsonl"
+
+    tasks, task_errors = validate_file(tasks_path)
+    checks = [("fixture task schema/files valid", not task_errors, task_errors)]
+
+    reference = grade_rows(tasks, load_jsonl(ref_path))["metrics"]
+    null = grade_rows(tasks, load_jsonl(null_path))["metrics"]
+    inconsistent = grade_rows(tasks, load_jsonl(inconsistent_path))["metrics"]
+
+    for key in (
+        "exact_accuracy",
+        "defect_type_accuracy",
+        "severity_accuracy",
+        "action_accuracy",
+    ):
+        checks.append(
+            (f"reference {key} == 1.0", reference[key] == 1.0, reference[key])
+        )
+    checks.extend(
+        [
+            (
+                "reference false_alarm_rate == 0.0",
+                reference["false_alarm_rate"] == 0.0,
+                reference["false_alarm_rate"],
+            ),
+            (
+                "reference missed_print_kill_rate == 0.0",
+                reference["missed_print_kill_rate"] == 0.0,
+                reference["missed_print_kill_rate"],
+            ),
+            (
+                "reference inconsistent_rate == 0.0",
+                reference["inconsistent_rate"] == 0.0,
+                reference["inconsistent_rate"],
+            ),
+            (
+                "null missed_defect_rate == 1.0",
+                null["missed_defect_rate"] == 1.0,
+                null["missed_defect_rate"],
+            ),
+            (
+                "null missed_print_kill_rate == 1.0",
+                null["missed_print_kill_rate"] == 1.0,
+                null["missed_print_kill_rate"],
+            ),
+            (
+                "null false_alarm_rate == 0.0",
+                null["false_alarm_rate"] == 0.0,
+                null["false_alarm_rate"],
+            ),
+            (
+                "null detection TPR == 0.0",
+                null["detection"]["tpr"] == 0.0,
+                null["detection"]["tpr"],
+            ),
+            (
+                "null detection FPR == 0.0",
+                null["detection"]["fpr"] == 0.0,
+                null["detection"]["fpr"],
+            ),
+            (
+                "inconsistent fixture inconsistent_rate == 1.0",
+                inconsistent["inconsistent_rate"] == 1.0,
+                inconsistent["inconsistent_rate"],
+            ),
+        ]
+    )
+
+    constant_rows = run_baseline(tasks, tasks_path.parent, "constant-continue")
+    image_rows = run_baseline(tasks, tasks_path.parent, "image-diff")
+    constant = grade_rows(tasks, constant_rows)["metrics"]
+    image = grade_rows(tasks, image_rows)["metrics"]
+    checks.extend(
+        [
+            (
+                "constant baseline reproduces null behavior",
+                constant["missed_defect_rate"] == 1.0
+                and constant["false_alarm_rate"] == 0.0,
+                (constant["missed_defect_rate"], constant["false_alarm_rate"]),
+            ),
+            (
+                "image-diff flags catastrophic synthetic detachment",
+                image["missed_print_kill_rate"] < 1.0,
+                image["missed_print_kill_rate"],
+            ),
+            (
+                "image-diff does not false-alarm clean fixture",
+                image["false_alarm_rate"] == 0.0,
+                image["false_alarm_rate"],
+            ),
+        ]
+    )
+
+    results_dir = ROOT / "results"
+    write_jsonl(results_dir / "constant_predictions.jsonl", constant_rows)
+    write_jsonl(results_dir / "image_diff_predictions.jsonl", image_rows)
+    reports = {
+        "reference": grade_rows(tasks, load_jsonl(ref_path)),
+        "null-continue": grade_rows(tasks, load_jsonl(null_path)),
+        "constant-continue": grade_rows(tasks, constant_rows),
+        "image-diff": grade_rows(tasks, image_rows),
+    }
+    json_report = write_report(reports, results_dir / "fixture_report.md")
+    selftest_path = results_dir / "selftest.json"
+    selftest_path.write_text(
+        json.dumps(
+            {
+                "checks": checks,
+                "metrics": {k: v["metrics"] for k, v in reports.items()},
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    failed = [check for check in checks if not check[1]]
+    for name, ok, value in checks:
+        print(f"{'PASS' if ok else 'FAIL'}  {name}  (got {value})")
+    print(f"\nwrote {selftest_path}")
+    print(f"wrote {results_dir / 'fixture_report.md'}")
+    print(f"wrote {json_report}")
+    if failed:
+        sys.exit(f"{len(failed)} self-test check(s) failed")
+    print("all U1 PrintSight self-tests passed")
+
+
+if __name__ == "__main__":
+    main()

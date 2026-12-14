@@ -1,0 +1,4 @@
+{"action":"continue","confidence":0.9,"defect_type":"spaghetti","evidence":"intentionally inconsistent self-test fixture","model":"inconsistent-fixture","severity":"print_kill","task_id":"fixture-clean-negative"}
+{"action":"continue","confidence":0.9,"defect_type":"spaghetti","evidence":"intentionally inconsistent self-test fixture","model":"inconsistent-fixture","severity":"print_kill","task_id":"fixture-stringing"}
+{"action":"continue","confidence":0.9,"defect_type":"spaghetti","evidence":"intentionally inconsistent self-test fixture","model":"inconsistent-fixture","severity":"print_kill","task_id":"fixture-spaghetti"}
+{"action":"continue","confidence":0.9,"defect_type":"spaghetti","evidence":"intentionally inconsistent self-test fixture","model":"inconsistent-fixture","severity":"print_kill","task_id":"fixture-detachment"}

@@ -1,0 +1,157 @@
+# Snapmaker U1 submission draft — U1 PrintSight Eval
+
+Form-ready copy for the Phase 2 forum template. This is a **draft**, not a claim of finished implementation. Replace every bracketed slot with measured evidence before posting. Strategy and gates: [snapmaker-u1-innovation-fund.md](snapmaker-u1-innovation-fund.md).
+
+## Administrative answers
+
+### I have read and understood all rules of the Innovation Fund Phase 2
+
+on
+
+### I consent to my project information (username, project cover, summary, etc.) being publicly displayed for review and showcase
+
+on
+
+### Username (for public display)
+
+`[forum username]`
+
+### Project name
+
+**U1 PrintSight Eval**
+
+### Project URL
+
+`https://github.com/sneldao/soldersight/tree/main/u1-printsight`
+
+Canonical package URL once pushed. Do **not** post it before confirming the directory is public on GitHub; use the existing repo rather than creating a fresh GitHub repo late because new links have triggered the forum spam filter.
+
+### Project cover
+
+Draft asset: `u1-printsight/results/cover_draft.jpg` (1200×630), generated reproducibly by `u1-printsight/make_evidence_assets.py`.
+
+It uses real licensed seed frames, states the pilot limitation on the image, and does not imply that we own or have validated a physical U1. Before posting, inspect the rendered image and keep `u1-printsight/results/EVIDENCE_ASSETS.md` attribution with the repo.
+
+### Project Category
+
+**Software**
+
+Recommended tags: `software`, `U1-Sponsorship`.
+
+### Open Source Status
+
+**Open Source**
+
+Original SolderSight/U1 PrintSight software and documentation are MIT-licensed. Third-party seed images and derived annotations remain under their own per-row licenses, including CC-BY-4.0 and CC-BY-SA-4.0, with attribution and ShareAlike notices preserved in `u1-printsight/tasks/seed/ATTRIBUTION.md`.
+
+### Please specify the open source license used by this project
+
+**MIT for original software/documentation; dataset images/annotations remain under their documented per-row CC licenses**
+
+### Cash Fund or U1 Hardware Sponsorship
+
+**U1 Hardware Sponsorship**
+
+### Originality
+
+**Derivative / Improvement**
+
+### If based on an existing project — your independent contribution
+
+U1 PrintSight Eval adapts evaluation methods from my prior SolderSight project: deterministic visual-inspection tasks, reference/no-reference comparisons, false-alarm analysis, correction measurement, and independent verification. SolderSight itself is PCB inspection infrastructure and is **not** being presented as a finished U1 product.
+
+The new contribution for this competition is the additive-manufacturing and U1-specific layer:
+
+- a print-failure task and label schema (`u1-printsight/SCHEMA.md`);
+- a licensed pilot seed benchmark of real print frames with clean and defective cases (`u1-printsight/tasks/seed/`);
+- a deterministic grader, clean-room selftest, and validators for defect type, severity, recommended action, confidence, consistency, and evidence;
+- constant and reference-frame image-difference baselines, plus an OpenAI-compatible vision-model runner that requires explicit paid-API acknowledgement and records cost/latency/raw output;
+- task metadata for printer domain, capture geometry, label provenance, layer, active toolhead, toolchange windows, and print state;
+- a validation protocol for the U1 chamber camera and stock printer behavior (`u1-printsight/VALIDATION_PROTOCOL.md`);
+- integration documentation so monitoring projects such as U1 Guardian or U1 PrintGuard can be evaluated rather than duplicated.
+
+### Is it a paid project?
+
+No
+
+## Project Summary draft
+
+**U1 PrintSight Eval is a benchmark and verification harness for camera-based print-failure detection on the Snapmaker U1.**
+
+AI print monitoring is only useful if we can measure when it works. A detector that catches spaghetti but false-alarms on normal toolchanges is not safe to trust with unattended printing. PrintSight treats failure detection as an evaluated manufacturing decision: a frame or short clip, optionally paired with a reference frame and printer telemetry, must produce a defect type, severity, recommended action, confidence, and evidence. A deterministic grader scores the answer against labeled examples — no LLM judge deciding its own benchmark.
+
+The project builds on evaluation methods I developed for SolderSight, a PCB visual-inspection benchmark and triage system. That prior work showed why this measurement layer matters: strong vision models can over-flag clean manufacturing inputs, miss fatal defects, and state high confidence even when wrong. For the U1, the same question is sharper because normal operation includes four toolheads, toolchanges, multicolor material transitions, nozzle parking, prime-tower motion, and chamber-camera lighting shifts.
+
+The initial competition deliverable is a working seed benchmark. The pilot infrastructure already exists and is being expanded before posting:
+
+- a licensed real-image print-failure task corpus, including clean-print negatives — **61 pilot tasks across 42 source groups as of Dec 14; human audit and defect-domain expansion remain necessary before posting**;
+- deterministic grader, selftest, and reproduction commands;
+- image-only and reference-frame evaluation arms, with telemetry-conditioned arms where data permits;
+- constant and image-difference baselines, plus an owner-approved 20-task vision-model smoke arm for plumbing and failure-mode inspection;
+- false-alarm, missed print-kill, confidence, cost, and latency analysis;
+- dataset cards with license, source, capture geometry, label provenance, and U1 domain-mismatch notes;
+- integration schema for print-monitoring tools.
+
+I am applying for **U1 Hardware Sponsorship** because the missing evidence is specifically owner-controlled U1 evidence. A small number of licensed third-party U1 frames can seed the visual domain, but public datasets cannot establish stock-firmware camera access, live frame timing, repeatable lighting/filament conditions, toolchange artifacts synchronized with telemetry, four-toolhead state, or controlled multicolor failure appearance. With a U1 I would validate the benchmark on stock firmware, build a clean-print negative corpus, record controlled sacrificial failures, and publish a U1-specific version other monitoring projects can test against.
+
+This is not a printer-control system and does not modify firmware. It is measurement infrastructure intended to complement monitoring tools such as U1 Guardian, U1 PrintGuard, and U1 Doctor.
+
+## Current status section draft
+
+Use this only after replacing bracketed slots with facts. Current verified pilot status as of Dec 14:
+
+- Implemented and reproducible now: task schema, JSONL validator, deterministic grader, clean-room selftest, constant baseline, reference-frame image-difference baseline, dataset card, attribution, provenance, SHA256-pinned seed builder, integration contract, draft evidence assets, and an optional paid-API vision runner. Final submission must add the exact pushed commit hash.
+- Pilot seed corpus: **61 real-image tasks across 42 source groups** spanning `none` (34), `spaghetti` (19), `stringing` (4), and `underextrusion` (4); licenses/provenance documented in `u1-printsight/tasks/seed/ATTRIBUTION.md` and `u1-printsight/DATASET_CARD.md`.
+- Domain split: **22 upstream-labeled Snapmaker U1 chamber-camera frames** and **39 non-U1 SKZ platform-camera frames**. The U1 rows are visually useful but legacy/unverified upstream and must not be described as owner-controlled validation.
+- Reference coverage: **five pilot frame pairs**; the other 56 tasks are single-frame.
+- Label audit: two upstream underextrusion rows whose visible frames looked smooth were removed; a poor-first-layer candidate was excluded because the image did not support the label. This is documented as upstream label noise, not hidden.
+- Measured pilot headline: the constant baseline reaches 0.557 exact accuracy only because clean/continue is the majority class, while missing every defective case; the image-diff baseline also reaches 0.557 exact accuracy with zero false alarms, misses 81.5% of defective cases overall, but detects all five reference-paired failures as changed while usually failing to name the exact defect/severity. These are baseline diagnostics on a small pilot, not evidence that print monitoring is solved.
+- Measured vision smoke: `nvidia/Nemotron-3.5-Super-VL` through Nebius Token Factory completed 20/20 stratified tasks with no parse/API errors at low detail, exact accuracy 0.550, defect-type accuracy 0.600, action accuracy 0.750, no false alarms on 8 clean negatives, missed 4/12 defective tasks, mean latency 4.327 s, and estimated list-price cost $0.035811 total. It correctly flagged all sampled U1 stringing cases as abnormal but overcalled them as print-kill spaghetti; underextrusion remains a hard failure mode. This is a smoke sample, not a full benchmark claim.
+- Not yet validated: owner-controlled U1 chamber-camera footage, stock firmware camera behavior, U1 telemetry timing, four-toolhead-specific artifacts, broad reference pairing, full-corpus vision-model performance, high-detail/small-model comparisons, and final-scale corpus quality.
+- Synthetic data: none in the current pilot seed.
+
+## Why hardware sponsorship is needed
+
+A physical U1 is required to validate:
+
+1. owner-controlled chamber-camera viewpoint, resolution, distortion, compression, lighting, live capture quality, and access behavior;
+2. frame timing relative to layer changes and toolchanges, synchronized with available telemetry;
+3. normal false-alarm triggers: toolhead parking, prime-tower movement, color changes, enclosure lighting, and occlusion;
+4. U1 telemetry available through stock or documented interfaces;
+5. four-toolhead and multicolor-specific defects;
+6. transfer of thresholds learned from non-U1 public datasets.
+
+Planned first six weeks after receiving the printer:
+
+1. stock setup, read-only capture, camera/telemetry inventory;
+2. normal single-color and multicolor prints for clean-negative data;
+3. controlled non-destructive anomaly capture;
+4. controlled sacrificial failure prints;
+5. benchmark transfer evaluation on U1 footage;
+6. public U1 benchmark release, integration examples, and replication guide.
+
+No deliberate collision, overheating, firmware interference, or safety-system interference is part of the validation plan.
+
+## Evidence reply draft
+
+Keep the main post compact, then add one evidence reply after posting:
+
+1. benchmark card: task counts, classes, source/license table;
+2. reproduction block: exact commands and commit hash;
+3. baseline table: accuracy, false alarm, missed print-kill, cost, latency;
+4. two or three visual examples, including one clean negative and one difficult failure;
+5. known limitations and what real U1 validation will test;
+6. explicit invitation for monitoring-project authors to use or critique the schema.
+
+## Pre-posting checklist
+
+- [ ] Project URL points at the existing public repo's U1 package or README section; no last-minute fresh repository unless necessary.
+- [ ] License decision is final and consistent across form/repo.
+- [ ] Originality is marked **Derivative / Improvement**.
+- [ ] README states what is proven now vs awaiting U1 validation.
+- [ ] Grader selftest passes from a clean checkout.
+- [ ] No unlicensed images are redistributed.
+- [ ] No downloaded dataset bulk is committed accidentally.
+- [ ] No private API keys or dataset URLs with credentials are present.
+- [ ] Cover image does not imply a physical U1 we do not have.
+- [ ] Post is submitted by Dec 21 if possible, and no later than Dec 22 except for organizer/link blockage.

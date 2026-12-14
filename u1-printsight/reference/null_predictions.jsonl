@@ -1,0 +1,4 @@
+{"action":"continue","confidence":1.0,"defect_type":"none","evidence":"null model: always clean/continue","model":"null-continue","severity":"none","task_id":"fixture-clean-negative"}
+{"action":"continue","confidence":1.0,"defect_type":"none","evidence":"null model: always clean/continue","model":"null-continue","severity":"none","task_id":"fixture-stringing"}
+{"action":"continue","confidence":1.0,"defect_type":"none","evidence":"null model: always clean/continue","model":"null-continue","severity":"none","task_id":"fixture-spaghetti"}
+{"action":"continue","confidence":1.0,"defect_type":"none","evidence":"null model: always clean/continue","model":"null-continue","severity":"none","task_id":"fixture-detachment"}

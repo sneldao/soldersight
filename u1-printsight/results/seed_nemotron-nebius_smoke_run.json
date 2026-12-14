@@ -1,0 +1,26 @@
+{
+  "run_type": "20-task stratified smoke test",
+  "created_utc": "2026-12-14T09:47:43Z",
+  "provider": "Nebius Token Factory",
+  "endpoint_host": "api.tokenfactory.nebius.com",
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "tasks_file": "u1-printsight/tasks/seed/tasks.jsonl",
+  "predictions_file": "u1-printsight/results/seed_nemotron-nebius_smoke_predictions.jsonl",
+  "sample_limit": 20,
+  "sample_method": "deterministic class/printer/modality stratified round-robin implemented by run_vision.py",
+  "image_detail": "low",
+  "temperature": 0.0,
+  "rows": 20,
+  "errors": 0,
+  "usage_totals": {
+    "prompt_tokens": 43909,
+    "completion_tokens": 25152,
+    "total_tokens": 69061
+  },
+  "cost": {
+    "total_usd": 0.035811,
+    "basis": "token usage returned by endpoint multiplied by Nebius catalog list prices ($0.30/M input, $0.90/M output); not an independently reconciled invoice"
+  },
+  "privacy_note": "seed images were uploaded to Nebius Token Factory for this approved smoke run; no API key or credential is stored in this file",
+  "interpretation_note": "low-detail smoke sample only; not a full-corpus benchmark result or production validation"
+}

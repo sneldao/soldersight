@@ -1,0 +1,294 @@
+# Snapmaker U1 Innovation Fund — priority submission plan
+
+Owner decision, Dec 14 2026: **this is the priority Snapmaker submission.** The owner does **not** have access to a Snapmaker U1, so the only plausible track is **U1 Hardware Sponsorship**. Cash Fund is not appropriate unless real U1 access appears before submission.
+
+This file is the binding strategy. The form-ready draft lives in [SUBMISSION_SNAPMAKER_U1.md](SUBMISSION_SNAPMAKER_U1.md). Nothing here is evidence that the U1 project has already been implemented; it is the scope and gate for building it.
+
+## 1. Deadline and rules that shape the project
+
+Authoritative starting point: [Phase 2 submission category rules](https://forum.snapmaker.com/t/read-first-about-the-innovation-fund-phase-2-project-submission-category/43732).
+
+- Forum submissions close **2026-12-24 23:59 UTC**. As of Dec 14 UTC, there are about **10.5 days** left.
+- Final score: **80% technical committee + 20% community vote**.
+- Only the **top 10 U1 Hardware Sponsorship** projects by community vote enter deep technical review.
+- Judging dimensions: project innovation, technical depth/explainability, completeness, and U1 ecosystem contribution.
+- Hardware Sponsorship is explicitly for idea-stage projects where the entrant has no U1 available for validation. That is our exact situation.
+- Hardware sponsorship may have shipping/logistics restrictions.
+- The written completeness criterion says validated on physical U1 hardware. That is in tension with the sponsorship track's purpose. We must not hide this: submit a working pre-hardware benchmark, then present a concrete U1 validation protocol rather than claiming validation we do not have.
+- Public forum posts are the default. Unlisted/private sponsorship entries miss the community vote and regular review queue, so privacy is not attractive here.
+- Multiple distinct submissions are allowed, but Clawdy is only a fallback. Do not split effort into two full builds.
+- New GitHub repositories less than 24 hours old and some hosted domains have triggered the forum spam filter. Default implementation location is therefore the existing public `sneldao/soldersight` repository under a new top-level `u1-printsight/` package; do not create a fresh repository unless the owner explicitly wants a split. Create/check the forum account early and aim to post by **Dec 21** because the vote may already be open; treat Dec 22 as the latest safe logistics date, not the target.
+
+Dates are inconsistent across Snapmaker pages for parts of the voting window. Treat **Dec 24 23:59 UTC** as the hard operational deadline and verify the vote date only after the post is live.
+
+## 2. Submission thesis
+
+Working title: **U1 PrintSight Eval**.
+
+> A deterministic benchmark and verification harness for camera-based U1 print-failure detection — measuring whether AI monitoring actually works before users trust it with unattended prints.
+
+The submission should be **evaluation infrastructure**, not another print monitor.
+
+Existing monitoring projects collect frames, telemetry, logs, or incident clips. What the ecosystem lacks is a reproducible way to answer:
+
+- Does the detector catch real failures?
+- How often does it false-alarm on clean prints?
+- Does a reference frame or expected-layer comparison help?
+- Does telemetry reduce uncertainty?
+- What does each check cost in latency, tokens, or money?
+- Can a second verifier catch a model whose words contradict its own evidence?
+
+That is the exact discipline SolderSight already built for PCB inspection. The Snapmaker entry is a domain port plus new U1-specific infrastructure, not a rebrand.
+
+## 3. Position against the current field
+
+Forum scrape on Dec 14 UTC: approximately **105 non-pinned submissions**, with about **64 Cash Fund**, **30 U1 Sponsorship**, and 11 untagged/other. Counts will change before deadline.
+
+Relevant competitors and complements:
+
+| Project | What it does | Our position |
+| --- | --- | --- |
+| [U1 Guardian](https://forum.snapmaker.com/t/u1-guardian-see-how-and-why-a-print-failed-with-video-of-the-error/44563) | Rolling failure clips, logs, timelines, and AI frame checks; tested on one U1 | Complement. Guardian is a system under test; PrintSight measures whether such checks are accurate and calibrated. |
+| [U1 PrintGuard](https://forum.snapmaker.com/t/u1-printguard-local-monitoring-and-intelligent-diagnostics-for-snapmaker-u1/44805) | Proposed local monitoring/diagnostics with telemetry, synthetic demo, sponsorship request | Adjacent. It is a monitoring product; we are evaluation infrastructure. |
+| [U1 Doctor](https://forum.snapmaker.com/t/u1-doctor-owner-readable-evidence-for-every-u1-error-local-read-only/44124) | Owner-readable evidence for U1 errors, read-only sessions | Complement. Its evidence can become benchmark tasks if licensing/consent permit. |
+| U1 Dry Run / U1 Twin | Firmware/file testing without a printer | Adjacent validation infrastructure, but not camera/vision QA. |
+| U1 Scan Studio | Very strong U1-camera 3D scanning project | Not a competitor, but proof that the U1 camera can supply useful geometric evidence. |
+
+No visible entry is primarily a benchmark for vision-based print-failure detection. That is the whitespace.
+
+## 4. Reusable SolderSight assets — and what must be new
+
+Reusable prior art from this repository:
+
+- deterministic task/grader/selftest structure from `eval/`;
+- reference-vs-no-reference evaluation discipline;
+- measured false-alarm and missed-defect analysis;
+- cost/latency/confidence reporting;
+- corrections-to-instructions adaptation as a measurable comparison lane;
+- independent verifier/policy-gate pattern;
+- honest negative-result posture: if vision models are unreliable, show the numbers instead of hiding them.
+
+These are methods, not a finished U1 product. The new contribution must be explicit:
+
+1. U1 print-failure task schema and label vocabulary.
+2. Licensed seed dataset/benchmark for additive-manufacturing frames.
+3. Deterministic grader and selftest for the new domain.
+4. Baseline detectors and reference/telemetry ablations.
+5. U1-specific metadata model: layer, active toolhead, toolchange window, temperatures, print state, camera viewpoint.
+6. U1 validation protocol for stock firmware, chamber camera, and Moonraker-compatible telemetry.
+7. Documentation and examples that let other monitoring tools be evaluated.
+
+Because the core builds on prior SolderSight work, the originality field must be **Derivative / Improvement**, not “Original New Idea.” Misrepresenting this would create exactly the kind of originality dispute Phase 1 attracted.
+
+## 5. Non-goals
+
+Do not scope the first submission as:
+
+- a real-time monitoring daemon;
+- a system that pauses or controls the printer;
+- a firmware modification;
+- a cloud-only SaaS;
+- a general PCB-inspection demo with “U1” added to the title;
+- a claim that generated synthetic data proves real-world accuracy;
+- a competitor replacement for U1 Guardian, U1 PrintGuard, or U1 Doctor.
+
+Read-only integration examples are acceptable. Printer control is out of scope.
+
+## 6. Benchmark design
+
+### Task input
+
+Each task should be small and inspectable:
+
+```json
+{
+  "task_id": "u1ps_seed_0001",
+  "modality": "frame_pair",
+  "image": "images/u1ps_seed_0001/current.jpg",
+  "reference_image": "images/u1ps_seed_0001/reference.jpg",
+  "telemetry": {
+    "printer": "other",
+    "layer": 42,
+    "active_toolhead": null,
+    "seconds_since_toolchange": null,
+    "print_state": "printing"
+  },
+  "source": {
+    "dataset": "source-name",
+    "license": "verified-license",
+    "url": "source-url"
+  }
+}
+```
+
+`modality` is one of `frame`, `frame_pair`, or `short_clip`. `printer` is `u1`, `other`, or `unknown`; non-U1 seed data must not be silently treated as U1 evidence. `active_toolhead` is `T0`–`T3` or null, and telemetry fields may be null when the source dataset cannot establish them.
+
+### Required model output
+
+```json
+{
+  "defect_type": "stringing",
+  "severity": "cosmetic",
+  "action": "inspect",
+  "confidence": 0.72,
+  "evidence": "fine strands between separated features; object remains attached"
+}
+```
+
+Allowed defect types: `none`, `spaghetti`, `layer_shift`, `detachment`, `underextrusion`, `stringing`, `blobbing`, `warping`, `color_contamination`, `toolchange_anomaly`, `other`. Allowed severities: `none`, `cosmetic`, `recoverable`, `print_kill`, `unsafe_unknown`. Allowed actions: `continue`, `inspect`, `pause_recommended`.
+
+The first version should grade `defect_type`, `severity`, and `action` deterministically. Confidence is analyzed, not exact-matched. Evidence is retained for verifier analysis, not judged by an LLM as part of the score.
+
+### Evaluation arms
+
+1. **No reference:** frame/clip only.
+2. **Temporal reference:** current frame plus a prior clean/reference frame when available.
+3. **Telemetry-conditioned:** image plus layer/toolhead/print-state context.
+4. **Human correction lane, optional:** after one operator correction, does the detector improve measurably on a held-out slice?
+
+The important comparison is not one model's leaderboard score. It is whether reference evidence and telemetry reduce false alarms and missed print-kill failures.
+
+### Baselines
+
+Minimum credible baseline set:
+
+- deterministic image-diff / change-detection baseline;
+- one frontier vision model;
+- one lower-cost or local vision model if practical;
+- constant-action baseline (`continue`) to expose class imbalance.
+
+Each result must report accuracy, false-alarm rate on clean inputs, missed print-kill rate, cost, latency, and confidence behavior. Small-sample uncertainty must be visible rather than hidden.
+
+**First smoke evidence, Dec 14:** `nvidia/Nemotron-3.5-Super-VL` through Nebius Token Factory completed all 20 stratified smoke tasks at low image detail with no API/parse failures. On that matched sample it reached exact accuracy 0.550, defect-type accuracy 0.600, action accuracy 0.750, false alarm 0/8, missed defect 4/12, mean latency 4.327 s, and estimated list-price cost **$0.035811 total**. It beat constant/image-diff floors on detection, but the failure modes are important: U1 loose-filament/stringing cases were overcalled as print-kill spaghetti and underextrusion was missed or renamed. This validates the harness plumbing and demonstrates the value of deterministic error analysis; it is **not** a full-corpus benchmark claim or evidence that the model is production-ready.
+
+## 7. Dataset and licensing strategy
+
+Dataset quality and licensing are the highest-risk part of the build.
+
+**Pilot secured on Dec 14.** The first seed corpus uses the public [`Alex-Ultra/3d-cli-print-monitoring-frames`](https://huggingface.co/datasets/Alex-Ultra/3d-cli-print-monitoring-frames) collection at pinned revision `4e51f01634fd54ff2a70c9d4158d6e461da83eff`. It is valuable because it combines:
+
+- CC-BY-4.0 Snapmaker U1 chamber-camera frames — visually U1-specific, but legacy/unverified upstream and therefore only usable after explicit review/disclosure;
+- CC-BY-SA-4.0 SKZ platform-camera frames with upstream defect annotations — not U1-domain, but licensed and useful for spaghetti/underextrusion/negative diversity.
+
+The current package builds a **61-task pilot seed across 42 source groups** by targeted download (~18 MiB, not a dataset-archive bulk download), preserves hashes/provenance/licenses, and labels the remaining uncertainty honestly in `u1-printsight/DATASET_CARD.md`. This passes the initial licensing gate and the minimum scale gate for a carefully documented pilot. It is still not audited enough or domain-diverse enough for final benchmark claims.
+
+Backup/expansion sources:
+
+- Zenodo additive-manufacturing defect dataset: CC-BY, but approximately **48 GB** in full. Do **not** bulk-download it. If used, selectively extract a small stratified subset with owner approval.
+- Hugging Face nozzle-camera defect dataset: large, many files; the SKZ redistribution used above has clearer per-row provenance than using the original archive blindly.
+- Roboflow print-failure datasets: useful class coverage, but dataset licensing/API terms must be verified before redistribution.
+- Minds-R-Lab 3D printing defect dataset: small repository, but no license was visible in the initial check; do not use unless permission/license is explicit.
+- Public videos/forum images: do not scrape or redistribute without permission.
+- Synthetic/rendered frames: useful for controlled ablations, but must be labeled synthetic and cannot be the sole evidence.
+
+Acceptance gates:
+
+1. Every image has a traceable source and license or explicit permission.
+2. Clean/okay cases are included, not just obvious catastrophic failures.
+3. At least one print-kill class and one subtle/cosmetic class are included.
+4. The final seed corpus is stratified and small enough to audit — target **150–300 tasks** if label quality can be maintained; treat **60+ carefully documented tasks** as the minimum credible public benchmark. The current 61-task seed meets that scale minimum but still needs audit and defect/domain diversification.
+5. Redistribution is separate from download scripts; do not commit assets the license does not permit us to redistribute. CC-BY-SA assets and derived annotations must retain ShareAlike notices rather than being absorbed into the repo's eventual code license.
+6. Dataset cards name viewpoint, printer type, lighting, capture geometry, labeling method, label provenance, group leakage risks, and known domain mismatch with the U1 chamber camera.
+7. U1 legacy/unverified frames cannot become scored truth merely because the upstream dataset calls them healthy; each inclusion needs explicit review status and limitation language.
+
+The initial licensing gate and 60-task minimum scale gate are now passed at pilot scale. The remaining Dec 16 gate is auditability and diversity: either improve human review, reference/negative coverage, and defect breadth, or narrow the public claims to the working pilot rather than inflating it.
+
+## 8. U1 Hardware Sponsorship justification
+
+The hardware request must be specific. Licensed third-party U1 frames give us a small static visual prior, but they do not establish owner-controlled camera behavior, telemetry, timing, or repeatable failure conditions. A U1 is still needed to validate things public datasets cannot establish:
+
+- actual owner-controlled chamber-camera viewpoint, resolution, exposure, distortion, compression, lighting, and live capture timing;
+- camera access behavior on stock firmware;
+- frame timing relative to layer and toolchange events;
+- four-toolhead failure modes and toolchange/parking anomalies;
+- multicolor and multi-material visual artifacts;
+- Moonraker/stock-firmware telemetry fields available without modifying the printer;
+- false alarms caused by normal U1 toolchanges, nozzle parking, prime tower motion, and enclosure lighting;
+- whether benchmark thresholds transfer from non-U1 datasets to real U1 footage.
+
+### Validation plan after receiving a U1
+
+First six weeks, modeled on what sponsorship entrants are already proposing:
+
+1. **Week 1:** stock setup, camera capture, telemetry inventory, safety/read-only boundary.
+2. **Week 2:** record normal single-color and multicolor prints; build clean-print negative corpus.
+3. **Week 3:** controlled non-destructive anomaly cases: detached object, paused print, partial occlusion, lighting shifts, toolchange windows.
+4. **Week 4:** controlled print-kill failures in sacrificial prints; label and audit all clips.
+5. **Week 5:** run benchmark arms against U1 footage; compare transfer from public datasets.
+6. **Week 6:** publish U1-specific benchmark version, integration examples, limitations, and replication guide.
+
+No unsafe failure induction: no deliberate collisions, overheating, firmware interference, or obstruction of safety systems.
+
+## 9. Build plan through the deadline
+
+Today is Dec 14 UTC. This schedule assumes the owner can put real time into the project; if not, narrow rather than fake completeness.
+
+| Date | Deliverable |
+| --- | --- |
+| Dec 14 | **Done:** package boundary created; schema/validator/grader/selftest implemented; constant and image-diff baselines running with cost/latency fields; 61-task licensed real-image pilot seed across 42 groups built with provenance, attribution, label-noise notes, and five reference pairs; integration contract, draft cover/evidence sheet, audit sheets, and optional paid-API vision runner added. Owner approved MIT for original software/docs with per-row CC data notices. Forum check completed: no existing browser session; signup starts with email-only continue/verification, while login supports password, one-time email code, Discourse ID, or passkey. Owner-approved 20-task Nebius/Nemotron vision smoke completed successfully and the exposed temporary API key was revoked afterward. **Still open:** owner must complete/verify the forum account before posting. |
+| Dec 15 | Human/owner review of pilot labels using `u1-printsight/results/audit_sheets/`, especially U1 negatives, the single U1 stringing event, and CC-BY-SA handling. Expand reference pairs and hard negatives only where visual evidence is defensible. |
+| Dec 16 | **Audit/diversity gate.** The 60-task scale minimum is already met. Improve auditability, defect breadth, and reference/negative coverage; do not expand toward 150+ if that would reintroduce frame-level label noise. Freeze task schema and label vocabulary. |
+| Dec 17 | Human/owner audit pass on the expanded seed; visual evidence review; small vision-runner smoke test only if API cost/upload is approved. |
+| Dec 18 | Reference-arm analysis, per-modality/per-source interpretation, integration examples, and explicit negative-result analysis where references are absent or contaminated. |
+| Dec 19 | Vision-model baseline results on a small stratified slice if owner approves API cost; cost/latency capture. **Reproducibility gate:** another person must be able to run the grader without private state. |
+| Dec 20 | Reference/telemetry ablations where data permits; integration examples for monitoring tools. |
+| Dec 21 | README, user guide, dataset card, validation protocol, limitations, screenshots/figures. Submission copy updated with real metrics only. **Initial forum post target** once the minimum benchmark is reproducible. |
+| Dec 22 | **Latest safe posting date.** Fix link/account problems, answer questions, and add one concise evidence reply. No scope expansion. |
+| Dec 23 | Answer community questions and correct mistakes. No new features. |
+| Dec 24 | Final small edits before 23:59 UTC. No new features. |
+
+## 10. Scoring narrative
+
+### Project innovation
+
+The innovation is not “AI watches a print.” It is a measurement layer that treats print-failure detection as an evaluated, adversarial, evidence-driven manufacturing judgment. Reference-aware evaluation and independent verification are the differentiators.
+
+### Technical depth and explainability
+
+The project must expose task schema, grader logic, failure classes, ablations, telemetry assumptions, camera-domain limits, and exact reproduction commands. Every number needs a script and a frozen prediction ledger.
+
+### Completeness
+
+Before hardware, completeness means a working benchmark with docs/tests/selftest and a reproducible seed corpus — not a claimed production monitor. The submission must explicitly separate:
+
+- proven now on licensed non-U1/synthetic data;
+- planned validation on U1 hardware;
+- unknown until hardware arrives.
+
+### U1 ecosystem contribution
+
+The artifact is reusable by other U1 developers: a task schema, dataset card, grader, baselines, validation protocol, and integration contract. It can strengthen Guardian/PrintGuard-style projects rather than duplicate them.
+
+## 11. Distribution and community-vote posture
+
+The top-10 sponsorship cutoff makes visibility matter, but do not astroturf or overpromise. The best community posture is useful participation:
+
+- publish early;
+- openly disclose derivative status and pre-hardware limits;
+- offer the benchmark as a test harness for existing monitoring projects;
+- ask specific technical questions about U1 camera/telemetry behavior;
+- reply with measured results, not hype;
+- credit datasets, prior monitoring projects, and U1 community observations.
+
+No mass DMing, vote manipulation, or negative campaigning.
+
+## 12. Abort and fallback gates
+
+Abort or narrow this submission if any gate fails:
+
+1. No properly licensed seed corpus by Dec 16.
+2. Grader/selftest not reproducible offline by Dec 19.
+3. No meaningful U1-specific thesis beyond relabeled PCB inspection.
+4. Benchmark results are too weak or too thin to explain honestly.
+5. Forum/repo/link logistics cannot produce a public post by Dec 23.
+6. The build threatens higher-priority commitments without producing a reusable artifact.
+
+Fallback is Clawdy's print pipeline, documented in the separate Clawdy repository as `docs/SNAPMAKER_U1_FALLBACK.md`. That is a local cross-project reference, not part of the U1 PrintSight implementation. Do not run both as full builds; the fallback is a contingency only.
+
+## 13. Decisions still open
+
+- Final project name: **U1 PrintSight Eval** is available in the visible submission titles as of Dec 14, but recheck before posting.
+- Exact project URL: default is the existing public repo deep-linked to `u1-printsight/` once the package is pushed; use the repo root only if the package boundary slips.
+- Corpus redistribution default: small curated images and provenance live in-repo with per-row licenses/attribution; bulky or uncertain sources stay behind download scripts.
+- Whether the owner approves a larger/full-corpus vision run or additional low-cost/high-detail comparison models; the only completed vision evidence so far is the approved 20-task low-detail Nemotron smoke.
+- Whether to approach U1 Guardian/U1 Doctor/PrintGuard authors after posting to offer the harness as a complement.

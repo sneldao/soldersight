@@ -1,0 +1,398 @@
+{
+  "checks": [
+    [
+      "fixture task schema/files valid",
+      true,
+      []
+    ],
+    [
+      "reference exact_accuracy == 1.0",
+      true,
+      1.0
+    ],
+    [
+      "reference defect_type_accuracy == 1.0",
+      true,
+      1.0
+    ],
+    [
+      "reference severity_accuracy == 1.0",
+      true,
+      1.0
+    ],
+    [
+      "reference action_accuracy == 1.0",
+      true,
+      1.0
+    ],
+    [
+      "reference false_alarm_rate == 0.0",
+      true,
+      0.0
+    ],
+    [
+      "reference missed_print_kill_rate == 0.0",
+      true,
+      0.0
+    ],
+    [
+      "reference inconsistent_rate == 0.0",
+      true,
+      0.0
+    ],
+    [
+      "null missed_defect_rate == 1.0",
+      true,
+      1.0
+    ],
+    [
+      "null missed_print_kill_rate == 1.0",
+      true,
+      1.0
+    ],
+    [
+      "null false_alarm_rate == 0.0",
+      true,
+      0.0
+    ],
+    [
+      "null detection TPR == 0.0",
+      true,
+      0.0
+    ],
+    [
+      "null detection FPR == 0.0",
+      true,
+      0.0
+    ],
+    [
+      "inconsistent fixture inconsistent_rate == 1.0",
+      true,
+      1.0
+    ],
+    [
+      "constant baseline reproduces null behavior",
+      true,
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    [
+      "image-diff flags catastrophic synthetic detachment",
+      true,
+      0.5
+    ],
+    [
+      "image-diff does not false-alarm clean fixture",
+      true,
+      0.0
+    ]
+  ],
+  "metrics": {
+    "reference": {
+      "n_predictions": 4,
+      "n_tasks": 4,
+      "n_groups": 4,
+      "n_scored": 4,
+      "coverage": 1.0,
+      "invalid_output_rate": 0.0,
+      "defect_type_accuracy": 1.0,
+      "severity_accuracy": 1.0,
+      "action_accuracy": 1.0,
+      "exact_accuracy": 1.0,
+      "missed_defect_rate": 0.0,
+      "false_alarm_rate": 0.0,
+      "missed_print_kill_rate": 0.0,
+      "inconsistent_rate": 0.0,
+      "detection": {
+        "n_defective": 3,
+        "n_clean": 1,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "youden_j": 1.0,
+        "balanced_accuracy": 1.0
+      },
+      "confidence": {
+        "mean": 1.0,
+        "mean_when_exactly_correct": 1.0,
+        "mean_when_wrong": null
+      },
+      "performance": {
+        "latency_rows": 0,
+        "mean_latency_ms": null,
+        "p50_latency_ms": null,
+        "p95_latency_ms": null,
+        "cost_rows": 0,
+        "total_cost_usd": null
+      },
+      "per_defect_type": {
+        "detachment": {
+          "n": 1,
+          "defect_type_accuracy": 1.0,
+          "exact_accuracy": 1.0
+        },
+        "none": {
+          "n": 1,
+          "defect_type_accuracy": 1.0,
+          "exact_accuracy": 1.0
+        },
+        "spaghetti": {
+          "n": 1,
+          "defect_type_accuracy": 1.0,
+          "exact_accuracy": 1.0
+        },
+        "stringing": {
+          "n": 1,
+          "defect_type_accuracy": 1.0,
+          "exact_accuracy": 1.0
+        }
+      },
+      "per_printer": {
+        "unknown": {
+          "n": 4,
+          "exact_accuracy": 1.0,
+          "missed_defect_rate": 0.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      "per_modality": {
+        "frame_pair": {
+          "n": 4,
+          "exact_accuracy": 1.0,
+          "missed_defect_rate": 0.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      "unknown_task_ids": []
+    },
+    "null-continue": {
+      "n_predictions": 4,
+      "n_tasks": 4,
+      "n_groups": 4,
+      "n_scored": 4,
+      "coverage": 1.0,
+      "invalid_output_rate": 0.0,
+      "defect_type_accuracy": 0.25,
+      "severity_accuracy": 0.25,
+      "action_accuracy": 0.25,
+      "exact_accuracy": 0.25,
+      "missed_defect_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "missed_print_kill_rate": 1.0,
+      "inconsistent_rate": 0.0,
+      "detection": {
+        "n_defective": 3,
+        "n_clean": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "youden_j": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "confidence": {
+        "mean": 1.0,
+        "mean_when_exactly_correct": 1.0,
+        "mean_when_wrong": 1.0
+      },
+      "performance": {
+        "latency_rows": 0,
+        "mean_latency_ms": null,
+        "p50_latency_ms": null,
+        "p95_latency_ms": null,
+        "cost_rows": 0,
+        "total_cost_usd": null
+      },
+      "per_defect_type": {
+        "detachment": {
+          "n": 1,
+          "defect_type_accuracy": 0.0,
+          "exact_accuracy": 0.0
+        },
+        "none": {
+          "n": 1,
+          "defect_type_accuracy": 1.0,
+          "exact_accuracy": 1.0
+        },
+        "spaghetti": {
+          "n": 1,
+          "defect_type_accuracy": 0.0,
+          "exact_accuracy": 0.0
+        },
+        "stringing": {
+          "n": 1,
+          "defect_type_accuracy": 0.0,
+          "exact_accuracy": 0.0
+        }
+      },
+      "per_printer": {
+        "unknown": {
+          "n": 4,
+          "exact_accuracy": 0.25,
+          "missed_defect_rate": 1.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      "per_modality": {
+        "frame_pair": {
+          "n": 4,
+          "exact_accuracy": 0.25,
+          "missed_defect_rate": 1.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      "unknown_task_ids": []
+    },
+    "constant-continue": {
+      "n_predictions": 4,
+      "n_tasks": 4,
+      "n_groups": 4,
+      "n_scored": 4,
+      "coverage": 1.0,
+      "invalid_output_rate": 0.0,
+      "defect_type_accuracy": 0.25,
+      "severity_accuracy": 0.25,
+      "action_accuracy": 0.25,
+      "exact_accuracy": 0.25,
+      "missed_defect_rate": 1.0,
+      "false_alarm_rate": 0.0,
+      "missed_print_kill_rate": 1.0,
+      "inconsistent_rate": 0.0,
+      "detection": {
+        "n_defective": 3,
+        "n_clean": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "youden_j": 0.0,
+        "balanced_accuracy": 0.5
+      },
+      "confidence": {
+        "mean": 1.0,
+        "mean_when_exactly_correct": 1.0,
+        "mean_when_wrong": 1.0
+      },
+      "performance": {
+        "latency_rows": 4,
+        "mean_latency_ms": 0.001,
+        "p50_latency_ms": 0.001,
+        "p95_latency_ms": 0.001,
+        "cost_rows": 4,
+        "total_cost_usd": 0.0
+      },
+      "per_defect_type": {
+        "detachment": {
+          "n": 1,
+          "defect_type_accuracy": 0.0,
+          "exact_accuracy": 0.0
+        },
+        "none": {
+          "n": 1,
+          "defect_type_accuracy": 1.0,
+          "exact_accuracy": 1.0
+        },
+        "spaghetti": {
+          "n": 1,
+          "defect_type_accuracy": 0.0,
+          "exact_accuracy": 0.0
+        },
+        "stringing": {
+          "n": 1,
+          "defect_type_accuracy": 0.0,
+          "exact_accuracy": 0.0
+        }
+      },
+      "per_printer": {
+        "unknown": {
+          "n": 4,
+          "exact_accuracy": 0.25,
+          "missed_defect_rate": 1.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      "per_modality": {
+        "frame_pair": {
+          "n": 4,
+          "exact_accuracy": 0.25,
+          "missed_defect_rate": 1.0,
+          "false_alarm_rate": 0.0
+        }
+      },
+      "unknown_task_ids": []
+    },
+    "image-diff": {
+      "n_predictions": 4,
+      "n_tasks": 4,
+      "n_groups": 4,
+      "n_scored": 4,
+      "coverage": 1.0,
+      "invalid_output_rate": 0.0,
+      "defect_type_accuracy": 0.25,
+      "severity_accuracy": 0.5,
+      "action_accuracy": 0.5,
+      "exact_accuracy": 0.25,
+      "missed_defect_rate": 0.333,
+      "false_alarm_rate": 0.0,
+      "missed_print_kill_rate": 0.5,
+      "inconsistent_rate": 0.0,
+      "detection": {
+        "n_defective": 3,
+        "n_clean": 1,
+        "tpr": 0.667,
+        "fpr": 0.0,
+        "youden_j": 0.667,
+        "balanced_accuracy": 0.833
+      },
+      "confidence": {
+        "mean": 0.775,
+        "mean_when_exactly_correct": 0.8,
+        "mean_when_wrong": 0.767
+      },
+      "performance": {
+        "latency_rows": 4,
+        "mean_latency_ms": 5.277,
+        "p50_latency_ms": 0.682,
+        "p95_latency_ms": 16.587,
+        "cost_rows": 4,
+        "total_cost_usd": 0.0
+      },
+      "per_defect_type": {
+        "detachment": {
+          "n": 1,
+          "defect_type_accuracy": 0.0,
+          "exact_accuracy": 0.0
+        },
+        "none": {
+          "n": 1,
+          "defect_type_accuracy": 1.0,
+          "exact_accuracy": 1.0
+        },
+        "spaghetti": {
+          "n": 1,
+          "defect_type_accuracy": 0.0,
+          "exact_accuracy": 0.0
+        },
+        "stringing": {
+          "n": 1,
+          "defect_type_accuracy": 0.0,
+          "exact_accuracy": 0.0
+        }
+      },
+      "per_printer": {
+        "unknown": {
+          "n": 4,
+          "exact_accuracy": 0.25,
+          "missed_defect_rate": 0.333,
+          "false_alarm_rate": 0.0
+        }
+      },
+      "per_modality": {
+        "frame_pair": {
+          "n": 4,
+          "exact_accuracy": 0.25,
+          "missed_defect_rate": 0.333,
+          "false_alarm_rate": 0.0
+        }
+      },
+      "unknown_task_ids": []
+    }
+  }
+}

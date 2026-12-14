@@ -193,6 +193,8 @@ live browser execution. See [`docs/foundry_plan.md`](docs/foundry_plan.md) and
 - [`docs/foundry_plan.md`](docs/foundry_plan.md) — SolderSight Foundry 3-lane architecture (`foundry/core`, `foundry/ui`, `foundry/intel`).
 - [`data/foundry/demo_script.md`](data/foundry/demo_script.md) — 2-minute live stage script (4 beats).
 - [`docs/sapling-gate.md`](docs/sapling-gate.md) — Banyan Sapling trace audit (no answer key) & policy gate.
+- [`docs/snapmaker-u1-innovation-fund.md`](docs/snapmaker-u1-innovation-fund.md) — priority Snapmaker U1 sponsorship plan: U1 PrintSight Eval benchmark, dataset gates, and validation protocol.
+- [`u1-printsight/README.md`](u1-printsight/README.md) — working U1 PrintSight pilot package: schema, deterministic grader/selftest, baselines, licensed seed corpus, reproduction.
 - [`docs/huggingface_strategy.md`](docs/huggingface_strategy.md) — deployed static + live CORS Hugging Face Space.
 - [`docs/archive/`](docs/archive/) — original build plan and event-era runbooks (historical).
 
@@ -225,7 +227,7 @@ Install: `pre-commit install`. Run manually: `pre-commit run --all-files`.
 
 ## Status
 
-App: core build + SolderSight Foundry complete. Eval: complete, with committed results and a zip packaged by `eval/package.sh`. Active event entry: **Worn × MicroLumin M6 glasses** — wearable reference-diff inspection; see [`docs/worn-m6-plan.md`](docs/worn-m6-plan.md).
+App: core build + SolderSight Foundry complete. Eval: complete, with committed results and a zip packaged by `eval/package.sh`. Priority external submission: **Snapmaker U1 Innovation Fund, U1 Hardware Sponsorship** — U1 PrintSight Eval pilot infrastructure now exists in [`u1-printsight/`](u1-printsight/README.md) (schema, deterministic grader/selftest, offline baselines, a 61-task licensed real-image pilot seed across 42 source groups, and a measured 20-task Nemotron vision smoke); no owner-controlled U1 hardware validation or final-scale benchmark exists yet. Strategy: [`docs/snapmaker-u1-innovation-fund.md`](docs/snapmaker-u1-innovation-fund.md); submission draft: [`docs/SUBMISSION_SNAPMAKER_U1.md`](docs/SUBMISSION_SNAPMAKER_U1.md). Recent event-entry materials: **Worn × MicroLumin M6 glasses** — wearable reference-diff inspection; see [`docs/worn-m6-plan.md`](docs/worn-m6-plan.md).
 - **Backend:** concurrent per-region triage with per-crop failure isolation and confidence-weighted board verdict, corrections→instructions adaptation with append-only rule disabling, compare, metrics, benchmark, and Banyan Sapling policy gate + trace audit (`inspection.py`, `sapling.py`); **42 backend tests pass**.
 - **Foundry (`frontend/src/foundry/` + `data/foundry/`):**
   - `foundry/core`: deterministic A\* router, IPC-2221 DRC scorer, seeded evolutionary loop (`evolve()`), and autonomous defect repair (`heal()`).
@@ -235,4 +237,4 @@ App: core build + SolderSight Foundry complete. Eval: complete, with committed r
 - **Demo data:** 30-pair DeepPCB subset (`data/deeppcb/`) + Foundry golden run and curated netlists (`data/foundry/`) committed so a fresh clone runs 100% offline.
 
 ## License
-MIT (to be confirmed).
+Original SolderSight software and documentation are MIT-licensed; see [`LICENSE`](LICENSE). Third-party datasets, images, annotations, and derived data remain under their own per-row/source licenses. In particular, U1 PrintSight seed material is not uniformly MIT: see [`u1-printsight/tasks/seed/ATTRIBUTION.md`](u1-printsight/tasks/seed/ATTRIBUTION.md) for CC-BY/CC-BY-SA attribution and ShareAlike obligations.

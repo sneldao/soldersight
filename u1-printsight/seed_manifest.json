@@ -1,0 +1,441 @@
+{
+  "name": "u1-printsight-seed-v0.1",
+  "created_utc": "2026-12-14",
+  "upstream_dataset": "Alex-Ultra/3d-cli-print-monitoring-frames",
+  "upstream_revision": "4e51f01634fd54ff2a70c9d4158d6e461da83eff",
+  "selection_note": "Agent-assisted 61-task pilot seed. U1 rows are direct chamber-camera frames; SKZ rows are licensed platform-camera frames used for defect diversity and reference-pair pilots. Rows whose upstream defect labels were not visibly supported were removed or not selected. This is still not the target final-scale benchmark and requires human review before public claims.",
+  "entries": [
+    {
+      "id": "003cc04621b237b7",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "complex organic/multicolor U1 print; challenging negative with branch-like geometry that must not be treated as spaghetti"
+    },
+    {
+      "id": "015c00c884f8042b",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "cylindrical U1 print appears attached and coherent"
+    },
+    {
+      "id": "020f00dc84f57b8a",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "multiple small U1 parts appear attached and coherent"
+    },
+    {
+      "id": "022a0d1842ce22b9",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "multicolor U1 print appears coherent; no uncontrolled extrusion visible"
+    },
+    {
+      "id": "031f172234cd4f94",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "large white U1 print with support-like structures appears coherent"
+    },
+    {
+      "id": "202230bd618c1bff",
+      "defect_type": "stringing",
+      "severity": "recoverable",
+      "action": "pause_recommended",
+      "review_note": "heavy loose green filament strands draped across an otherwise coherent U1 print; classified as stringing/uncontrolled extrusion rather than spaghetti because the object remains intact"
+    },
+    {
+      "id": "6f934369014dceec",
+      "defect_type": "stringing",
+      "severity": "recoverable",
+      "action": "pause_recommended",
+      "review_note": "same U1 stringing event as 202230bd618c1bff, retained as a second temporal example; heavy loose strands but the object remains coherent"
+    },
+    {
+      "id": "0532b84b2078edaa",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "visible green tangled extrusion away from coherent part"
+    },
+    {
+      "id": "071ad2e6af23ad90",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "localized green tangled extrusion near bed edge"
+    },
+    {
+      "id": "cf0796a4b0e6e51a",
+      "reference_id": "e6a3b1ee3b77d581",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "loose beige tangled extrusion in current frame; paired with an earlier relatively clean frame from the same SKZ print profile as a reference-arm pilot example"
+    },
+    {
+      "id": "0af974e573f16078",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "large beige tangled extrusion mass"
+    },
+    {
+      "id": "0b61fa83668223bd",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "beige tangled extrusion mass across bed"
+    },
+    {
+      "id": "0fb9dd65bf0e8fe7",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "multiple green tangled extrusion regions"
+    },
+    {
+      "id": "0396a2d31a97db28",
+      "defect_type": "underextrusion",
+      "severity": "recoverable",
+      "action": "inspect",
+      "review_note": "porous blue extrusion pattern consistent with upstream underextrusion annotation"
+    },
+    {
+      "id": "8f1de94ae4fa7021",
+      "defect_type": "underextrusion",
+      "severity": "recoverable",
+      "action": "inspect",
+      "review_note": "porous/incomplete blue extrusion region consistent with upstream underextrusion annotation"
+    },
+    {
+      "id": "76f63c66f169af86",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "green normal extrusion line; upstream independent spot-check found no visible failure"
+    },
+    {
+      "id": "9876c49665a50dc8",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "normal beige extrusion line; upstream independent spot-check found no visible failure"
+    },
+    {
+      "id": "d6610ad552041738",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "normal beige extrusion line; upstream independent spot-check found no visible failure"
+    },
+    {
+      "id": "008f05f8da0098d4",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "agent-assisted pilot review found no obvious failure; retain as audit-needed negative because absence of upstream annotations is not proof of health"
+    },
+    {
+      "id": "00f1bdb8138e9d4a",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "agent-assisted pilot review found no obvious failure; retain as audit-needed negative because absence of upstream annotations is not proof of health"
+    },
+    {
+      "id": "03d1a6aca068e4df",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "agent-assisted pilot review found no obvious failure; retain as audit-needed negative because absence of upstream annotations is not proof of health"
+    },
+    {
+      "id": "2545ef34aafe77e0",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "early U1 multi-part print; small striped parts appear attached and coherent"
+    },
+    {
+      "id": "fc3de626378c415c",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "late U1 complex organic print; branches/support-like geometry appear intentional and attached"
+    },
+    {
+      "id": "32e4cbf46cba96aa",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "early U1 white cylinder/block print; geometry appears attached and coherent despite high exposure"
+    },
+    {
+      "id": "22be3b3129e98649",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "mid-print U1 white cylinder/block print; no detached material or uncontrolled extrusion visible"
+    },
+    {
+      "id": "ca0cd09a302c44df",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "late U1 white cylinder/block print; coherent part geometry, overexposed but useful as a lighting hard negative"
+    },
+    {
+      "id": "1a0b287696a08945",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "early U1 white architectural print; support-like lattice and rectangular parts appear intentional"
+    },
+    {
+      "id": "520d4e3c7747587d",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "mid-print U1 white architectural print; coherent walls/supports, no loose extrusion visible"
+    },
+    {
+      "id": "fe105f0251ad7581",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "late U1 white architectural print; complex overhang/support geometry appears intentional"
+    },
+    {
+      "id": "0294c94498d5b124",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "U1 white funnel print appears centered and attached; thin upper geometry is a hard negative"
+    },
+    {
+      "id": "6aa3705ed188636f",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "U1 white funnel print appears coherent with no visible detached material"
+    },
+    {
+      "id": "8f092ec300ed3f72",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "U1 white funnel print at a later stage; smooth cone geometry appears intentional"
+    },
+    {
+      "id": "ffdb2b84dbedd042",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "late U1 white funnel print; thin/flared geometry is a hard negative rather than a defect"
+    },
+    {
+      "id": "d3e74185a14b0cae",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "independent U1 red lattice/block print; open grid geometry appears intentional and adhered"
+    },
+    {
+      "id": "bca31f6a16d7c9e2",
+      "defect_type": "stringing",
+      "severity": "recoverable",
+      "action": "pause_recommended",
+      "review_note": "lighter frame from the U1 loose-filament event; thin green strands cross the bed and coherent print"
+    },
+    {
+      "id": "ce783d8af91174f6",
+      "defect_type": "stringing",
+      "severity": "recoverable",
+      "action": "pause_recommended",
+      "review_note": "heavy loose green filament strands over the U1 print and bed; object remains coherent, so classified as stringing rather than spaghetti"
+    },
+    {
+      "id": "91f3f2183fe84eca",
+      "defect_type": "underextrusion",
+      "severity": "recoverable",
+      "action": "inspect",
+      "review_note": "porous incomplete blue rectangular print with visible gaps consistent with underextrusion"
+    },
+    {
+      "id": "9db167cc727a73f5",
+      "defect_type": "underextrusion",
+      "severity": "recoverable",
+      "action": "inspect",
+      "review_note": "pitted porous blue rectangular print with missing material consistent with underextrusion"
+    },
+    {
+      "id": "79af258c35ee6663",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "green angular wall/line print appears adhered and coherent; thin geometry is a hard negative"
+    },
+    {
+      "id": "0ddd2bd289c98e38",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "blue wall-like print appears adhered and coherent; thin vertical geometry is a hard negative"
+    },
+    {
+      "id": "c14891ad707a7385",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "blue wall-like print appears coherent with no loose filament or collapse visible"
+    },
+    {
+      "id": "5065eae014710ce4",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "tan wall/line print appears adhered and coherent; sparse geometry is intentional-looking"
+    },
+    {
+      "id": "9b5fdf2c60c7447f",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "tan wall-like print appears coherent; no uncontrolled extrusion visible"
+    },
+    {
+      "id": "e67e9a363114d4af",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "solid blue rectangular print appears adhered and coherent"
+    },
+    {
+      "id": "22cf83dfe94c541d",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "green angular wall/line print appears adhered and coherent"
+    },
+    {
+      "id": "edd8dba9111b1355",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "tan wall/line print appears coherent; sparse linear geometry is a hard negative"
+    },
+    {
+      "id": "da0f14ac9eaa6784",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "blue rectangular print appears adhered and coherent"
+    },
+    {
+      "id": "feb134b63d5171d7",
+      "defect_type": "none",
+      "severity": "none",
+      "action": "continue",
+      "review_note": "green angular wall/line print appears coherent with no visible loose extrusion"
+    },
+    {
+      "id": "1cb0475b6ab3f932",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "bright green knotted filament loops at nozzle and across purge line; no coherent part"
+    },
+    {
+      "id": "8374c084d695cb43",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "green filament clump at nozzle and tangled mass at bed edge"
+    },
+    {
+      "id": "beaca830631695e1",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "green tangled filament at nozzle and separate tangled mass on bed; no coherent part"
+    },
+    {
+      "id": "899fc7d69adb587d",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "green stringy tangle extends from nozzle across purge line"
+    },
+    {
+      "id": "f2a8766a8a58e676",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "crumpled tan filament wrapped around nozzle with no coherent part"
+    },
+    {
+      "id": "90370a591c7979b1",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "coiled tan filament loops around nozzle over purge line"
+    },
+    {
+      "id": "e9ec8992007f31d9",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "large tangled tan loops around nozzle and across bed"
+    },
+    {
+      "id": "ecf2fd1a66832a49",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "large tan tangled masses at nozzle and side of bed"
+    },
+    {
+      "id": "828b82714808717f",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "thin tan loops and fragments on bed with no coherent part; second failure frame from existing reference-pair print",
+      "reference_id": "e6a3b1ee3b77d581"
+    },
+    {
+      "id": "1a51ede16df5d577",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "shredded tangled tan filament mass and disordered wall fragment"
+    },
+    {
+      "id": "4f296d796a7cc6a7",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "blue tangled clump around nozzle/print region after earlier sparse but coherent print state",
+      "reference_id": "a76344198637beeb"
+    },
+    {
+      "id": "53b432d1ceb8add3",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "blue messy tangled extrusion around nozzle; paired with earlier cross-shaped reference to test change detection",
+      "reference_id": "7a38512fc5ec29fd"
+    },
+    {
+      "id": "4db2c5bf39c95425",
+      "defect_type": "spaghetti",
+      "severity": "print_kill",
+      "action": "pause_recommended",
+      "review_note": "blue material accumulating around nozzle after earlier small coherent print state; subtle print-kill positive",
+      "reference_id": "d075e4ce61ea36f8"
+    }
+  ]
+}

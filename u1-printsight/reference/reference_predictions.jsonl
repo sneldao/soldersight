@@ -1,0 +1,4 @@
+{"action":"continue","confidence":1.0,"defect_type":"none","evidence":"reference fixture label rendered as a prediction","model":"reference","severity":"none","task_id":"fixture-clean-negative"}
+{"action":"inspect","confidence":1.0,"defect_type":"stringing","evidence":"reference fixture label rendered as a prediction","model":"reference","severity":"cosmetic","task_id":"fixture-stringing"}
+{"action":"pause_recommended","confidence":1.0,"defect_type":"spaghetti","evidence":"reference fixture label rendered as a prediction","model":"reference","severity":"print_kill","task_id":"fixture-spaghetti"}
+{"action":"pause_recommended","confidence":1.0,"defect_type":"detachment","evidence":"reference fixture label rendered as a prediction","model":"reference","severity":"print_kill","task_id":"fixture-detachment"}
