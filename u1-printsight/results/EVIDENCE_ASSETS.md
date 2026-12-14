@@ -1,6 +1,6 @@
 # Evidence asset attribution
 
-`cover_draft.jpg` and `seed_evidence_sheet.jpg` are generated draft submission
+`cover.jpg` and `seed_evidence_sheet.jpg` are generated submission
 graphics. They incorporate unmodified-then-cropped/resized seed images:
 
 - Snapmaker U1 chamber-camera frames: Alex Ultra, CC BY 4.0.
@@ -14,5 +14,5 @@ for per-image provenance.
 
 Generated files:
 
-- `cover_draft.jpg`
+- `cover.jpg`
 - `seed_evidence_sheet.jpg`

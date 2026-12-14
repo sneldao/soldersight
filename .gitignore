@@ -82,3 +82,6 @@ heypcb/**/*.kicad_sch
 heypcb/**/*.overlay.json
 heypcb/**/heypcb-libs/
 heypcb/**/research/web/
+
+# Machine-local operational planning and posting workpapers.
+docs/internal/

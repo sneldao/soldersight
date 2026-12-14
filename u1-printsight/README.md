@@ -1,12 +1,14 @@
 # U1 PrintSight Eval
 
-A deterministic benchmark and verification harness for camera-based 3D-print
-failure detection, built for the Snapmaker U1 Innovation Fund Phase 2.
+**Which print-failure detector should pause a print — and what does that choice
+cost in false alarms, missed failures, latency, and money?**
 
-The project measures whether a print-monitoring model can turn a frame — or a
-frame plus a reference image and telemetry — into a defect type, severity,
-recommended action, confidence, and evidence. The grader is code-based and
-deterministic. There is no LLM judge deciding its own benchmark.
+U1 PrintSight Eval is a deterministic benchmark and verification harness for
+camera-based 3D-print failure detection, built for the Snapmaker U1 Innovation
+Fund Phase 2. The project measures whether a print-monitoring model can turn a
+frame — or a frame plus a reference image and telemetry — into a defect type,
+severity, recommended action, confidence, and evidence. The grader is code-based
+and deterministic. There is no LLM judge deciding its own benchmark.
 
 **Status, 2026-12-14:** working pre-hardware pilot infrastructure. The schema,
 validator, deterministic grader, self-test, constant baseline, image-difference
@@ -16,6 +18,8 @@ models exist. This passes the minimum scale gate for a carefully documented
 pilot, but it is not the target final-scale benchmark, has not been validated
 on owner-controlled U1 hardware, and must not be read as production monitoring
 evidence.
+
+![Seed evidence sheet: U1/SKZ hard negatives and positives with the pilot measurement snapshot](results/seed_evidence_sheet.jpg)
 
 ## What exists now
 
@@ -27,6 +31,7 @@ evidence.
 - `run_vision.py` — optional OpenAI-compatible vision-model runner with resume, JSON parsing, token/cost capture, and an explicit paid-API acknowledgement flag.
 - `make_audit_sheets.py` — reproducible labelled contact sheets for human label review in `results/audit_sheets/`.
 - `audit_upstream_coverage.py` — reproducible upstream-pool coverage audit showing why more healthy U1 frames would not solve positive-event diversity.
+- `SUBMISSION.md` — consolidated public judge-facing overview for the Innovation Fund submission.
 - `COMPETITIVE_POSITIONING.md` — contemporary/prior-art review and explicit claims-to-avoid before posting.
 - `INTEGRATION.md` — adapter contract for monitoring tools to export gradeable predictions.
 - `VALIDATION_PROTOCOL.md` — planned owner-controlled U1 capture/labeling/evaluation protocol; explicitly not evidence yet.
@@ -36,8 +41,8 @@ evidence.
   - 39 SKZ platform-camera frames (19 spaghetti, 4 underextrusion, 16 negatives);
   - five real failure-progression reference-frame pairs for the reference-arm pilot.
 - `build_seed.py` + `seed_manifest.json` — targeted, pinned reconstruction of the seed corpus without downloading multi-GB dataset archives.
-- `make_evidence_assets.py` — reproducible draft cover/evidence-sheet generation with attribution notices.
-- `results/` — generated fixture/seed reports, frozen hosted-run ledgers, coverage audit, failure-mode analysis, and draft visual evidence assets.
+- `make_evidence_assets.py` — reproducible cover/evidence-sheet generation with attribution notices.
+- `results/` — generated fixture/seed reports, frozen hosted-run ledgers, coverage audit, failure-mode analysis, and visual evidence assets.
 
 ## Quick start
 
@@ -71,7 +76,7 @@ python3 u1-printsight/run_baselines.py \
   --baseline image-diff \
   --out /tmp/u1-printsight-image-diff-predictions.jsonl
 
-# Regenerate the draft cover and evidence sheet.
+# Regenerate the cover and evidence sheet.
 python3 u1-printsight/make_evidence_assets.py
 
 # Regenerate the upstream-pool coverage audit.
@@ -207,7 +212,4 @@ prior-art positioning is documented in [COMPETITIVE_POSITIONING.md](COMPETITIVE_
 the short version is that PrintSight is an evaluation harness for monitoring
 tools, not another monitor and not the first print-defect benchmark.
 
-Strategy and submission copy live in:
-
-- [`../docs/snapmaker-u1-innovation-fund.md`](../docs/snapmaker-u1-innovation-fund.md)
-- [`../docs/SUBMISSION_SNAPMAKER_U1.md`](../docs/SUBMISSION_SNAPMAKER_U1.md)
+The consolidated public submission overview is [`SUBMISSION.md`](SUBMISSION.md).
