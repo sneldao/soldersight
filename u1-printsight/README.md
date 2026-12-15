@@ -34,6 +34,7 @@ evidence.
 - `SUBMISSION.md` — consolidated public judge-facing overview for the Innovation Fund submission.
 - `COMPETITIVE_POSITIONING.md` — contemporary/prior-art review and explicit claims-to-avoid before posting.
 - `INTEGRATION.md` — adapter contract for monitoring tools to export gradeable predictions.
+- `examples/monitor-quickstart/` — ten-minute integration walkthrough using a small frozen prediction excerpt and committed example report.
 - `VALIDATION_PROTOCOL.md` — planned owner-controlled U1 capture/labeling/evaluation protocol; explicitly not evidence yet.
 - `tasks/fixtures/` — four tiny synthetic schematic tasks used only to test the harness.
 - `tasks/seed/` — 61 real-image pilot tasks:
@@ -81,6 +82,13 @@ python3 u1-printsight/make_evidence_assets.py
 
 # Regenerate the upstream-pool coverage audit.
 python3 u1-printsight/audit_upstream_coverage.py
+
+# Reproduce the small monitor-integration mechanics example. This is a schema
+# and report walkthrough, not benchmark evidence.
+python3 u1-printsight/grader.py \
+  --tasks u1-printsight/tasks/seed/tasks.jsonl \
+  --predictions u1-printsight/examples/monitor-quickstart/predictions.jsonl \
+  --report /tmp/u1-printsight-monitor-quickstart.md
 ```
 
 ## Current baseline result — pilot seed, not a headline benchmark

@@ -1,0 +1,115 @@
+{
+  "image-diff": {
+    "action_accuracy": 0.333,
+    "action_confusion": {
+      "continue": {
+        "continue": 2
+      },
+      "inspect": {
+        "continue": 1
+      },
+      "pause_recommended": {
+        "continue": 1,
+        "inspect": 2
+      }
+    },
+    "confidence": {
+      "mean": 0.25,
+      "mean_when_exactly_correct": 0.05,
+      "mean_when_wrong": 0.35
+    },
+    "coverage": 0.098,
+    "defect_type_accuracy": 0.333,
+    "defect_type_confusion": {
+      "none": {
+        "none": 2
+      },
+      "spaghetti": {
+        "none": 1,
+        "other": 2
+      },
+      "underextrusion": {
+        "none": 1
+      }
+    },
+    "detection": {
+      "balanced_accuracy": 0.75,
+      "fpr": 0.0,
+      "n_clean": 2,
+      "n_defective": 4,
+      "tpr": 0.5,
+      "youden_j": 0.5
+    },
+    "exact_accuracy": 0.333,
+    "false_alarm_rate": 0.0,
+    "inconsistent_rate": 0.0,
+    "invalid_output_rate": 0.0,
+    "missed_defect_rate": 0.5,
+    "missed_print_kill_rate": 1.0,
+    "n_groups": 42,
+    "n_predictions": 6,
+    "n_scored": 6,
+    "n_tasks": 61,
+    "per_defect_type": {
+      "none": {
+        "defect_type_accuracy": 1.0,
+        "exact_accuracy": 1.0,
+        "n": 2
+      },
+      "spaghetti": {
+        "defect_type_accuracy": 0.0,
+        "exact_accuracy": 0.0,
+        "n": 3
+      },
+      "underextrusion": {
+        "defect_type_accuracy": 0.0,
+        "exact_accuracy": 0.0,
+        "n": 1
+      }
+    },
+    "per_group": {
+      "all_rows_exact_rate": 0.4,
+      "largest_group_size": 2,
+      "macro_exact_accuracy": 0.4,
+      "n_groups_scored": 5
+    },
+    "per_modality": {
+      "frame": {
+        "exact_accuracy": 0.5,
+        "false_alarm_rate": 0.0,
+        "missed_defect_rate": 1.0,
+        "n": 4
+      },
+      "frame_pair": {
+        "exact_accuracy": 0.0,
+        "false_alarm_rate": null,
+        "missed_defect_rate": 0.0,
+        "n": 2
+      }
+    },
+    "per_printer": {
+      "other": {
+        "exact_accuracy": 0.25,
+        "false_alarm_rate": 0.0,
+        "missed_defect_rate": 0.333,
+        "n": 4
+      },
+      "u1": {
+        "exact_accuracy": 0.5,
+        "false_alarm_rate": 0.0,
+        "missed_defect_rate": 1.0,
+        "n": 2
+      }
+    },
+    "performance": {
+      "cost_rows": 6,
+      "latency_rows": 6,
+      "mean_latency_ms": 41.348,
+      "p50_latency_ms": 0.003,
+      "p95_latency_ms": 149.691,
+      "total_cost_usd": 0.0
+    },
+    "severity_accuracy": 0.333,
+    "unknown_task_ids": []
+  }
+}

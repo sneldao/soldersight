@@ -15,6 +15,11 @@ future U1 monitoring software is:
 5. publish or inspect the resulting false-alarm, missed-defect, confidence,
    cost, and latency slices.
 
+For a concrete walkthrough, see the
+[ten-minute monitor integration quickstart](examples/monitor-quickstart/README.md).
+It grades a small frozen `image-diff` prediction excerpt, explains how to read
+the resulting operating-point report, and includes a minimal adapter template.
+
 ## Prediction JSONL example
 
 ```json
