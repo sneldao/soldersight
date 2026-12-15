@@ -1,6 +1,6 @@
 # U1 PrintSight Eval — Snapmaker Innovation Fund submission
 
-**Track:** U1 Hardware Sponsorship · **Category:** Software · **Status:** working pre-hardware pilot, 2026-12-14
+**Track:** U1 Hardware Sponsorship · **Category:** Software · **Status:** working pre-hardware pilot, 2026-12-15
 
 **Forum submission:** [posted 2026-12-14](https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960)
 
@@ -40,6 +40,7 @@ Both hosted models reached 0.955 row exact accuracy on the small U1 slice, but t
 ## What another U1 builder can use today
 
 - Smoke-test a detector prompt or model against the frozen 61-task corpus before trusting it.
+- Follow the [`examples/monitor-quickstart/`](examples/monitor-quickstart/README.md) walkthrough to grade a small frozen prediction excerpt and inspect the resulting operating-point report.
 - Export monitor decisions in the [`INTEGRATION.md`](INTEGRATION.md) JSONL format and grade them locally without sharing private telemetry.
 - Compare false-alarm versus missed-print-kill operating points instead of quoting a single accuracy number.
 - Use the confusion matrices and failure-mode notes to see where current hosted vision models break.
@@ -101,6 +102,7 @@ PrintSight is also not presented as the first print-defect dataset or benchmark.
 - [`DATASET_CARD.md`](DATASET_CARD.md) and [`tasks/seed/ATTRIBUTION.md`](tasks/seed/ATTRIBUTION.md) — provenance, licenses, and label-noise boundaries.
 - [`SCHEMA.md`](SCHEMA.md) — task/output schema.
 - [`INTEGRATION.md`](INTEGRATION.md) — prediction format for monitoring tools.
+- [`examples/monitor-quickstart/`](examples/monitor-quickstart/README.md) — small offline integration walkthrough and example report.
 - [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) — owner-controlled U1 validation protocol.
 
 The hosted-model prediction rows are frozen ledgers, so reproducing the deterministic report does not require a paid API key. The two offline baselines can be regenerated locally; their classification outputs should match while latency naturally varies by machine.

@@ -10,14 +10,14 @@ frame — or a frame plus a reference image and telemetry — into a defect type
 severity, recommended action, confidence, and evidence. The grader is code-based
 and deterministic. There is no LLM judge deciding its own benchmark.
 
-**Status, 2026-12-14:** working pre-hardware pilot infrastructure. The schema,
+**Status, 2026-12-15:** working pre-hardware pilot infrastructure. The schema,
 validator, deterministic grader, self-test, constant baseline, image-difference
 baseline, synthetic fixtures, a **61-task licensed real-image seed corpus
-across 42 source groups**, and full pilot-seed results for two hosted vision
-models exist. This passes the minimum scale gate for a carefully documented
-pilot, but it is not the target final-scale benchmark, has not been validated
-on owner-controlled U1 hardware, and must not be read as production monitoring
-evidence.
+across 42 source groups**, full pilot-seed results for two hosted vision
+models, and a monitor-integration quickstart exist. This passes the minimum
+scale gate for a carefully documented pilot, but it is not the target
+final-scale benchmark, has not been validated on owner-controlled U1 hardware,
+and must not be read as production monitoring evidence.
 
 ![Seed evidence sheet: U1/SKZ hard negatives and positives with the pilot measurement snapshot](results/seed_evidence_sheet.jpg)
 
@@ -32,7 +32,7 @@ evidence.
 - `make_audit_sheets.py` — reproducible labelled contact sheets for human label review in `results/audit_sheets/`.
 - `audit_upstream_coverage.py` — reproducible upstream-pool coverage audit showing why more healthy U1 frames would not solve positive-event diversity.
 - `SUBMISSION.md` — consolidated public judge-facing overview for the Innovation Fund submission.
-- `COMPETITIVE_POSITIONING.md` — contemporary/prior-art review and explicit claims-to-avoid before posting.
+- `COMPETITIVE_POSITIONING.md` — contemporary/prior-art review and claim boundaries used in the submission.
 - `INTEGRATION.md` — adapter contract for monitoring tools to export gradeable predictions.
 - `examples/monitor-quickstart/` — ten-minute integration walkthrough using a small frozen prediction excerpt and committed example report.
 - `VALIDATION_PROTOCOL.md` — planned owner-controlled U1 capture/labeling/evaluation protocol; explicitly not evidence yet.
