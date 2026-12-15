@@ -135,8 +135,8 @@ callout) → **Fig 2** the testimony (terminal types the model's own words) →
 **Fig 3** the audit (Exhibit A vs B, leader threads, VIOLATION→BLOCK + 14/14) →
 the machine (ROUTE+ADAPT+VERIFY, compare table) → title card.
 
-Full script + assets: `video/script.md`, `video/` · storyboard: `docs/demo_storyboard.md`.
-The same iso figures double as the expo-table interactive and HF Space artifact.
+Full script + assets formerly lived in `video/script.md` and `video/`; the production directory was removed from git on 2026-12-14 and final videos are hosted externally. Storyboard: `docs/demo_storyboard.md`.
+The same iso figures doubled as the expo-table interactive and HF Space artifact.
 
 ## 42-hour build plan
 

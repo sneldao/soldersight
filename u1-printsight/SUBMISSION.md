@@ -2,6 +2,8 @@
 
 **Track:** U1 Hardware Sponsorship · **Category:** Software · **Status:** working pre-hardware pilot, 2026-12-14
 
+**Forum submission:** [posted 2026-12-14](https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960)
+
 ## The decision problem
 
 **The sensitive model caught every print-kill intervention — but false-alarmed on 6 of 34 clean frames. The more precise model false-alarmed only once — but missed 5 of 23 print-kill interventions. Which one should pause your printer?**

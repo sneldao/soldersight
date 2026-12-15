@@ -59,10 +59,9 @@ story: what an inspector teaches is visible as a prompt, and provable as a numbe
 
 ## What the Demo Shows (1:46)
 
-**Video:** `video/demo/out/soldersight-demo.mp4` (1920×1080 · 30fps · H.264/AAC · 1:46).
-The MP4 is a build artefact kept out of git (the repo caps files at 500 KB); rebuild it with
-`python3 video/demo/stage.py` (cut list: [`video/demo/edl.md`](video/demo/edl.md), voice-over:
-[`video/demo/narration.md`](video/demo/narration.md)). Public copy: https://youtu.be/mDsO856kxaU.
+**Video:** public copy on YouTube: https://youtu.be/mDsO856kxaU (1920×1080 · 30fps · H.264/AAC · 1:46).
+Video production sources and renders are maintained outside git; final videos are hosted externally
+rather than committed to this repository.
 
 Every shot is the real app (Triage + Foundry tabs) on real DeepPCB boards — no mock-ups. When
 the live APIs were overloaded we used the same recorded paths the app ships with
@@ -228,7 +227,7 @@ Install: `pre-commit install`. Run manually: `pre-commit run --all-files`.
 
 ## Status
 
-App: core build + SolderSight Foundry complete. Eval: complete, with committed results and a zip packaged by `eval/package.sh`. Robot-cell direction: **Wall-X bounded handling after inspection** — simulation-first strategy and safety contract in [`docs/wallx-robot-cell.md`](docs/wallx-robot-cell.md); no robot integration yet. Priority external submission: **Snapmaker U1 Innovation Fund, U1 Hardware Sponsorship** — U1 PrintSight Eval pilot infrastructure now exists in [`u1-printsight/`](u1-printsight/README.md) (schema, deterministic grader/selftest, offline baselines, a 61-task licensed real-image pilot seed across 42 source groups, measured full-pilot low-detail vision runs for Nemotron Super VL and GLM-5.3-Flash, group-robustness/confusion analysis, competitive positioning, and an upstream coverage audit); no owner-controlled U1 hardware validation or final-scale benchmark exists yet. Public submission overview: [`u1-printsight/SUBMISSION.md`](u1-printsight/SUBMISSION.md). Recent event-entry materials: **Worn × MicroLumin M6 glasses** — wearable reference-diff inspection; see [`docs/worn-m6-plan.md`](docs/worn-m6-plan.md).
+App: core build + SolderSight Foundry complete. Eval: complete, with committed results and a zip packaged by `eval/package.sh`. Robot-cell direction: **Wall-X bounded handling after inspection** — simulation-first strategy and safety contract in [`docs/wallx-robot-cell.md`](docs/wallx-robot-cell.md); no robot integration yet. Priority external submission: **Snapmaker U1 Innovation Fund, U1 Hardware Sponsorship** — U1 PrintSight Eval pilot infrastructure now exists in [`u1-printsight/`](u1-printsight/README.md) (schema, deterministic grader/selftest, offline baselines, a 61-task licensed real-image pilot seed across 42 source groups, measured full-pilot low-detail vision runs for Nemotron Super VL and GLM-5.3-Flash, group-robustness/confusion analysis, competitive positioning, and an upstream coverage audit); no owner-controlled U1 hardware validation or final-scale benchmark exists yet. Public submission overview: [`u1-printsight/SUBMISSION.md`](u1-printsight/SUBMISSION.md); forum topic: [`U1 PrintSight Eval`](https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960). Recent event-entry materials: **Worn × MicroLumin M6 glasses** — wearable reference-diff inspection; see [`docs/worn-m6-plan.md`](docs/worn-m6-plan.md).
 - **Backend:** concurrent per-region triage with per-crop failure isolation and confidence-weighted board verdict, corrections→instructions adaptation with append-only rule disabling, compare, metrics, benchmark, and Banyan Sapling policy gate + trace audit (`inspection.py`, `sapling.py`); **42 backend tests pass**.
 - **Foundry (`frontend/src/foundry/` + `data/foundry/`):**
   - `foundry/core`: deterministic A\* router, IPC-2221 DRC scorer, seeded evolutionary loop (`evolve()`), and autonomous defect repair (`heal()`).

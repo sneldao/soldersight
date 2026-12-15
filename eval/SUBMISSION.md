@@ -43,6 +43,8 @@ runner, fully reproducible offline.
 
 ## Video — as built (4:41, cap 5:00)
 
+> Historical note: the `video/` production sources referenced below were removed from git on 2026-12-14. The rebuild commands are archival and no longer run from the current checkout.
+
 `video/eval/out/soldersight-eval-the-scan.mp4` — 1920x1080, H.264/AAC, burned-in
 word-timed captions. The rendered video and voice-over MP3s are build artefacts,
 not committed. Rebuild with `ELEVENLABS_API_KEY=... python3 video/eval/tts.py`

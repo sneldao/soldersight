@@ -1,5 +1,7 @@
 # Demo video research — micro1 Eval Hackathon
 
+> Historical note: the `video/` production sources referenced below were removed from git on 2026-12-14. Paths and rebuild commands in this document are archival references, not files in the current checkout.
+
 Research pass before rebuilding the eval video. Sources: the official
 Participant Guide (22pp, authoritative), the Teardown reference repo, and
 general hackathon-demo guidance.

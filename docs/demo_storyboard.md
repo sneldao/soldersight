@@ -2,11 +2,11 @@
 
 **Code freeze:** Sun 25 Oct 05:00 GMT
 **Repo:** https://github.com/sneldao/soldersight
-**Script:** [`video/script.md`](../video/script.md) — five plates, ~2:10
+**Script:** `video/script.md` — five plates, ~2:10 (archival reference; video production sources were removed from git on 2026-12-14)
 
 > Supersedes the earlier screen-recording storyboard. The film is now a
 > rendered "case file": paper plates, hairline isometric machines, red
-> reserved for defects and verdicts. Assets live in `video/`.
+> reserved for defects and verdicts. Assets formerly lived in `video/`; that directory is no longer tracked.
 
 ## Visual system (locked)
 
