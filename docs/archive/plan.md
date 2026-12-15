@@ -16,9 +16,9 @@ A visual quality-inspection agent for PCB manufacturing. **Recurring task:** a P
 
 ## What we reuse (own tooling, allowed)
 - **Imperfect Form** (`/Users/udingethe/Dev/imperfect-form`): MediaPipe/OpenCV in-browser vision, "no video leaves device" privacy pattern, multi-provider AI client (Gemini/Groq/Venice/Bedrock/heuristics).
-- **Sikizana** (`/Users/udingethe/Dev/sikizana`): FastAPI backend, React frontend, OpenAI-compatible client, approve-button correction pattern, finding-kind classification.
-- **Tieout** (`/Users/udingethe/Dev/tieout`): correction → propose → validate → activate → revoke pattern; Qwen3-8B local; metrics capture.
-- **Jejak** (`/Users/udingethe/Dev/jejak`): photo → structured facts extraction (care-label scanning pattern).
+- **Sikizana** (`/Users/udingethe/Dev/products/sikizana`): FastAPI backend, React frontend, OpenAI-compatible client, approve-button correction pattern, finding-kind classification.
+- **Tieout** (`/Users/udingethe/Dev/products/tieout`): correction → propose → validate → activate → revoke pattern; Qwen3-8B local; metrics capture.
+- **Jejak** (`/Users/udingethe/Dev/products/jejak`): photo → structured facts extraction (care-label scanning pattern).
 - **fardinhossain007**: DeepPCB dataset, 6-defect taxonomy, domain-specific report templates, precision/recall rationale.
 
 ## What we build fresh (during the event)

@@ -14,7 +14,7 @@ import os
 
 KICAD = os.environ.get(
     "HEYPCB_PCB",
-    "/Users/udingethe/Dev/soldersight/heypcb/export_t2/esp32-s3-pcb-inspection-camera.kicad_pcb",
+    "/Users/udingethe/Dev/research/soldersight/heypcb/export_t2/esp32-s3-pcb-inspection-camera.kicad_pcb",
 )
 
 CLR = 0.127  # board clearance rule
