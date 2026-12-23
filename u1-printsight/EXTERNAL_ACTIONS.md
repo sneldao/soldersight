@@ -1,9 +1,9 @@
 # External actions requiring owner approval
 
-Status: mixed. The gallery/forum correction and two integration-review
-requests were posted on 2026-12-23; no label-audit outreach has been sent and
-nothing has been purchased. This file exists so the remaining frontrunner
-actions are explicit rather than accidentally implied by the repository.
+Status: mixed. The gallery/forum correction, two integration-review requests,
+and one blind label-audit request were posted on 2026-12-23. Nothing has been
+purchased. This file exists so the remaining frontrunner actions are explicit
+rather than accidentally implied by the repository.
 
 ## 1. Gallery/forum copy correction — executed; organizer response pending
 
@@ -55,11 +55,11 @@ after blind audit feedback.
 
 Details: [`SEED_EXPANSION_CANDIDATES.md`](SEED_EXPANSION_CANDIDATES.md).
 
-## 4. Send blind label-audit packet — needs recipient choice
+## 4. Send blind label-audit packet — requested; response pending
 
-**Action:** send `results/label_audit/u1_label_audit_packet.zip` to one trusted
-3D-printing reviewer, together with the send-ready message in
-[`outreach/SEND_READY_MESSAGES.md`](outreach/SEND_READY_MESSAGES.md).
+**Action taken:** posted a public blind-audit request to CrazyIvan in the
+PrintSight thread on 2026-12-23, with the packet attached:
+<https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/10>
 
 **Cost:** free except reviewer time.
 
@@ -67,7 +67,9 @@ Details: [`SEED_EXPANSION_CANDIDATES.md`](SEED_EXPANSION_CANDIDATES.md).
 contact sheets, audit-ID-renamed images, and attribution. It does not contain
 the maintainer key, task JSONL, provenance, or ground truth.
 
-**Owner choice needed:** recipient and channel. Do not send the maintainer key.
+**Remaining dependency:** CrazyIvan response. If they decline or do not respond,
+the prepared fallback candidate is RepairAndTinker. Do not send the maintainer
+key.
 
 ## 5. Send adjacent-builder review packet — started; responses pending
 

@@ -7,7 +7,7 @@ pretended complete.
 
 | improvement | status | artifact / result |
 | --- | --- | --- |
-| 1. Independent label audit | **packet ready; external response pending** | `make_label_audit_packet.py`, `analyze_label_audit.py`, `apply_label_corrections.py`, `audit/LABEL_AUDIT_PACKET.md`, generated 30-row/25-group blind packet with attribution and no maintainer key in `results/label_audit/`, outreach draft in `outreach/SEND_READY_MESSAGES.md` |
+| 1. Independent label audit | **requested from CrazyIvan; external response pending** | `make_label_audit_packet.py`, `analyze_label_audit.py`, `apply_label_corrections.py`, `audit/LABEL_AUDIT_PACKET.md`, generated 30-row/25-group blind packet with attribution and no maintainer key in `results/label_audit/`, outreach draft in `outreach/SEND_READY_MESSAGES.md` |
 | 2. Adjacent-builder integration use/critique | **requests sent to U1 Doctor and hanye; external responses pending** | `INTEGRATION_REVIEW.md`, `make_integration_review_packet.py`, generated ten-row input-only packet with labels stripped and attribution included in `results/integration_review_packet/`, targeted send-ready messages in `outreach/SEND_READY_MESSAGES.md` |
 | 3. Judge-specific five-minute proof path | **implemented** | `JUDGES.md`, `scripts/judge_smoke.sh`, `verify_frozen_evidence.py`, `results/frozen_evidence_manifest.json`; smoke writes only to a temporary directory and passes locally |
 | 4. Benefit + evidence first public rewrite | **posted; organizer action pending** | `PUBLIC_COPY.md` with 168-word gallery brief, revised forum first screen, captions, metadata correction request |
@@ -27,8 +27,11 @@ workstream. All ten requested improvement themes are covered.
 
 1. Zoe/organizer response to the posted gallery/card correction request:
    <https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/9>
-2. Owner selection/approval of a label-audit recipient. Integration-review
-   requests were posted to U1 Doctor and hanye on 2026-12-23:
+2. External responses to the label-audit and integration-review requests.
+   The blind-audit request to CrazyIvan is
+   <https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/10>;
+   integration-review requests were posted to U1 Doctor and hanye on
+   2026-12-23:
    <https://forum.snapmaker.com/t/u1-doctor-owner-readable-evidence-for-every-u1-error-local-read-only/44124/11>
    and
    <https://forum.snapmaker.com/t/u1-sponsorship-hanye-local-first-print-farm-monitoring-console/43823/7>
@@ -37,6 +40,6 @@ workstream. All ten requested improvement themes are covered.
    chose to skip the paid reference ablation for now on 2026-12-23.
 4. Voting-window posting after the submission freeze.
 
-No label-audit outreach has been sent and nothing has been purchased. The
-public gallery/forum correction request and two integration-review requests
-have been posted. Exact approval gates are collected in `EXTERNAL_ACTIONS.md`.
+Nothing has been purchased. The public gallery/forum correction request, two
+integration-review requests, and one blind label-audit request have been
+posted. Exact approval gates are collected in `EXTERNAL_ACTIONS.md`.
