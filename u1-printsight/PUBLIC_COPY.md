@@ -8,7 +8,7 @@ author cannot edit the original submission post because Discourse now rejects
 it as too old, so the posted correction request is the public source of truth
 unless staff update the first post.
 
-## EasyPromos short brief — 168 words
+## EasyPromos short brief — 170 words
 
 ```text
 Before AI pauses your U1, measure when it is wrong.
@@ -17,7 +17,7 @@ U1 PrintSight Eval is an open deterministic benchmark for camera-based print-fai
 
 In the frozen pilot, Nemotron Super VL scored 0.836 exact accuracy with only 1/34 clean-frame false alarms, but missed 5/23 print-kill interventions. GLM-5.3-Flash caught every print-kill intervention, but false-alarmed on 6/34 clean frames. That tradeoff is exactly what U1 owners need to measure before unattended printing.
 
-The repository includes the seed corpus, deterministic grader, five-minute judge smoke test, statistical intervals, interactive evidence explorer, integration contract, blind label-audit packet, and hardware validation protocol. Public data cannot finish validation: nearly all public U1 frames are healthy, and all current U1 positives come from one physical event. Hardware sponsorship would fund owner-controlled clean toolchange/purge negatives and multiple independently documented failure events.
+The repository includes the seed corpus, deterministic grader, five-minute judge smoke test, statistical intervals, interactive evidence explorer, externally critiqued integration contract, blind label-audit packet, and hardware validation protocol. Public data cannot finish validation: nearly all public U1 frames are healthy, and all current U1 positives come from one physical event. Hardware sponsorship would fund owner-controlled clean toolchange/purge negatives and multiple independently documented failure events.
 
 Measurement infrastructure for safer unattended printing — not another monitor or printer-control daemon.
 ```
@@ -72,7 +72,7 @@ What you can inspect in five minutes:
 - deterministic report: [`results/seed_report.md`](https://github.com/sneldao/soldersight/blob/main/u1-printsight/results/seed_report.md)
 - static evidence explorer in the repository: [`results/evidence_explorer.html`](https://github.com/sneldao/soldersight/blob/main/u1-printsight/results/evidence_explorer.html) (download/open the HTML file; the scorecard image is the no-install public summary)
 - group-aware statistical intervals and U1 hard-negative scenario slices
-- integration contract for monitoring projects plus a blind label-audit packet
+- externally critiqued integration contract for monitoring projects plus a blind label-audit packet
 
 Why hardware sponsorship matters: public U1 data is overwhelmingly healthy. Nearly all public U1 frames are clean/idle/uncertain rather than independently verified failures, and every current U1 positive in the pilot comes from **one physical loose-filament event**. A sponsored U1 would let me capture normal toolchange, purge, occlusion, lighting, and multicolor hard negatives — then controlled, independently documented failure events — with blind label review and public provenance.
 

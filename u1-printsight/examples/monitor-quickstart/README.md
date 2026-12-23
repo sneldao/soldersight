@@ -118,7 +118,7 @@ def adapt_decision(task, decision, latency_ms):
     return {
         "task_id": task["task_id"],
         "model": "my-monitor-v1",
-        "defect_type": "other",
+        "defect_type": "indeterminate",
         "severity": "unsafe_unknown",
         "action": "inspect",
         "confidence": min(float(decision["confidence"]), 0.7),
@@ -130,8 +130,11 @@ def adapt_decision(task, decision, latency_ms):
 
 Mapping guidance:
 
-- use `other/unsafe_unknown/inspect` for ambiguous change rather than inventing
-  a defect name;
+- use `other/unsafe_unknown/inspect` when the monitor believes something is
+  abnormal but cannot honestly name the physical defect type;
+- use `indeterminate/unsafe_unknown/inspect` when the monitor cannot tell
+  whether sufficient evidence exists at all (occlusion, stale frame, missing
+  telemetry, or an unmapped monitor state);
 - use `pause_recommended` only when the monitor would actually recommend
   interrupting the print;
 - preserve raw monitor output in optional `raw_output` or diagnostic fields if

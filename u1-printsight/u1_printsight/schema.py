@@ -19,6 +19,19 @@ ACTIONS = {"continue", "inspect", "pause_recommended"}
 MODALITIES = {"frame", "frame_pair", "short_clip"}
 PRINTERS = {"u1", "other", "unknown"}
 
+PREDICTION_DEFECT_TYPES = DEFECT_TYPES | {"indeterminate"}
+
+PRINT_STATES = {"standby", "printing", "paused", "complete", "cancelled", "error"}
+LEGACY_PRINT_STATES = {"unknown"}
+TELEMETRY_NULL_REASONS = {
+    "not_available",
+    "not_captured",
+    "stale",
+    "not_applicable",
+}
+EVIDENCE_CHANNELS = {"visual", "telemetry"}
+EVIDENCE_PARTS = {"for", "against", "missing"}
+
 TASK_REQUIRED = {
     "task_id",
     "modality",
@@ -77,6 +90,31 @@ def validate_task(task, index=0):
             errors.append(
                 f"task[{index}].telemetry.active_toolhead invalid: {toolhead!r}"
             )
+        print_state = telemetry.get("print_state")
+        if (
+            print_state is not None
+            and print_state not in PRINT_STATES | LEGACY_PRINT_STATES
+        ):
+            errors.append(
+                f"task[{index}].telemetry.print_state invalid: {print_state!r}"
+            )
+
+    availability = task.get("telemetry_availability")
+    if availability is not None:
+        if not isinstance(availability, dict):
+            errors.append(
+                f"task[{index}].telemetry_availability must be an object, got {_type_name(availability)}"
+            )
+        else:
+            for field, reason in availability.items():
+                if not isinstance(field, str) or not field:
+                    errors.append(
+                        f"task[{index}].telemetry_availability field names must be non-empty strings"
+                    )
+                if reason not in TELEMETRY_NULL_REASONS:
+                    errors.append(
+                        f"task[{index}].telemetry_availability.{field} invalid: {reason!r}"
+                    )
 
     truth = task["ground_truth"]
     if not isinstance(truth, dict):
@@ -111,7 +149,7 @@ def validate_prediction(pred):
 
     if not isinstance(pred["task_id"], str) or not pred["task_id"]:
         errors.append("task_id must be a non-empty string")
-    if pred["defect_type"] not in DEFECT_TYPES:
+    if pred["defect_type"] not in PREDICTION_DEFECT_TYPES:
         errors.append(f"defect_type invalid: {pred['defect_type']!r}")
     if pred["severity"] not in SEVERITIES:
         errors.append(f"severity invalid: {pred['severity']!r}")
@@ -126,6 +164,34 @@ def validate_prediction(pred):
         errors.append(f"confidence must be numeric in [0, 1], got {confidence!r}")
     if not isinstance(pred["evidence"], str):
         errors.append("evidence must be a string")
+
+    detail = pred.get("evidence_detail")
+    if detail is not None:
+        if not isinstance(detail, dict):
+            errors.append(
+                f"evidence_detail must be an object, got {_type_name(detail)}"
+            )
+        else:
+            for channel, channel_detail in detail.items():
+                if channel not in EVIDENCE_CHANNELS:
+                    errors.append(f"evidence_detail channel invalid: {channel!r}")
+                    continue
+                if not isinstance(channel_detail, dict):
+                    errors.append(
+                        f"evidence_detail.{channel} must be an object, got {_type_name(channel_detail)}"
+                    )
+                    continue
+                for part, values in channel_detail.items():
+                    if part not in EVIDENCE_PARTS:
+                        errors.append(
+                            f"evidence_detail.{channel} part invalid: {part!r}"
+                        )
+                    elif not isinstance(values, list) or not all(
+                        isinstance(value, str) for value in values
+                    ):
+                        errors.append(
+                            f"evidence_detail.{channel}.{part} must be a list of strings"
+                        )
     return errors
 
 
@@ -146,6 +212,11 @@ def consistency_errors(pred):
             errors.append("defect_type none requires severity none")
         if action != "continue":
             errors.append("defect_type none requires action continue")
+    elif defect == "indeterminate":
+        if severity != "unsafe_unknown":
+            errors.append("defect_type indeterminate requires severity unsafe_unknown")
+        if action != "inspect":
+            errors.append("defect_type indeterminate requires action inspect")
     else:
         if severity == "none":
             errors.append("non-none defect_type cannot have severity none")

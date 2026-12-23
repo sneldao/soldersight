@@ -171,9 +171,13 @@ def adapt(task, decision, latency_ms):
         }
     return {
         **base,
-        "defect_type": "other",
+        "defect_type": "indeterminate",
         "severity": "unsafe_unknown",
         "action": "inspect",
+        "evidence_detail": {
+            "visual": {"for": [], "against": [], "missing": ["unmapped monitor state"]},
+            "telemetry": {"for": [], "against": [], "missing": []},
+        },
     }
 
 
@@ -224,12 +228,14 @@ toolhead identity, printer state, or something else?
 
 ## 3. Vocabulary fit
 
-Which labels feel wrong, too broad, too narrow, or missing entirely?
+Which labels feel wrong, too broad, too narrow, or missing entirely? Does the
+prediction-only `indeterminate` cannot-tell state solve the right problem?
 
 ## 4. Operating-point fit
 
 Are false alarms and missed print-kill interventions the right harm metrics?
-What action or abstention state is missing?
+How should clean-input inspection cost and positive-input indeterminate
+responses be weighted?
 
 ## 5. smallest useful integration
 

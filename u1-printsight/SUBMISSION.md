@@ -25,7 +25,7 @@ The goal is not to replace print monitors. It is to give monitoring projects and
 - Deterministic group-cluster bootstrap intervals and paired model-comparison uncertainty in `results/statistics/statistical_analysis.md`.
 - Manual U1 hard-negative scenario tags and coverage/error slices in `results/scenarios/u1_scenario_analysis.md`; the absent scenarios are explicit hardware-validation targets.
 - A portable static no-key evidence explorer (`results/evidence_explorer.html`) and shareable scorecard (`results/shareable_scorecard.jpg`).
-- A blinded 30-row independent label-audit packet generator/scorer and a ten-row input-only adjacent-builder integration-review packet. Both are ready for external reviewers; no external responses have been received yet.
+- A blinded 30-row independent label-audit packet generator/scorer and a ten-row input-only adjacent-builder integration-review packet. Blind-audit requests are awaiting reviewer responses. U1 Doctor author SirStormz returned the first substantive integration critique on 2026-12-23, and the additive v0.3 schema revision implements the four contract improvements he identified without mutating frozen v0.2 evidence.
 - Controlled stripped-reference ablation tooling. Because that experiment has not yet been run, reference-frame support is schema/evaluation plumbing rather than a demonstrated benefit.
 
 ## Measured pilot
@@ -53,7 +53,7 @@ Both hosted models reached 0.955 row exact accuracy on the small U1 slice, but t
 
 - Smoke-test a detector prompt or model against the frozen 61-task corpus before trusting it.
 - Follow the [`examples/monitor-quickstart/`](examples/monitor-quickstart/README.md) walkthrough to grade a small frozen prediction excerpt and inspect the resulting operating-point report.
-- Export monitor decisions in the [`INTEGRATION.md`](INTEGRATION.md) JSONL format and grade them locally without sharing private telemetry.
+- Export monitor decisions in the [`INTEGRATION.md`](INTEGRATION.md) JSONL format and grade them locally without sharing private telemetry; the v0.3 contract distinguishes abnormal-but-untyped `other` from prediction-only `indeterminate` (“cannot tell”), supports structured visual/telemetry evidence, and records why telemetry is null.
 - Compare false-alarm versus missed-print-kill operating points instead of quoting a single accuracy number.
 - Use the confusion matrices and failure-mode notes to see where current hosted vision models break.
 - Use the upstream coverage audit when designing new U1 data capture rather than assuming public data already covers the machine.
@@ -91,7 +91,7 @@ No deliberate collision, overheating, firmware interference, or obstruction of s
 PrintSight is not another monitoring daemon, printer-control system, or firmware modification. It is measurement infrastructure intended to complement projects such as U1 Guardian, U1 Doctor, U1 PrintGuard, hanye, U1 Dry Run, U1 Spool Sentry, U1 RescueDeck, and vendor monitoring systems.
 
 - Guardian-like incident clips can become benchmark inputs.
-- Doctor-like telemetry bundles can become context for telemetry-conditioned tasks.
+- Doctor-like telemetry bundles can become context for telemetry-conditioned tasks. U1 Doctor's author has already supplied concrete telemetry availability/misinterpretation criticism, now reflected in the v0.3 schema.
 - PrintGuard- or hanye-like detector outputs can be exported as JSONL and graded against the same tasks.
 - Dry Run, Purge Ledger, and Spool Sentry validate aspects of the file/firmware/spool before printing; PrintSight evaluates visual decisions during printing.
 - RescueDeck-like systems decide what to do after a failure is known; PrintSight evaluates whether detection/action outputs were correct in the first place.
@@ -127,7 +127,7 @@ PrintSight is also not presented as the first print-defect dataset or benchmark.
 - [`results/scenarios/u1_scenario_analysis.md`](results/scenarios/u1_scenario_analysis.md) — U1 hard-negative scenario coverage and errors.
 - [`results/evidence_explorer.html`](results/evidence_explorer.html) — static portable row-level evidence explorer.
 - [`audit/LABEL_AUDIT_PACKET.md`](audit/LABEL_AUDIT_PACKET.md) — blind independent label-audit workflow.
-- [`INTEGRATION_REVIEW.md`](INTEGRATION_REVIEW.md) — adjacent-builder critique/export packet.
+- [`INTEGRATION_REVIEW.md`](INTEGRATION_REVIEW.md) — adjacent-builder critique/export packet and the first U1 Doctor schema review.
 - [`REFERENCE_ARM.md`](REFERENCE_ARM.md) — controlled reference-frame ablation plan and claim boundary.
 - [`EXTERNAL_ACTIONS.md`](EXTERNAL_ACTIONS.md) — remaining owner-approved public/outreach/paid actions.
 
@@ -137,6 +137,6 @@ The hosted-model prediction rows are frozen ledgers, so reproducing the determin
 
 Original software and documentation are MIT-licensed. Third-party seed images and derived annotations remain under their documented per-row licenses, including CC-BY-4.0 and CC-BY-SA-4.0, with attribution and ShareAlike notices preserved in [`tasks/seed/ATTRIBUTION.md`](tasks/seed/ATTRIBUTION.md).
 
-This is an improvement/adaptation of evaluation methods from the prior SolderSight PCB-inspection project. The new contribution is the additive-manufacturing and U1-specific layer: print-failure schema, licensed real-image seed corpus, deterministic grader/selftest, upstream coverage audit, group-robustness and confusion analysis, baseline and hosted vision evaluations, integration contract, and owner-controlled U1 validation protocol.
+This is an improvement/adaptation of evaluation methods from the prior SolderSight PCB-inspection project. The new contribution is the additive-manufacturing and U1-specific layer: print-failure schema, licensed real-image seed corpus, deterministic grader/selftest, upstream coverage audit, group-robustness and confusion analysis, baseline and hosted vision evaluations, externally critiqued integration contract, and owner-controlled U1 validation protocol.
 
 The project is not a paid product.

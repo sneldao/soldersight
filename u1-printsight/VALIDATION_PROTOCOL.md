@@ -25,7 +25,7 @@ Before printing test parts, record:
 - lighting controllability and typical occlusion sources;
 - network/API permissions and whether stock behavior is altered by capture.
 
-Publish the inventory as a short machine-readable capability report. Do not assume Moonraker, camera, or telemetry access before it is observed.
+Publish the inventory as a short machine-readable capability report. Do not assume Moonraker, camera, or telemetry access before it is observed. The first U1 Doctor critique already provides concrete cautions to test: `print_state=printing` does not prove plastic deposition because heating/preparation can remain at layer 0 for many minutes; retry/switch counters are running totals whose deltas matter; camera and telemetry clocks need explicit time-source and uncertainty metadata; Klipper extruder indices are not yet proven to be the same naming domain as user-facing “toolhead N” error codes; and missing/error telemetry must not be treated as proof of either health or failure.
 
 ## Phase 1 — clean-negative corpus
 

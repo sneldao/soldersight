@@ -16,9 +16,9 @@ baseline, synthetic fixtures, a **61-task licensed real-image seed corpus
 across 42 source groups**, full pilot-seed results for two hosted vision
 models, a monitor-integration quickstart, group-aware statistical intervals,
 U1 hard-negative scenario slices, a static evidence explorer, a blind
-label-audit packet, an adjacent-builder review packet, and quantified hardware
-acceptance targets exist. This passes the minimum scale gate for a carefully
-documented pilot, but it is not the target final-scale benchmark, has not been
+label-audit packet, an externally critiqued additive v0.3 integration schema,
+and quantified hardware acceptance targets exist. This passes the minimum
+scale gate for a carefully documented pilot, but it is not the target final-scale benchmark, has not been
 validated on owner-controlled U1 hardware, and must not be read as production
 monitoring evidence.
 
@@ -26,7 +26,10 @@ monitoring evidence.
 
 ## What exists now
 
-- `u1_printsight/schema.py` — task/output vocabulary and consistency policy.
+- `u1_printsight/schema.py` — task/output vocabulary and consistency policy,
+  including prediction-only `indeterminate`, structured evidence detail,
+  telemetry null reasons, and controlled print states added after U1 Doctor
+  critique.
 - `validate_tasks.py` — task schema, duplicate ID, and asset-existence checks.
 - `u1_printsight/grader.py` + `grader.py` — deterministic scoring and report generation.
 - `selftest.py` — reference/null/inconsistent grader validation plus offline baseline checks.
@@ -234,7 +237,7 @@ Run `python3 u1-printsight/audit_upstream_coverage.py` or read `results/UPSTREAM
 
 `results/evidence_explorer.html` is a static portable no-key clickable explorer for individual rows: filter false alarms, missed print-kill interventions, U1 hard negatives, defect classes, and scenario tags; inspect the actual image, truth, prediction, confidence, evidence, cost, latency, and provenance. `results/shareable_scorecard.jpg` is the single-image public summary.
 
-For adjacent builders, `make_integration_review_packet.py` creates a ten-row input-only packet plus executable adapter skeleton and feedback template. See [`INTEGRATION_REVIEW.md`](INTEGRATION_REVIEW.md). No external builder response has been received yet, so integration remains a contract rather than externally validated adoption.
+For adjacent builders, `make_integration_review_packet.py` creates a ten-row input-only packet plus executable adapter skeleton and feedback template. See [`INTEGRATION_REVIEW.md`](INTEGRATION_REVIEW.md). U1 Doctor author SirStormz provided the first substantive written critique on 2026-12-23; the additive v0.3 schema revision implements the four contract improvements he identified without mutating frozen v0.2 evidence. No builder has yet run the ten-row packet or shipped an adapter, so integration is externally critiqued and improved but not yet externally adopted.
 
 ## Data status and license boundaries
 

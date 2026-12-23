@@ -41,14 +41,22 @@ Recommended optional fields:
 - `latency_ms` — end-to-end inference latency for that frame or pair;
 - `cost_usd` — marginal API/model cost for that prediction, or `0.0` for local deterministic code;
 - `settings` — prompt, threshold, model version, or adapter version;
-- `raw_output` — implementation-specific detail for audit, not used for exact matching.
+- `raw_output` — implementation-specific detail for audit, not used for exact matching;
+- `evidence_detail` — optional structured visual/telemetry evidence split into
+  `for`, `against`, and `missing` lists. The short `evidence` string remains
+  required so every row stays human-auditable.
 
 ## Mapping guidance
 
 Adapters should not invent certainty:
 
-- use `defect_type=other` when the detector can only say “something changed”;
-- use `severity=unsafe_unknown` when the visual evidence is insufficient;
+- use `defect_type=other` when the detector believes something abnormal is
+  present but cannot honestly name the physical type;
+- use `defect_type=indeterminate`, `severity=unsafe_unknown`, and
+  `action=inspect` when the system cannot tell whether enough evidence exists
+  at all — for example occlusion, motion blur, missing telemetry, or a stale
+  frame. Do not use `other` for this epistemic “cannot tell” state;
+- use `severity=unsafe_unknown` when severity cannot be determined safely;
 - use `action=inspect` for ambiguous but non-benign states;
 - use `pause_recommended` only when the system would actually recommend interruption;
 - do not map every anomaly to `spaghetti` merely because it is the most common seed class.
@@ -66,8 +74,20 @@ that cannot use references should say so and may degrade gracefully to
 single-frame inference.
 
 Telemetry fields are explicit nulls when unavailable. Adapters must not fabricate
-layer, toolhead, or print-state values. U1-specific telemetry validation is a
-hardware sponsorship milestone.
+layer, toolhead, or print-state values. Task rows may use optional
+`telemetry_availability` metadata to distinguish `not_available`,
+`not_captured`, `stale`, and `not_applicable`; this distinction matters because
+a stale receipt time, a missing camera frame, and a field the printer never
+exposes are not equivalent evidence.
+
+`print_state` uses the controlled values `standby`, `printing`, `paused`,
+`complete`, `cancelled`, `error`, or null. The frozen v0.2 seed contains legacy
+`"unknown"` values; new integrations should use null plus a null reason rather
+than inventing state. A `printing` state alone does not prove plastic is being
+deposited, and running totals such as retry/switch counts must be interpreted
+as deltas rather than absolute health indicators.
+
+U1-specific telemetry validation is a hardware sponsorship milestone.
 
 ## Grading
 

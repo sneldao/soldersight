@@ -13,6 +13,7 @@
         "inspect": 2
       }
     },
+    "clean_indeterminate_rate": 0.0,
     "confidence": {
       "mean": 0.25,
       "mean_when_exactly_correct": 0.05,
@@ -43,6 +44,7 @@
     "exact_accuracy": 0.333,
     "false_alarm_rate": 0.0,
     "inconsistent_rate": 0.0,
+    "indeterminate_rate": 0.0,
     "invalid_output_rate": 0.0,
     "missed_defect_rate": 0.5,
     "missed_print_kill_rate": 1.0,
@@ -109,6 +111,7 @@
       "p95_latency_ms": 149.691,
       "total_cost_usd": 0.0
     },
+    "positive_indeterminate_rate": 0.0,
     "severity_accuracy": 0.333,
     "unknown_task_ids": []
   }

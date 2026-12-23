@@ -12,6 +12,7 @@ from pathlib import Path
 from u1_printsight.baselines import run_baseline
 from u1_printsight.grader import grade_rows, write_report
 from u1_printsight.io import load_jsonl, write_jsonl
+from u1_printsight.schema import consistency_errors, validate_prediction, validate_task
 from validate_tasks import validate_file
 
 ROOT = Path(__file__).resolve().parent
@@ -112,6 +113,95 @@ def main():
                 "inconsistent fixture inconsistent_rate == 1.0",
                 inconsistent["inconsistent_rate"] == 1.0,
                 inconsistent["inconsistent_rate"],
+            ),
+        ]
+    )
+
+    clean_task = next(
+        task for task in tasks if task["ground_truth"]["defect_type"] == "none"
+    )
+    indeterminate_prediction = {
+        "task_id": clean_task["task_id"],
+        "defect_type": "indeterminate",
+        "severity": "unsafe_unknown",
+        "action": "inspect",
+        "confidence": 0.2,
+        "evidence": "insufficient visual evidence to distinguish normal motion from failure",
+        "evidence_detail": {
+            "visual": {
+                "for": [],
+                "against": [],
+                "missing": ["toolhead occluded at decision time"],
+            },
+            "telemetry": {
+                "for": [],
+                "against": [],
+                "missing": ["layer", "active_toolhead", "print_state"],
+            },
+        },
+    }
+    indeterminate_metrics = grade_rows(tasks, [indeterminate_prediction])["metrics"]
+    malformed_detail = dict(indeterminate_prediction)
+    malformed_detail["evidence_detail"] = {"visual": {"for": "not-a-list"}}
+    inconsistent_indeterminate = dict(indeterminate_prediction)
+    inconsistent_indeterminate["action"] = "continue"
+    availability_task = json.loads(json.dumps(clean_task))
+    availability_task["telemetry_availability"] = {"print_state": "stale"}
+    bad_availability_task = json.loads(json.dumps(clean_task))
+    bad_availability_task["telemetry_availability"] = {"print_state": "missingish"}
+    bad_print_state_task = json.loads(json.dumps(clean_task))
+    bad_print_state_task["telemetry"]["print_state"] = "heating"
+    checks.extend(
+        [
+            (
+                "indeterminate prediction structurally valid",
+                validate_prediction(indeterminate_prediction) == [],
+                validate_prediction(indeterminate_prediction),
+            ),
+            (
+                "indeterminate policy valid",
+                consistency_errors(indeterminate_prediction) == [],
+                consistency_errors(indeterminate_prediction),
+            ),
+            (
+                "indeterminate is not positive defect detection",
+                indeterminate_metrics["detection"]["fpr"] == 0.0,
+                indeterminate_metrics["detection"]["fpr"],
+            ),
+            (
+                "indeterminate inspect still has clean-input cost",
+                indeterminate_metrics["false_alarm_rate"] == 1.0,
+                indeterminate_metrics["false_alarm_rate"],
+            ),
+            (
+                "indeterminate rate reported",
+                indeterminate_metrics["indeterminate_rate"] == 1.0,
+                indeterminate_metrics["indeterminate_rate"],
+            ),
+            (
+                "malformed evidence detail rejected",
+                bool(validate_prediction(malformed_detail)),
+                validate_prediction(malformed_detail),
+            ),
+            (
+                "indeterminate cannot continue",
+                bool(consistency_errors(inconsistent_indeterminate)),
+                consistency_errors(inconsistent_indeterminate),
+            ),
+            (
+                "telemetry null reason valid",
+                validate_task(availability_task) == [],
+                validate_task(availability_task),
+            ),
+            (
+                "telemetry null reason controlled",
+                bool(validate_task(bad_availability_task)),
+                validate_task(bad_availability_task),
+            ),
+            (
+                "print state controlled",
+                bool(validate_task(bad_print_state_task)),
+                validate_task(bad_print_state_task),
             ),
         ]
     )

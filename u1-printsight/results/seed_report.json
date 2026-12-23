@@ -12,6 +12,7 @@
         "continue": 23
       }
     },
+    "clean_indeterminate_rate": 0.0,
     "confidence": {
       "mean": 1.0,
       "mean_when_exactly_correct": 1.0,
@@ -41,6 +42,7 @@
     "exact_accuracy": 0.557,
     "false_alarm_rate": 0.0,
     "inconsistent_rate": 0.0,
+    "indeterminate_rate": 0.0,
     "invalid_output_rate": 0.0,
     "missed_defect_rate": 1.0,
     "missed_print_kill_rate": 1.0,
@@ -107,6 +109,7 @@
       "p95_latency_ms": 0.002,
       "total_cost_usd": 0.0
     },
+    "positive_indeterminate_rate": 0.0,
     "severity_accuracy": 0.557,
     "unknown_task_ids": []
   },
@@ -125,6 +128,7 @@
         "pause_recommended": 1
       }
     },
+    "clean_indeterminate_rate": 0.0,
     "confidence": {
       "mean": 0.102,
       "mean_when_exactly_correct": 0.05,
@@ -155,6 +159,7 @@
     "exact_accuracy": 0.557,
     "false_alarm_rate": 0.0,
     "inconsistent_rate": 0.0,
+    "indeterminate_rate": 0.0,
     "invalid_output_rate": 0.0,
     "missed_defect_rate": 0.815,
     "missed_print_kill_rate": 0.957,
@@ -221,6 +226,7 @@
       "p95_latency_ms": 76.603,
       "total_cost_usd": 0.0
     },
+    "positive_indeterminate_rate": 0.0,
     "severity_accuracy": 0.574,
     "unknown_task_ids": []
   },
@@ -239,6 +245,7 @@
         "pause_recommended": 18
       }
     },
+    "clean_indeterminate_rate": 0.0,
     "confidence": {
       "mean": 0.922,
       "mean_when_exactly_correct": 0.932,
@@ -273,6 +280,7 @@
     "exact_accuracy": 0.836,
     "false_alarm_rate": 0.029,
     "inconsistent_rate": 0.0,
+    "indeterminate_rate": 0.0,
     "invalid_output_rate": 0.0,
     "missed_defect_rate": 0.185,
     "missed_print_kill_rate": 0.217,
@@ -339,6 +347,7 @@
       "p95_latency_ms": 11091.1,
       "total_cost_usd": 0.11
     },
+    "positive_indeterminate_rate": 0.0,
     "severity_accuracy": 0.836,
     "unknown_task_ids": []
   },
@@ -359,6 +368,7 @@
         "pause_recommended": 23
       }
     },
+    "clean_indeterminate_rate": 0.0,
     "confidence": {
       "mean": 0.76,
       "mean_when_exactly_correct": 0.793,
@@ -394,6 +404,7 @@
     "exact_accuracy": 0.754,
     "false_alarm_rate": 0.176,
     "inconsistent_rate": 0.0,
+    "indeterminate_rate": 0.0,
     "invalid_output_rate": 0.0,
     "missed_defect_rate": 0.037,
     "missed_print_kill_rate": 0.0,
@@ -460,6 +471,7 @@
       "p95_latency_ms": 22792.5,
       "total_cost_usd": 0.059
     },
+    "positive_indeterminate_rate": 0.0,
     "severity_accuracy": 0.77,
     "unknown_task_ids": []
   }

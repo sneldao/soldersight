@@ -79,7 +79,7 @@ the maintainer key, task JSONL, provenance, or ground truth.
 send the maintainer key until a reviewer explicitly agrees to adjudicate after
 returning blind labels; even then prefer publishing blind responses first.
 
-## 5. Send adjacent-builder review packet — started; responses pending
+## 5. Send adjacent-builder review packet — first critique received; hanye response pending
 
 **Action taken:** posted concrete integration-review requests with the
 input-only packet on 2026-12-23:
@@ -93,9 +93,16 @@ input-only packet on 2026-12-23:
 upstream/benchmark label metadata. The sendable ZIP excludes
 `maintainer_answer_key.jsonl` and includes attribution.
 
-**Remaining choice:** whether to contact additional builders. PrintGuard already
-had a prior general integration comment, so no additional packet follow-up has
-been sent there yet. Written criticism is enough; a ten-row export is a bonus.
+**Response received:** SirStormz replied with substantive U1 Doctor telemetry
+and vocabulary criticism on 2026-12-23:
+<https://forum.snapmaker.com/t/u1-doctor-owner-readable-evidence-for-every-u1-error-local-read-only/44124/12>
+The additive v0.3 schema revision implements the four requested contract
+improvements without mutating frozen v0.2 evidence; see
+[`INTEGRATION_REVIEW.md`](INTEGRATION_REVIEW.md).
+
+**Remaining dependency:** hanye response. PrintGuard already had a prior
+general integration comment, so no additional packet follow-up has been sent
+there yet. Written criticism is enough; a ten-row export is a bonus.
 
 ## 6. Vote-window posting — only after voting opens
 

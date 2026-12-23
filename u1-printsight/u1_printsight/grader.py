@@ -91,7 +91,7 @@ def grade_rows(tasks, prediction_rows):
         truth = task["ground_truth"]
         policy_errors = consistency_errors(pred)
         truth_positive = truth["defect_type"] != "none"
-        pred_positive = pred["defect_type"] != "none"
+        pred_positive = pred["defect_type"] not in {"none", "indeterminate"}
         clean_false_alarm = (not truth_positive) and (
             pred_positive or pred["action"] != "continue"
         )
@@ -118,6 +118,7 @@ def grade_rows(tasks, prediction_rows):
                 "false_alarm": clean_false_alarm,
                 "missed_defect": truth_positive and not pred_positive,
                 "missed_print_kill": missed_print_kill,
+                "indeterminate": pred["defect_type"] == "indeterminate",
                 "consistent": not policy_errors,
                 "consistency_errors": policy_errors,
                 "confidence": float(pred["confidence"]),
@@ -286,6 +287,15 @@ def grade_rows(tasks, prediction_rows):
         ),
         "inconsistent_rate": _round(
             _rate(sum(not r["consistent"] for r in valid), len(valid))
+        ),
+        "indeterminate_rate": _round(
+            _rate(sum(r["indeterminate"] for r in valid), len(valid))
+        ),
+        "clean_indeterminate_rate": _round(
+            _rate(sum(r["indeterminate"] for r in negatives), len(negatives))
+        ),
+        "positive_indeterminate_rate": _round(
+            _rate(sum(r["indeterminate"] for r in positives), len(positives))
         ),
         "detection": {
             "n_defective": len(positives),

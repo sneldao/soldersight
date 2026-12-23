@@ -58,8 +58,52 @@ round.
 - **U1 RescueDeck:** downstream decision layer; ask whether benchmark action
   labels align with restart/rescue decision inputs.
 
+## First external critique: U1 Doctor, 2026-12-23
+
+SirStormz reviewed `INTEGRATION.md` and `SCHEMA.md` in response to the review
+request, but did not run the ten-row packet:
+<https://forum.snapmaker.com/t/u1-doctor-owner-readable-evidence-for-every-u1-error-local-read-only/44124/12>
+
+Important scope correction from that response: U1 Doctor has so far captured
+normal prints on one real U1 running firmware 2.1.0. It has no real failure
+capture yet and does not read the camera, so its error timelines must not be
+treated as validated fault evidence.
+
+Useful telemetry facts from the critique:
+
+- print state, current/total layer, active extruder, and nozzle/bed
+  temperatures were reliably available in Doctor's captures;
+- active-extruder changes and `switch_count` deltas exposed tool changes in a
+  four-colour print, but running totals must be interpreted as deltas;
+- layer and active extruder exist in raw Moonraker data but Doctor does not
+  export them yet;
+- `print_state=printing` does not prove plastic is being deposited — captures
+  remained at layer 0 for about 14 and 25 minutes during heating/preparation;
+- camera and telemetry clock alignment must carry time-source and uncertainty
+  metadata;
+- T0–T3 matches the Klipper extruder index in Doctor's evidence, but mapping
+  to “toolhead N” wording in error codes is not proven;
+- an error code is not a root cause, an empty error list is not proof of a
+  good print, and connection loss does not imply the printer stopped.
+
+Schema criticism and the additive v0.3 response implemented here:
+
+| U1 Doctor criticism | v0.3 response |
+| --- | --- |
+| `other/unsafe_unknown/inspect` mixes “something is wrong” with “not enough evidence” | added prediction-only `defect_type=indeterminate`, strictly paired with `unsafe_unknown/inspect`; `other` now means abnormal-but-untyped |
+| evidence should distinguish visual/telemetry support and missing inputs | added optional validated `evidence_detail.visual/telemetry.for/against/missing` structure while keeping the required short evidence string |
+| null telemetry needs a reason | added optional validated `telemetry_availability` values: `not_available`, `not_captured`, `stale`, `not_applicable` |
+| `print_state` vocabulary was undefined and used `"unknown"` | defined `standby`, `printing`, `paused`, `complete`, `cancelled`, `error`, or null; legacy v0.2 `"unknown"` remains accepted only for frozen-evidence compatibility |
+
+The frozen v0.2 seed/prediction inputs were not mutated, and the six headline
+pilot metrics are unchanged. This is external schema critique plus an
+implemented contract revision — valuable ecosystem evidence, but still not a
+completed monitor adapter or independent validation of Doctor on fault cases.
+
 ## Current status
 
-The review packet exists. No adjacent-builder response has yet been received,
-so ecosystem integration remains a documented contract rather than externally
-validated adoption.
+The review packet exists and one substantive written critique has been
+received from U1 Doctor. No builder has yet run the ten-row packet or shipped
+an adapter. hanye has been sent detailed answers and the packet but has not
+responded since. Ecosystem integration is therefore externally critiqued and
+improved, but not yet externally adopted.

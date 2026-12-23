@@ -45,9 +45,13 @@ def adapt(task, decision, latency_ms):
         }
     return {
         **base,
-        "defect_type": "other",
+        "defect_type": "indeterminate",
         "severity": "unsafe_unknown",
         "action": "inspect",
+        "evidence_detail": {
+            "visual": {"for": [], "against": [], "missing": ["unmapped monitor state"]},
+            "telemetry": {"for": [], "against": [], "missing": []},
+        },
     }
 
 
