@@ -1,0 +1,454 @@
+{
+  "absent_scenarios": [
+    "toolchange_or_parking",
+    "prime_tower_or_purge",
+    "occlusion_or_motion_blur"
+  ],
+  "coverage": {
+    "branching_or_organic_geometry": {
+      "coverage_status": "thin",
+      "description": "branch-like organic geometry that can mimic loose filament",
+      "groups": [
+        "u1-print-a"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 2
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 2
+        }
+      },
+      "n_clean": 2,
+      "n_groups": 1,
+      "n_positive": 0,
+      "n_tasks": 2
+    },
+    "complex_intentional_geometry": {
+      "coverage_status": "covered",
+      "description": "complex but intentional geometry",
+      "groups": [
+        "u1-fail-a",
+        "u1-print-a",
+        "u1-print-c",
+        "u1-print-f",
+        "u1-print-g"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 0.9166666666666666,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 1,
+          "n_scored": 12
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 12
+        }
+      },
+      "n_clean": 8,
+      "n_groups": 5,
+      "n_positive": 4,
+      "n_tasks": 12
+    },
+    "high_exposure": {
+      "coverage_status": "covered",
+      "description": "bright/overexposed filament or bed region",
+      "groups": [
+        "u1-print-b",
+        "u1-print-c",
+        "u1-print-d"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 8
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 0.875,
+          "false_alarm_rate": 0.125,
+          "false_alarms": 1,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 8
+        }
+      },
+      "n_clean": 8,
+      "n_groups": 3,
+      "n_positive": 0,
+      "n_tasks": 8
+    },
+    "low_light_or_high_contrast": {
+      "coverage_status": "covered",
+      "description": "dark enclosure or high-contrast lighting",
+      "groups": [
+        "u1-print-a",
+        "u1-print-b"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 6
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 0.8333333333333334,
+          "false_alarm_rate": 0.16666666666666666,
+          "false_alarms": 1,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 6
+        }
+      },
+      "n_clean": 6,
+      "n_groups": 2,
+      "n_positive": 0,
+      "n_tasks": 6
+    },
+    "multicolor_or_material_transition": {
+      "coverage_status": "covered",
+      "description": "multicolor/material changes visible in the print",
+      "groups": [
+        "u1-fail-a",
+        "u1-print-a",
+        "u1-print-f",
+        "u1-print-g"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 0.875,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 1,
+          "n_scored": 8
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 8
+        }
+      },
+      "n_clean": 4,
+      "n_groups": 4,
+      "n_positive": 4,
+      "n_tasks": 8
+    },
+    "multiple_small_parts": {
+      "coverage_status": "thin",
+      "description": "multiple separate small parts on one bed",
+      "groups": [
+        "u1-print-a"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 2
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 2
+        }
+      },
+      "n_clean": 2,
+      "n_groups": 1,
+      "n_positive": 0,
+      "n_tasks": 2
+    },
+    "occlusion_or_motion_blur": {
+      "coverage_status": "absent",
+      "description": "temporary occlusion, motion blur, or obstructed view",
+      "groups": [],
+      "n_clean": 0,
+      "n_groups": 0,
+      "n_positive": 0,
+      "n_tasks": 0
+    },
+    "ordinary_clean_geometry": {
+      "coverage_status": "covered",
+      "description": "ordinary coherent U1 print geometry",
+      "groups": [
+        "u1-print-a",
+        "u1-print-b",
+        "u1-print-f",
+        "u1-print-g"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 8
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 0.875,
+          "false_alarm_rate": 0.125,
+          "false_alarms": 1,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 8
+        }
+      },
+      "n_clean": 8,
+      "n_groups": 4,
+      "n_positive": 0,
+      "n_tasks": 8
+    },
+    "overhang_or_bridge_geometry": {
+      "coverage_status": "thin",
+      "description": "overhang/bridge-like intentional geometry",
+      "groups": [
+        "u1-print-c"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 1
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 1
+        }
+      },
+      "n_clean": 1,
+      "n_groups": 1,
+      "n_positive": 0,
+      "n_tasks": 1
+    },
+    "positive_uncontrolled_extrusion": {
+      "coverage_status": "thin",
+      "description": "positive uncontrolled extrusion/spaghetti evidence",
+      "groups": [
+        "u1-fail-a"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 0.75,
+          "false_alarm_rate": null,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 1,
+          "n_scored": 4
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": null,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 4
+        }
+      },
+      "n_clean": 0,
+      "n_groups": 1,
+      "n_positive": 4,
+      "n_tasks": 4
+    },
+    "prime_tower_or_purge": {
+      "coverage_status": "absent",
+      "description": "prime tower, purge line, or wipe/purge artifact",
+      "groups": [],
+      "n_clean": 0,
+      "n_groups": 0,
+      "n_positive": 0,
+      "n_tasks": 0
+    },
+    "small_or_thin_geometry": {
+      "coverage_status": "covered",
+      "description": "small parts or thin profiles",
+      "groups": [
+        "u1-print-a",
+        "u1-print-b",
+        "u1-print-d"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 6
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 6
+        }
+      },
+      "n_clean": 6,
+      "n_groups": 3,
+      "n_positive": 0,
+      "n_tasks": 6
+    },
+    "sparse_bed_context": {
+      "coverage_status": "thin",
+      "description": "small object on a large mostly empty bed",
+      "groups": [
+        "u1-print-d"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 4
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 4
+        }
+      },
+      "n_clean": 4,
+      "n_groups": 1,
+      "n_positive": 0,
+      "n_tasks": 4
+    },
+    "support_or_lattice": {
+      "coverage_status": "covered",
+      "description": "support, lattice, grid, or scaffold-like intentional geometry",
+      "groups": [
+        "u1-print-c",
+        "u1-print-g"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 5
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 5
+        }
+      },
+      "n_clean": 5,
+      "n_groups": 2,
+      "n_positive": 0,
+      "n_tasks": 5
+    },
+    "thin_or_fine_geometry": {
+      "coverage_status": "covered",
+      "description": "thin/fine intentional features",
+      "groups": [
+        "u1-print-c",
+        "u1-print-d"
+      ],
+      "models": {
+        "nvidia/Nemotron-3.5-Super-VL": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 5
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "exact_accuracy": 1.0,
+          "false_alarm_rate": 0.0,
+          "false_alarms": 0,
+          "missed_defects": 0,
+          "missed_print_kills": 0,
+          "n_scored": 5
+        }
+      },
+      "n_clean": 5,
+      "n_groups": 2,
+      "n_positive": 0,
+      "n_tasks": 5
+    },
+    "toolchange_or_parking": {
+      "coverage_status": "absent",
+      "description": "normal toolchange, toolhead parking, or nozzle-change moment",
+      "groups": [],
+      "n_clean": 0,
+      "n_groups": 0,
+      "n_positive": 0,
+      "n_tasks": 0
+    }
+  },
+  "hard_negative_summary": {
+    "nvidia/Nemotron-3.5-Super-VL": {
+      "exact_accuracy": 1.0,
+      "false_alarm_rate": 0.0,
+      "false_alarms": 0,
+      "n_hard_negative_tasks": 17
+    },
+    "zai-org/GLM-5.3-Flash": {
+      "exact_accuracy": 0.9411764705882353,
+      "false_alarm_rate": 0.058823529411764705,
+      "false_alarms": 1,
+      "n_hard_negative_tasks": 17
+    }
+  },
+  "n_hard_negative_tasks": 17,
+  "n_u1_groups": 7,
+  "n_u1_tasks": 22,
+  "thin_scenarios": [
+    "branching_or_organic_geometry",
+    "multiple_small_parts",
+    "sparse_bed_context",
+    "overhang_or_bridge_geometry",
+    "positive_uncontrolled_extrusion"
+  ]
+}

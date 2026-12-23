@@ -1,0 +1,32 @@
+{
+  "packet_files": [
+    "LABEL_AUDIT_INSTRUCTIONS.md",
+    "ATTRIBUTION.md",
+    "blind_assets.csv",
+    "blind_response_template.csv",
+    "audit_contact_sheet_01.jpg",
+    "audit_contact_sheet_02.jpg",
+    "audit_contact_sheet_03.jpg",
+    "audit_contact_sheet_04.jpg",
+    "audit_contact_sheet_05.jpg"
+  ],
+  "sample_size": 30,
+  "seed": 20261215,
+  "stratification": {
+    "defects": [
+      "none",
+      "spaghetti",
+      "underextrusion"
+    ],
+    "groups": 25,
+    "modalities": [
+      "frame",
+      "frame_pair"
+    ],
+    "printers": [
+      "other",
+      "u1"
+    ]
+  },
+  "warning": "Do not send maintainer_key/ to the auditor."
+}

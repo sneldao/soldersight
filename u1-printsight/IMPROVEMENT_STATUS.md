@@ -1,0 +1,35 @@
+# Frontrunner improvement implementation status
+
+Date: 2026-12-23. This file maps the ten post-mortem-derived improvements to
+concrete artifacts. “Ready” means the local artifact/workflow exists. External
+human responses and paid/public actions are explicitly marked rather than
+pretended complete.
+
+| improvement | status | artifact / result |
+| --- | --- | --- |
+| 1. Independent label audit | **packet ready; external response pending** | `make_label_audit_packet.py`, `analyze_label_audit.py`, `apply_label_corrections.py`, `audit/LABEL_AUDIT_PACKET.md`, generated 30-row/25-group blind packet with attribution and no maintainer key in `results/label_audit/`, outreach draft in `outreach/LABEL_AUDIT_REQUEST.md` |
+| 2. Adjacent-builder integration use/critique | **packet ready; external response pending** | `INTEGRATION_REVIEW.md`, `make_integration_review_packet.py`, generated ten-row input-only packet with labels stripped and attribution included in `results/integration_review_packet/`, targeted drafts in `outreach/INTEGRATION_REVIEW_DRAFTS.md` |
+| 3. Judge-specific five-minute proof path | **implemented** | `JUDGES.md`, `scripts/judge_smoke.sh`, `verify_frozen_evidence.py`, `results/frozen_evidence_manifest.json`; smoke writes only to a temporary directory and passes locally |
+| 4. Benefit + evidence first public rewrite | **drafted; public update pending approval/posting** | `PUBLIC_COPY.md` with 168-word gallery brief, revised forum first screen, captions, metadata correction request |
+| 5. Gallery metadata/caption correction | **drafted; Zoe/forum action pending** | `PUBLIC_COPY.md` includes category/tag correction note and four compliant captions |
+| 6. Group-aware statistical confidence | **implemented** | `analyze_statistics.py`, `results/statistics/statistical_analysis.md/.json`; cluster bootstrap intervals and paired comparison |
+| 7. Controlled reference-frame experiment | **harness implemented; paid run pending** | `run_vision.py --reference-mode strip`, `make_reference_ablation_tasks.py`, `analyze_reference_ablation.py`, `REFERENCE_ARM.md`; no benefit is claimed before running the ablation |
+| 8. U1 hard-negative scenario slicing | **implemented** | `tasks/seed/scenario_annotations.jsonl`, `analyze_scenarios.py`, `results/scenarios/u1_scenario_analysis.md/.json` |
+| 9. Taxonomy holes / independent events | **completed via acceptance targets plus documented deferral** | `HARDWARE_ACCEPTANCE_TARGETS.md`, `SEED_EXPANSION_CANDIDATES.md`; one plausible independent SKZ underextrusion candidate is documented but deliberately deferred pre-freeze because upstream marks it not independently reviewed |
+| 10. No-key evidence explorer / scorecard | **implemented** | `build_evidence_explorer.py`, `results/evidence_explorer.html`, `results/shareable_scorecard.jpg`; browser-tested filters and rendering |
+| 11. Vote-window operations campaign | **prepared; no public posts made** | `VOTE_CAMPAIGN.md`, `outreach/VOTE_POST_DRAFTS.md` |
+
+Note: the table has eleven operational rows because gallery copy and gallery
+metadata are tracked separately even though they belong to the same public-copy
+workstream. All ten requested improvement themes are covered.
+
+## Immediate external dependencies
+
+1. Owner approval and posting of the gallery/forum copy update.
+2. Owner selection/approval of label-audit and integration-review recipients.
+3. Owner approval of a small hosted inference batch if the reference ablation
+   and/or seed-expansion candidate should become measured evidence.
+4. Voting-window posting after the submission freeze.
+
+Nothing external has been sent, posted, or purchased as part of this local
+implementation pass. Exact approval gates are collected in `EXTERNAL_ACTIONS.md`.

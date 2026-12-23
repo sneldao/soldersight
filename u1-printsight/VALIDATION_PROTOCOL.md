@@ -83,6 +83,10 @@ Report false alarms on clean U1 negatives separately from missed print-kill fail
 
 ## Acceptance evidence for a public U1 benchmark version
 
+The quantified event/scenario targets are maintained in
+[HARDWARE_ACCEPTANCE_TARGETS.md](HARDWARE_ACCEPTANCE_TARGETS.md). The qualitative
+requirements below remain the evidence boundary.
+
 A credible first U1 version should have:
 
 - owner-controlled stock-system capture documentation;

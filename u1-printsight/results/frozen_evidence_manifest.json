@@ -1,0 +1,57 @@
+{
+  "created_utc": "2026-12-23",
+  "files": [
+    {
+      "bytes": 84324,
+      "path": "tasks/seed/tasks.jsonl",
+      "sha256": "ba4c6a35db75c931315854c83a91fca423de493fac6b55e201e701a7555b85b1"
+    },
+    {
+      "bytes": 35258,
+      "path": "tasks/seed/provenance.jsonl",
+      "sha256": "21d351afb22c6cb8ca2526ffd4ab72c4773be078cfe4597412a822c9730c7703"
+    },
+    {
+      "bytes": 16572,
+      "path": "seed_manifest.json",
+      "sha256": "9b5e59efc734219b3363605df8804e26f0a359fdc04ca5abf9c048cc745a2bcc"
+    },
+    {
+      "bytes": 13194,
+      "path": "results/seed_constant_predictions.jsonl",
+      "sha256": "ae4e0eb6059b93ede642d38591deb225cd698de5910dc18884d7c716725c83d3"
+    },
+    {
+      "bytes": 16342,
+      "path": "results/seed_image_diff_predictions.jsonl",
+      "sha256": "6489f32c8e046f38e55b0955ec11f830aa7a5fe7db76f4a383d2be40e9066366"
+    },
+    {
+      "bytes": 53601,
+      "path": "results/seed_nemotron-nebius_predictions.jsonl",
+      "sha256": "e22405fc154110a443e220216e1378ed6b4bdc9e065f23de7ef01546586f8af0"
+    },
+    {
+      "bytes": 59069,
+      "path": "results/seed_glm-flash-nebius_predictions.jsonl",
+      "sha256": "a26e28af56063773eaca514ae699a875b328a5e68234c757b7175d6eadf8c9e6"
+    },
+    {
+      "bytes": 1248,
+      "path": "results/seed_nemotron-nebius_run.json",
+      "sha256": "3fc41f3db018f24968d6bddb45d19594dfe7a16f076a969014602fac3e43468c"
+    },
+    {
+      "bytes": 1264,
+      "path": "results/seed_glm-flash-nebius_run.json",
+      "sha256": "77320f72aef50a2fb8e8ede439bdd1323d5ac306a32e7f4667ff2116447843a7"
+    }
+  ],
+  "name": "u1-printsight-frozen-evidence-v0.2",
+  "notes": [
+    "Frozen inputs are the seed task/provenance/manifest files and baseline/hosted prediction ledgers used for the pilot report.",
+    "Derived analyses added after the freeze do not alter these inputs; regenerating reports into temporary directories should reproduce the same metrics.",
+    "If a post-audit or expanded seed is created, it must receive a new manifest/version rather than mutating this freeze."
+  ],
+  "upstream_revision": "4e51f01634fd54ff2a70c9d4158d6e461da83eff"
+}

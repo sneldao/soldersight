@@ -287,6 +287,7 @@ def run_task(
     interval,
     temperature,
     image_detail,
+    reference_mode,
     prices=None,
     endpoint_host=None,
 ):
@@ -297,6 +298,7 @@ def run_task(
             "temperature": temperature,
             "image_detail": image_detail,
             "endpoint_host": endpoint_host,
+            "reference_mode": reference_mode,
             "prompt_sha256": hashlib.sha256(
                 (SYSTEM_PROMPT + prompt_text(task)).encode()
             ).hexdigest()[:12],
@@ -373,6 +375,12 @@ def main():
     parser.add_argument(
         "--image-detail", choices=["low", "high", "auto"], default="auto"
     )
+    parser.add_argument(
+        "--reference-mode",
+        choices=["auto", "strip"],
+        default="auto",
+        help="auto uses reference_image when present; strip removes reference images and changes frame_pair rows to single-frame inputs for controlled ablations",
+    )
     parser.add_argument("--base-url", default=os.environ.get("OPENAI_BASE_URL"))
     parser.add_argument(
         "--api-key",
@@ -397,7 +405,17 @@ def main():
         sys.exit("set EVAL_API_KEY or OPENAI_API_KEY")
 
     tasks_path = Path(args.tasks)
-    tasks = stratified_sample(load_jsonl(tasks_path), args.sample_limit)
+    tasks = load_jsonl(tasks_path)
+    if args.reference_mode == "strip":
+        tasks = [
+            {
+                **task,
+                "modality": "frame",
+                "reference_image": None,
+            }
+            for task in tasks
+        ]
+    tasks = stratified_sample(tasks, args.sample_limit)
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     done = set()
@@ -431,6 +449,7 @@ def main():
                 args.min_interval,
                 args.temperature,
                 args.image_detail,
+                args.reference_mode,
                 prices,
                 endpoint_host,
             ): task

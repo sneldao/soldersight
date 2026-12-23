@@ -10,14 +10,17 @@ frame — or a frame plus a reference image and telemetry — into a defect type
 severity, recommended action, confidence, and evidence. The grader is code-based
 and deterministic. There is no LLM judge deciding its own benchmark.
 
-**Status, 2026-12-15:** working pre-hardware pilot infrastructure. The schema,
+**Status, 2026-12-23:** working pre-hardware pilot infrastructure. The schema,
 validator, deterministic grader, self-test, constant baseline, image-difference
 baseline, synthetic fixtures, a **61-task licensed real-image seed corpus
 across 42 source groups**, full pilot-seed results for two hosted vision
-models, and a monitor-integration quickstart exist. This passes the minimum
-scale gate for a carefully documented pilot, but it is not the target
-final-scale benchmark, has not been validated on owner-controlled U1 hardware,
-and must not be read as production monitoring evidence.
+models, a monitor-integration quickstart, group-aware statistical intervals,
+U1 hard-negative scenario slices, a static evidence explorer, a blind
+label-audit packet, an adjacent-builder review packet, and quantified hardware
+acceptance targets exist. This passes the minimum scale gate for a carefully
+documented pilot, but it is not the target final-scale benchmark, has not been
+validated on owner-controlled U1 hardware, and must not be read as production
+monitoring evidence.
 
 ![Seed evidence sheet: U1/SKZ hard negatives and positives with the pilot measurement snapshot](results/seed_evidence_sheet.jpg)
 
@@ -43,15 +46,28 @@ and must not be read as production monitoring evidence.
   - five real failure-progression reference-frame pairs for the reference-arm pilot.
 - `build_seed.py` + `seed_manifest.json` — targeted, pinned reconstruction of the seed corpus without downloading multi-GB dataset archives.
 - `make_evidence_assets.py` — reproducible cover/evidence-sheet generation with attribution notices.
-- `results/` — generated fixture/seed reports, frozen hosted-run ledgers, coverage audit, failure-mode analysis, and visual evidence assets.
+- `JUDGES.md` + `scripts/judge_smoke.sh` — five-minute no-key judge verification path that writes only to a temporary directory.
+- `results/frozen_evidence_manifest.json` + `verify_frozen_evidence.py` — SHA-256 verification that frozen seed/prediction inputs have not been mutated.
+- `analyze_statistics.py` — deterministic group-cluster bootstrap intervals, naive Wilson reference intervals, and paired model comparisons.
+- `tasks/seed/scenario_annotations.jsonl` + `analyze_scenarios.py` — manually curated U1 hard-negative scenario tags and sponsor-relevant coverage/error slicing.
+- `build_evidence_explorer.py` — portable static no-key HTML evidence explorer with embedded review thumbnails, plus a shareable scorecard image.
+- `make_label_audit_packet.py` + `analyze_label_audit.py` — blinded 30-row audit packet generator and agreement/adjudication analyzer.
+- `make_integration_review_packet.py` — ten-row input-only packet and adapter skeleton for adjacent-builder critique or export.
+- `REFERENCE_ARM.md` + reference ablation tooling — controlled experiment design; schema support exists, but a reference-frame benefit is not claimed before the ablation is run.
+- `HARDWARE_ACCEPTANCE_TARGETS.md` — quantified independent-event and scenario targets for owner-controlled U1 validation.
+- `EXTERNAL_ACTIONS.md` — explicit approval-gated public/outreach/paid actions; nothing external has been executed silently.
+- `results/` — generated fixture/seed reports, frozen hosted-run ledgers, coverage audit, failure-mode analysis, statistics, scenario slices, evidence explorer, and visual evidence assets.
 
 ## Quick start
 
 ```bash
 python3 -m pip install -r u1-printsight/requirements.txt
 
-# Validate the synthetic fixtures and prove the grader accepts/rejects correctly.
-python3 u1-printsight/selftest.py
+# Run the five-minute no-key judge smoke path. It writes only to a temporary directory.
+bash u1-printsight/scripts/judge_smoke.sh
+
+# Or run the underlying fixture validation directly.
+python3 u1-printsight/selftest.py --output-dir /tmp/u1-printsight-selftest
 
 # Validate the licensed real-image seed.
 python3 u1-printsight/validate_tasks.py u1-printsight/tasks/seed/tasks.jsonl
@@ -76,6 +92,22 @@ python3 u1-printsight/run_baselines.py \
   --tasks u1-printsight/tasks/seed/tasks.jsonl \
   --baseline image-diff \
   --out /tmp/u1-printsight-image-diff-predictions.jsonl
+
+# Regenerate group-aware statistical intervals and U1 scenario slices.
+python3 u1-printsight/analyze_statistics.py \
+  --tasks u1-printsight/tasks/seed/tasks.jsonl \
+  --predictions u1-printsight/results/seed_nemotron-nebius_predictions.jsonl \
+                u1-printsight/results/seed_glm-flash-nebius_predictions.jsonl \
+  --out /tmp/u1-statistics
+python3 u1-printsight/analyze_scenarios.py \
+  --tasks u1-printsight/tasks/seed/tasks.jsonl \
+  --annotations u1-printsight/tasks/seed/scenario_annotations.jsonl \
+  --predictions u1-printsight/results/seed_nemotron-nebius_predictions.jsonl \
+                u1-printsight/results/seed_glm-flash-nebius_predictions.jsonl \
+  --out /tmp/u1-scenarios
+
+# Regenerate the static evidence explorer and shareable scorecard.
+python3 u1-printsight/build_evidence_explorer.py
 
 # Regenerate the cover and evidence sheet.
 python3 u1-printsight/make_evidence_assets.py
@@ -135,6 +167,8 @@ The sheets in `u1-printsight/results/audit_sheets/` intentionally show the curre
 
 Independent human/expert audit is still recommended before strong public claims. Pay particular attention to U1 clean negatives with complex geometry, frame-level conversion of SKZ object-detection labels, and ambiguous sparse/priming geometry.
 
+A blinded audit workflow now exists: `make_label_audit_packet.py` generates a 30-row stratified packet across 25 source groups, with contact sheets, full-resolution audit-ID-renamed images, instructions, and a response template; `analyze_label_audit.py` computes agreement, Cohen's kappa, disagreements, and adjudication inputs. See [`audit/LABEL_AUDIT_PACKET.md`](audit/LABEL_AUDIT_PACKET.md). **No external audit response has been received yet**, so the current labels remain pilot labels.
+
 ## Vision-model pilot result — 61-task audited seed
 
 Two approved low-detail vision evaluations have been completed through **Nebius Token Factory** at temperature 0. Run provenance and cost accounting are in `results/seed_nemotron-nebius_run.json` and `results/seed_glm-flash-nebius_run.json`; the combined deterministic report is `results/seed_report.md`; curated failure-mode analysis is in `results/VISION_FAILURE_MODES.md`.
@@ -155,7 +189,7 @@ Both hosted runs completed 61/61 rows with no API or parse errors. The compariso
 - GLM was cheaper and much more sensitive: it missed only 1/27 defective tasks and its pause intervention was not missed on any print-kill-labeled task, but it false-alarmed on 6/34 clean negatives and often under-escalated print-kill severity to recoverable, which is why its exact accuracy is lower despite equal defect-type accuracy;
 - GLM's mean latency was about 2.8× Nemotron's in this endpoint/configuration;
 - both models reached 0.955 exact accuracy on the U1 slice, but that slice is 18/22 clean negatives and all four positives are one physical event, so it is not evidence of broad U1 generalization;
-- the five frame-pair tasks use contaminated failure-progression references, so they do not measure the benefit of a clean known-good reference template;
+- the five frame-pair tasks use contaminated failure-progression references, so they do not measure the benefit of a clean known-good reference template; controlled stripped-reference tooling now exists in `REFERENCE_ARM.md`, but the paid ablation has not been run and no reference-frame benefit is claimed;
 - combined list-price cost was **$0.16902** ($0.109970 Nemotron + $0.059050 GLM), computed from returned token usage and Nebius catalog prices rather than a reconciled invoice. Completion-token usage was high relative to the short visible JSON, consistent with endpoint-side reasoning tokens being billed.
 
 Running a vision model uploads seed images to the configured OpenAI-compatible endpoint and may cost money, so it requires an explicit owner decision even when an API key is already present in the environment.
@@ -186,9 +220,21 @@ upstream revision `4e51f01634fd54ff2a70c9d4158d6e461da83eff`. It verifies each
 image SHA-256 against the upstream manifest. Do not replace this with a bulk
 archive download; the point is targeted extraction.
 
+## Statistical uncertainty and U1 hard negatives
+
+`results/statistics/statistical_analysis.md` adds deterministic cluster-bootstrap intervals over source groups and paired model comparisons. The key caution is that Nemotron's exact-accuracy advantage over GLM is not statistically decisive on this small seed (difference 0.082, cluster CI approximately -0.030 to 0.209), while the operating-point differences are sharper: Nemotron's false-alarm rate is lower (difference -0.147, CI approximately -0.300 to -0.040) and its missed print-kill rate is worse (difference 0.217, CI approximately 0.062 to 0.409). That strengthens rather than weakens the central claim: the benchmark is about choosing a harm tradeoff, not crowning a single winner.
+
+`results/scenarios/u1_scenario_analysis.md` slices the U1 rows by manually curated hard-negative scenario tags. It shows zero false alarms from either model on 17 tagged clean U1 hard negatives for Nemotron and one GLM false alarm on a high-exposure/low-light row, but it also explicitly marks absent coverage: normal toolchange/parking, prime-tower/purge behavior, and occlusion/motion blur are not present in the pilot. Those absences are hardware-validation targets, not results.
+
 ## Upstream coverage audit
 
 Run `python3 u1-printsight/audit_upstream_coverage.py` or read `results/UPSTREAM_COVERAGE_AUDIT.md`. The important result is negative but decision-relevant: the pinned upstream pool has 435 U1 rows, but 421 are healthy, 7 are empty-bed idle frames, and 7 are uncertain. The only multi-candidate failure-like U1 group is one physical loose-filament event; the pool does not contain diverse independently verified U1 failure events. Adding more healthy U1 frames would inflate clean-negative accuracy without solving U1-positive diversity. This is a central reason owner-controlled U1 data collection requires hardware sponsorship.
+
+## Static evidence explorer and integration review
+
+`results/evidence_explorer.html` is a static portable no-key clickable explorer for individual rows: filter false alarms, missed print-kill interventions, U1 hard negatives, defect classes, and scenario tags; inspect the actual image, truth, prediction, confidence, evidence, cost, latency, and provenance. `results/shareable_scorecard.jpg` is the single-image public summary.
+
+For adjacent builders, `make_integration_review_packet.py` creates a ten-row input-only packet plus executable adapter skeleton and feedback template. See [`INTEGRATION_REVIEW.md`](INTEGRATION_REVIEW.md). No external builder response has been received yet, so integration remains a contract rather than externally validated adoption.
 
 ## Data status and license boundaries
 

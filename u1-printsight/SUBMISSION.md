@@ -1,6 +1,6 @@
 # U1 PrintSight Eval — Snapmaker Innovation Fund submission
 
-**Track:** U1 Hardware Sponsorship · **Category:** Software · **Status:** working pre-hardware pilot, 2026-12-15
+**Track:** U1 Hardware Sponsorship · **Category:** Software · **Status:** working pre-hardware pilot, updated 2026-12-23
 
 **Forum submission:** [posted 2026-12-14](https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960)
 
@@ -21,6 +21,12 @@ The goal is not to replace print monitors. It is to give monitoring projects and
 - Task schema, JSONL validator, deterministic grader, clean-room selftest, constant baseline, reference-frame image-difference baseline, integration contract, validation protocol, provenance, attribution, dataset card, audit sheets, and reproduction commands.
 - Two completed low-detail hosted vision evaluations through Nebius Token Factory at temperature 0: **61/61 rows each, with no parse/API errors**.
 - Group-macro and all-in-group exact scoring, confidence split by correctness, defect-type confusion matrices, printer-domain and modality slices, cost/latency reporting, and an upstream coverage audit.
+- A five-minute no-key judge smoke path (`bash u1-printsight/scripts/judge_smoke.sh`) that verifies SHA-256 frozen-evidence hashes and writes only to a temporary directory.
+- Deterministic group-cluster bootstrap intervals and paired model-comparison uncertainty in `results/statistics/statistical_analysis.md`.
+- Manual U1 hard-negative scenario tags and coverage/error slices in `results/scenarios/u1_scenario_analysis.md`; the absent scenarios are explicit hardware-validation targets.
+- A portable static no-key evidence explorer (`results/evidence_explorer.html`) and shareable scorecard (`results/shareable_scorecard.jpg`).
+- A blinded 30-row independent label-audit packet generator/scorer and a ten-row input-only adjacent-builder integration-review packet. Both are ready for external reviewers; no external responses have been received yet.
+- Controlled stripped-reference ablation tooling. Because that experiment has not yet been run, reference-frame support is schema/evaluation plumbing rather than a demonstrated benefit.
 
 ## Measured pilot
 
@@ -37,6 +43,10 @@ This is an operating-point tradeoff, not a simple winner. Nemotron was more cons
 
 Confidence is not yet a safe unattended-pause threshold. Mean confidence for Nemotron was 0.932 when exactly correct versus 0.870 when wrong; GLM was 0.793 versus 0.657. There is signal, especially for GLM, but not enough separation to treat raw confidence as calibrated.
 
+The new group-aware uncertainty analysis makes the evidence more precise rather than more inflated. Nemotron's exact-accuracy advantage over GLM is not statistically decisive on this small correlated seed (difference **0.082**, cluster bootstrap 95% CI approximately **-0.030 to 0.209**). The harm split is clearer: Nemotron's false-alarm rate is lower (difference **-0.147**, CI approximately **-0.300 to -0.040**) while its missed print-kill rate is worse (difference **0.217**, CI approximately **0.062 to 0.409**). This is exactly the operating-point measurement the benchmark exists to expose.
+
+U1 scenario slicing adds a sponsor-relevant negative result: across 17 tagged clean U1 hard negatives, Nemotron had zero false alarms and GLM had one, on a high-exposure/high-contrast row. But normal toolchange/parking, prime-tower/purge behavior, and occlusion/motion blur are **absent** from the public pilot data. Those are not hidden caveats; they are explicit first hardware-validation targets.
+
 Both hosted models reached 0.955 row exact accuracy on the small U1 slice, but that is **not** broad U1 validation: most U1 rows are clean negatives, and all four U1 positives are frames from one physical loose-filament event.
 
 ## What another U1 builder can use today
@@ -47,6 +57,8 @@ Both hosted models reached 0.955 row exact accuracy on the small U1 slice, but t
 - Compare false-alarm versus missed-print-kill operating points instead of quoting a single accuracy number.
 - Use the confusion matrices and failure-mode notes to see where current hosted vision models break.
 - Use the upstream coverage audit when designing new U1 data capture rather than assuming public data already covers the machine.
+- Inspect individual rows in the static evidence explorer instead of trusting aggregate metrics.
+- Review the ten-row input-only integration packet or return criticism of the schema; negative integration feedback is useful ecosystem evidence.
 
 ## Why U1 Hardware Sponsorship is needed
 
@@ -70,6 +82,8 @@ Planned first six weeks after receiving a U1:
 5. benchmark transfer evaluation on U1 footage;
 6. public U1 benchmark release, integration examples, limitations, and replication guide.
 
+Quantified acceptance targets are now explicit in [`HARDWARE_ACCEPTANCE_TARGETS.md`](HARDWARE_ACCEPTANCE_TARGETS.md): the important unit is independent physical events or print groups, not inflated frame counts. The first credible U1 version targets multiple independent events per key defect class, clean multicolor/toolchange and prime/purge negatives, blind human label review, group-aware uncertainty, and reference-conditioned versus reference-stripped evaluation.
+
 No deliberate collision, overheating, firmware interference, or obstruction of safety systems is part of the validation plan.
 
 ## Ecosystem and prior-art position
@@ -86,10 +100,10 @@ PrintSight is also not presented as the first print-defect dataset or benchmark.
 
 ## Current limitations
 
-- Labels are agent-assisted pilot labels after one documented audit pass, not independent expert truth.
+- Labels are agent-assisted pilot labels after one documented audit pass, not independent expert truth. A blinded 30-row audit packet and scoring harness now exist, but no external audit response has been received yet.
 - The U1 slice is mostly clean negatives; all four U1 positives are one physical loose-filament event.
 - Cosmetic stringing is in the output vocabulary but has zero scored examples in this seed.
-- Only five reference-frame pairs exist, and their references are failure-progression references rather than guaranteed clean templates.
+- Only five reference-frame pairs exist, and their references are failure-progression references rather than guaranteed clean templates. Controlled stripped-reference tooling exists, but the paid ablation has not been run; no reference-frame benefit is claimed.
 - Underextrusion coverage is only four examples and remains the hardest class.
 - Low-detail hosted inference is a screening arm, not production resolution.
 - No owner-controlled U1 hardware validation exists yet.
@@ -99,6 +113,7 @@ PrintSight is also not presented as the first print-defect dataset or benchmark.
 
 - [`README.md`](README.md) — package overview, quick start, measured status.
 - [`results/seed_report.md`](results/seed_report.md) — deterministic metrics, slices, group robustness, confidence, confusion matrices, cost, and latency.
+- [`results/frozen_evidence_manifest.json`](results/frozen_evidence_manifest.json) — SHA-256 manifest for frozen seed/prediction inputs.
 - [`results/VISION_FAILURE_MODES.md`](results/VISION_FAILURE_MODES.md) — curated error analysis.
 - [`results/UPSTREAM_COVERAGE_AUDIT.md`](results/UPSTREAM_COVERAGE_AUDIT.md) — why public U1 data cannot solve positive-event diversity.
 - [`DATASET_CARD.md`](DATASET_CARD.md) and [`tasks/seed/ATTRIBUTION.md`](tasks/seed/ATTRIBUTION.md) — provenance, licenses, and label-noise boundaries.
@@ -106,6 +121,15 @@ PrintSight is also not presented as the first print-defect dataset or benchmark.
 - [`INTEGRATION.md`](INTEGRATION.md) — prediction format for monitoring tools.
 - [`examples/monitor-quickstart/`](examples/monitor-quickstart/README.md) — small offline integration walkthrough and example report.
 - [`VALIDATION_PROTOCOL.md`](VALIDATION_PROTOCOL.md) — owner-controlled U1 validation protocol.
+- [`HARDWARE_ACCEPTANCE_TARGETS.md`](HARDWARE_ACCEPTANCE_TARGETS.md) — quantified independent-event and scenario targets.
+- [`JUDGES.md`](JUDGES.md) — five-minute no-key judge verification path.
+- [`results/statistics/statistical_analysis.md`](results/statistics/statistical_analysis.md) — cluster-bootstrap intervals and paired model comparison.
+- [`results/scenarios/u1_scenario_analysis.md`](results/scenarios/u1_scenario_analysis.md) — U1 hard-negative scenario coverage and errors.
+- [`results/evidence_explorer.html`](results/evidence_explorer.html) — static portable row-level evidence explorer.
+- [`audit/LABEL_AUDIT_PACKET.md`](audit/LABEL_AUDIT_PACKET.md) — blind independent label-audit workflow.
+- [`INTEGRATION_REVIEW.md`](INTEGRATION_REVIEW.md) — adjacent-builder critique/export packet.
+- [`REFERENCE_ARM.md`](REFERENCE_ARM.md) — controlled reference-frame ablation plan and claim boundary.
+- [`EXTERNAL_ACTIONS.md`](EXTERNAL_ACTIONS.md) — remaining owner-approved public/outreach/paid actions.
 
 The hosted-model prediction rows are frozen ledgers, so reproducing the deterministic report does not require a paid API key. The two offline baselines can be regenerated locally; their classification outputs should match while latency naturally varies by machine.
 

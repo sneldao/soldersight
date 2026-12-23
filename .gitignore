@@ -73,3 +73,13 @@ heypcb/**/research/web/
 
 # Machine-local operational planning and posting workpapers.
 docs/internal/
+
+# U1 PrintSight label-audit packets copy full-resolution images for blind review;
+# they are regenerable duplicates of the committed seed images.
+u1-printsight/results/label_audit/packet/images/
+u1-printsight/results/label_audit/maintainer_key/
+u1-printsight/results/label_audit/u1_label_audit_packet.zip
+u1-printsight/results/integration_review_packet/maintainer_answer_key.jsonl
+u1-printsight/results/integration_review_packet/u1_integration_review_packet.zip
+u1-printsight/results/integration_review_packet/images/
+u1-printsight/results/integration_review_packet/predictions.jsonl

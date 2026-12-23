@@ -4,6 +4,7 @@
 python3 u1-printsight/selftest.py
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -17,6 +18,14 @@ ROOT = Path(__file__).resolve().parent
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--output-dir",
+        default=str(ROOT / "results"),
+        help="directory for generated fixture self-test artifacts; use a temporary directory for judge smoke runs",
+    )
+    args = parser.parse_args()
+
     tasks_path = ROOT / "tasks" / "fixtures" / "tasks.jsonl"
     ref_path = ROOT / "reference" / "reference_predictions.jsonl"
     null_path = ROOT / "reference" / "null_predictions.jsonl"
@@ -132,7 +141,8 @@ def main():
         ]
     )
 
-    results_dir = ROOT / "results"
+    results_dir = Path(args.output_dir)
+    results_dir.mkdir(parents=True, exist_ok=True)
     write_jsonl(results_dir / "constant_predictions.jsonl", constant_rows)
     write_jsonl(results_dir / "image_diff_predictions.jsonl", image_rows)
     reports = {

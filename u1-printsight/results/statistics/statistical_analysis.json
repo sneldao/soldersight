@@ -1,0 +1,187 @@
+{
+  "iterations": 2000,
+  "models": {
+    "nvidia/Nemotron-3.5-Super-VL": {
+      "cluster_bootstrap": {
+        "exact_accuracy": {
+          "bootstrap_mean": 0.832,
+          "ci95_high": 0.929,
+          "ci95_low": 0.709,
+          "n_bootstraps": 2000
+        },
+        "false_alarm_rate": {
+          "bootstrap_mean": 0.032,
+          "ci95_high": 0.103,
+          "ci95_low": 0.0,
+          "n_bootstraps": 2000
+        },
+        "group_macro_exact_accuracy": {
+          "bootstrap_mean": 0.803,
+          "ci95_high": 0.898,
+          "ci95_low": 0.714,
+          "n_bootstraps": 2000
+        },
+        "missed_defect_rate": {
+          "bootstrap_mean": 0.193,
+          "ci95_high": 0.375,
+          "ci95_low": 0.038,
+          "n_bootstraps": 2000
+        },
+        "missed_print_kill_rate": {
+          "bootstrap_mean": 0.222,
+          "ci95_high": 0.412,
+          "ci95_low": 0.059,
+          "n_bootstraps": 2000
+        }
+      },
+      "naive_wilson": {
+        "exact_accuracy": {
+          "high": 0.908,
+          "low": 0.724,
+          "n": 61,
+          "successes": 51
+        },
+        "false_alarm_rate": {
+          "high": 0.149,
+          "low": 0.005,
+          "n": 34,
+          "successes": 1
+        },
+        "missed_defect_rate": {
+          "high": 0.367,
+          "low": 0.082,
+          "n": 27,
+          "successes": 5
+        },
+        "missed_print_kill_rate": {
+          "high": 0.419,
+          "low": 0.097,
+          "n": 23,
+          "successes": 5
+        }
+      },
+      "point": {
+        "exact_accuracy": 0.836,
+        "false_alarm_rate": 0.029,
+        "group_macro_exact_accuracy": 0.804,
+        "missed_defect_rate": 0.185,
+        "missed_print_kill_rate": 0.217,
+        "n": 61
+      }
+    },
+    "zai-org/GLM-5.3-Flash": {
+      "cluster_bootstrap": {
+        "exact_accuracy": {
+          "bootstrap_mean": 0.751,
+          "ci95_high": 0.871,
+          "ci95_low": 0.604,
+          "n_bootstraps": 2000
+        },
+        "false_alarm_rate": {
+          "bootstrap_mean": 0.183,
+          "ci95_high": 0.348,
+          "ci95_low": 0.061,
+          "n_bootstraps": 2000
+        },
+        "group_macro_exact_accuracy": {
+          "bootstrap_mean": 0.709,
+          "ci95_high": 0.823,
+          "ci95_low": 0.606,
+          "n_bootstraps": 2000
+        },
+        "missed_defect_rate": {
+          "bootstrap_mean": 0.038,
+          "ci95_high": 0.13,
+          "ci95_low": 0.0,
+          "n_bootstraps": 2000
+        },
+        "missed_print_kill_rate": {
+          "bootstrap_mean": 0.0,
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "n_bootstraps": 2000
+        }
+      },
+      "naive_wilson": {
+        "exact_accuracy": {
+          "high": 0.845,
+          "low": 0.633,
+          "n": 61,
+          "successes": 46
+        },
+        "false_alarm_rate": {
+          "high": 0.335,
+          "low": 0.083,
+          "n": 34,
+          "successes": 6
+        },
+        "missed_defect_rate": {
+          "high": 0.183,
+          "low": 0.007,
+          "n": 27,
+          "successes": 1
+        },
+        "missed_print_kill_rate": {
+          "high": 0.143,
+          "low": 0.0,
+          "n": 23,
+          "successes": 0
+        }
+      },
+      "point": {
+        "exact_accuracy": 0.754,
+        "false_alarm_rate": 0.176,
+        "group_macro_exact_accuracy": 0.708,
+        "missed_defect_rate": 0.037,
+        "missed_print_kill_rate": 0.0,
+        "n": 61
+      }
+    }
+  },
+  "paired_comparisons": [
+    {
+      "first": "nvidia/Nemotron-3.5-Super-VL",
+      "metrics": {
+        "exact_accuracy": {
+          "ci95_high": 0.209,
+          "ci95_low": -0.03,
+          "empirical_two_sided_p": 0.194,
+          "n_bootstraps": 2000,
+          "observed_difference": 0.082
+        },
+        "false_alarm_rate": {
+          "ci95_high": -0.04,
+          "ci95_low": -0.3,
+          "empirical_two_sided_p": 0.014,
+          "n_bootstraps": 2000,
+          "observed_difference": -0.147
+        },
+        "group_macro_exact_accuracy": {
+          "ci95_high": 0.2,
+          "ci95_low": -0.009,
+          "empirical_two_sided_p": 0.109,
+          "n_bootstraps": 2000,
+          "observed_difference": 0.095
+        },
+        "missed_defect_rate": {
+          "ci95_high": 0.333,
+          "ci95_low": 0.0,
+          "empirical_two_sided_p": 0.119,
+          "n_bootstraps": 2000,
+          "observed_difference": 0.148
+        },
+        "missed_print_kill_rate": {
+          "ci95_high": 0.409,
+          "ci95_low": 0.062,
+          "empirical_two_sided_p": 0.014,
+          "n_bootstraps": 2000,
+          "observed_difference": 0.217
+        }
+      },
+      "n_common_tasks": 61,
+      "second": "zai-org/GLM-5.3-Flash"
+    }
+  ],
+  "seed": 20261215,
+  "tasks": "u1-printsight/tasks/seed/tasks.jsonl"
+}
