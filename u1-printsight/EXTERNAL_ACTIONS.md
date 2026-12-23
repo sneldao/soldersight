@@ -1,14 +1,15 @@
 # External actions requiring owner approval
 
-Status: prepared, not executed. Nothing below has been posted, sent, uploaded,
-or purchased. This file exists so the remaining frontrunner actions are explicit
-rather than accidentally implied by the repository.
+Status: mixed. The gallery/forum correction was posted on 2026-12-23; no
+audit/integration outreach has been sent and nothing has been purchased. This
+file exists so the remaining frontrunner actions are explicit rather than
+accidentally implied by the repository.
 
-## 1. Gallery/forum copy correction — recommended before freeze
+## 1. Gallery/forum copy correction — executed; organizer response pending
 
-**Action:** post the prepared gallery-card correction in the original forum
-submission topic and tag `@Zoe_M`, using the exact draft in
-[`PUBLIC_COPY.md`](PUBLIC_COPY.md).
+**Action taken:** posted the prepared gallery-card correction in the original
+forum submission topic and tagged `@Zoe_M` on 2026-12-23:
+<https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/9>
 
 **Cost:** free.
 
@@ -16,10 +17,16 @@ submission topic and tag `@Zoe_M`, using the exact draft in
 screen, fixes meaningful captions/alt text, and asks whether the visible
 category/tag can correctly say Software rather than “Workflow; Open Source.”
 
-## 2. Small paid reference-frame ablation — high value if credentials exist
+**Remaining dependency:** Zoe/organizer response and any EasyPromos metadata or
+gallery-card update. The original forum post opening has not been rewritten yet.
 
-**Action:** run five frame-pair tasks for two models with references stripped,
-then publish the comparison even if negative.
+## 2. Small paid reference-frame ablation — skipped for now
+
+**Owner decision:** skip for now on 2026-12-23. The harness and exact commands
+remain prepared if this becomes useful after the freeze.
+
+**Action if later approved:** run five frame-pair tasks for two models with
+references stripped, then publish the comparison even if negative.
 
 **Estimated cost:** approximately **$0.014** at the same Nebius list-price
 basis as the frozen runs (five rows × Nemotron + five rows × GLM). Actual billed
@@ -51,8 +58,8 @@ Details: [`SEED_EXPANSION_CANDIDATES.md`](SEED_EXPANSION_CANDIDATES.md).
 ## 4. Send blind label-audit packet — needs recipient choice
 
 **Action:** send `results/label_audit/u1_label_audit_packet.zip` to one trusted
-3D-printing reviewer, together with the draft in
-[`outreach/LABEL_AUDIT_REQUEST.md`](outreach/LABEL_AUDIT_REQUEST.md).
+3D-printing reviewer, together with the send-ready message in
+[`outreach/SEND_READY_MESSAGES.md`](outreach/SEND_READY_MESSAGES.md).
 
 **Cost:** free except reviewer time.
 
@@ -65,9 +72,10 @@ the maintainer key, task JSONL, provenance, or ground truth.
 ## 5. Send adjacent-builder review packet — needs recipient choice
 
 **Action:** contact one or two adjacent builders — strongest first candidates
-are U1 Guardian, U1 Doctor, U1 PrintGuard, hanye, or RescueDeck — using drafts
-in [`outreach/INTEGRATION_REVIEW_DRAFTS.md`](outreach/INTEGRATION_REVIEW_DRAFTS.md)
-and the packet ZIP.
+are U1 Guardian, U1 Doctor, U1 PrintGuard, hanye, or RescueDeck — using the
+send-ready project-specific messages in
+[`outreach/SEND_READY_MESSAGES.md`](outreach/SEND_READY_MESSAGES.md) and the
+packet ZIP.
 
 **Cost:** free except builder time.
 
