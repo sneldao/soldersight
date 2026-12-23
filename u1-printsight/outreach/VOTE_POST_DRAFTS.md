@@ -42,9 +42,9 @@ https://app.easypromosapp.com/gallery/3056330/428320/810194477
 
 The short version: in the frozen pilot, one model false-alarmed only **1/34** clean frames but missed **5/23** print-kill interventions; another caught every print-kill intervention but false-alarmed on **6/34** clean frames. PrintSight exists to make that tradeoff measurable before unattended printing.
 
-The project is open and reproducible: deterministic grader, 61 licensed real-image tasks across 42 groups, five-minute no-key smoke test, group-aware statistical intervals, U1 hard-negative scenario slicing, interactive evidence explorer, integration contract, blind label-audit packet, and owner-controlled U1 validation protocol.
+The project is open and reproducible: deterministic grader, 61 licensed real-image tasks across 42 groups, five-minute no-key smoke test, group-aware statistical intervals, U1 hard-negative scenario slicing, interactive evidence explorer, externally critiqued integration contract, blind label-audit packet, and owner-controlled U1 validation protocol.
 
-Validation is active rather than finished: blind label-review requests are out to two independent community reviewers, and integration critique requests are out to U1 Doctor and hanye. Their responses — including negative criticism — will be published transparently.
+Validation is active rather than finished: blind label-review requests are out to two independent community reviewers. U1 Doctor author SirStormz has already returned substantive integration criticism, and the additive v0.3 schema response is implemented publicly; hanye and the blind auditors remain pending. Negative criticism will continue to be published transparently.
 
 Important voting note: a valid ballot appears to require **three distinct project votes**. There are many strong entries, so please choose two others you genuinely think deserve support.
 
@@ -80,7 +80,7 @@ In the frozen 61-task / 42-source-group pilot, the two hosted vision models land
 
 The point is not to crown a winner from 61 rows. It is to make the false-alarm versus missed-intervention tradeoff measurable before anyone trusts unattended monitoring. The repo includes the licensed seed corpus, deterministic grader, five-minute no-key smoke test, frozen prediction ledgers, group-aware statistical intervals, U1 hard-negative scenario slices, an interactive evidence explorer, and a hardware validation protocol.
 
-Important limitations: labels are still pilot labels pending independent blind review, and all four current U1 positives come from one physical loose-filament event. Public U1 data is overwhelmingly healthy, which is exactly why owner-controlled hardware validation is needed.
+Important limitations: labels are still pilot labels pending independent blind review, and all four current U1 positives come from one physical loose-filament event. Public U1 data is overwhelmingly healthy, which is exactly why owner-controlled hardware validation is needed. One encouraging ecosystem sign: U1 Doctor's author has already reviewed the integration contract critically, and the additive v0.3 schema revision implements his cannot-tell/structured-evidence/null-reason/print-state feedback without mutating frozen evidence.
 
 Repo: https://github.com/sneldao/soldersight/tree/main/u1-printsight
 
@@ -103,7 +103,7 @@ The harness scores defect type, severity, action, confidence, latency, and cost 
 
 The uncertainty analysis also changed the conclusion shape: Nemotron’s exact-accuracy advantage over GLM is not statistically decisive on this small correlated seed (difference 0.082, cluster bootstrap 95% CI approximately -0.030 to 0.209), but the harm split is clearer. Nemotron false-alarmed less often while missing more print-kill interventions.
 
-The data is small and imperfect: labels are agent-assisted pending independent blind audit, and all U1 positives come from one physical event. But even this pilot shows why one accuracy number is not enough when the harm of a false alarm differs from the harm of missing a print-kill failure.
+The data is small and imperfect: labels are agent-assisted pending independent blind audit, and all U1 positives come from one physical event. But even this pilot shows why one accuracy number is not enough when the harm of a false alarm differs from the harm of missing a print-kill failure. The integration schema has also already improved through external criticism: U1 Doctor's author prompted a backwards-compatible v0.3 revision adding a prediction-only indeterminate/cannot-tell state, structured visual/telemetry evidence, telemetry null reasons, and controlled print states.
 
 Repo: https://github.com/sneldao/soldersight/tree/main/u1-printsight
 

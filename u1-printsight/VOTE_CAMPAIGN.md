@@ -91,7 +91,9 @@ like repetitive promotion.
 
 The non-public evidence-building asks have already been sent before voting:
 CrazyIvan and RepairAndTinker for blind label review, plus U1 Doctor and hanye
-for integration critique. During the vote window, the priority is to answer
+for integration critique. U1 Doctor has already returned substantive criticism
+and the additive v0.3 schema response is implemented; hanye and the blind
+auditors remain pending. During the vote window, the priority is to answer
 responses quickly rather than send more cold asks. At most one concise
 follow-up is appropriate for high-value nonresponders.
 

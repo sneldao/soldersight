@@ -10,7 +10,8 @@ accidentally implied by the repository.
 
 **Action taken:** posted the prepared gallery-card correction in the original
 forum submission topic and tagged `@Zoe_M` on 2026-12-23, then edited that
-reply to embed the frozen pilot scorecard inline:
+reply to embed the frozen pilot scorecard inline and update the proposed copy
+after the first external integration critique:
 <https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/9>
 
 **Cost:** free.
@@ -98,7 +99,9 @@ and vocabulary criticism on 2026-12-23:
 <https://forum.snapmaker.com/t/u1-doctor-owner-readable-evidence-for-every-u1-error-local-read-only/44124/12>
 The additive v0.3 schema revision implements the four requested contract
 improvements without mutating frozen v0.2 evidence; see
-[`INTEGRATION_REVIEW.md`](INTEGRATION_REVIEW.md).
+[`INTEGRATION_REVIEW.md`](INTEGRATION_REVIEW.md). An implementation summary and
+scope acknowledgement was posted back to SirStormz:
+<https://forum.snapmaker.com/t/u1-doctor-owner-readable-evidence-for-every-u1-error-local-read-only/44124/13>
 
 **Remaining dependency:** hanye response. PrintGuard already had a prior
 general integration comment, so no additional packet follow-up has been sent

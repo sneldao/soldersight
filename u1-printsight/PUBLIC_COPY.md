@@ -2,7 +2,9 @@
 
 Status: correction request posted on 2026-12-23 at
 <https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/9>
-and updated later that day to embed the frozen pilot scorecard inline. Zoe or
+and updated later that day to embed the frozen pilot scorecard inline and
+reflect the first external integration critique/additive v0.3 schema revision.
+Zoe or
 another organizer still needs to apply the EasyPromos/gallery changes. The
 author cannot edit the original submission post because Discourse now rejects
 it as too old, so the posted correction request is the public source of truth
