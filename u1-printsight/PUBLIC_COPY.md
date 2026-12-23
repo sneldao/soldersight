@@ -66,8 +66,8 @@ U1 PrintSight Eval is an open deterministic benchmark for camera-based print-fai
 What you can inspect in five minutes:
 
 - one-command no-key smoke test: `bash u1-printsight/scripts/judge_smoke.sh`
-- deterministic report: [`results/seed_report.md`](https://github.com/sneldao/soldersight/tree/main/u1-printsight/results/seed_report.md)
-- static evidence explorer in the repository: [`results/evidence_explorer.html`](https://github.com/sneldao/soldersight/tree/main/u1-printsight/results/evidence_explorer.html) (download/open the HTML file; the scorecard image is the no-install public summary)
+- deterministic report: [`results/seed_report.md`](https://github.com/sneldao/soldersight/blob/main/u1-printsight/results/seed_report.md)
+- static evidence explorer in the repository: [`results/evidence_explorer.html`](https://github.com/sneldao/soldersight/blob/main/u1-printsight/results/evidence_explorer.html) (download/open the HTML file; the scorecard image is the no-install public summary)
 - group-aware statistical intervals and U1 hard-negative scenario slices
 - integration contract for monitoring projects plus a blind label-audit packet
 
