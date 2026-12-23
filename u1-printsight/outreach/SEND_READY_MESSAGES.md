@@ -1,6 +1,8 @@
 # Send-ready outreach messages
 
-Status: prepared only. No audit or integration outreach has been sent.
+Status: prepared send-ready copy. On 2026-12-23, adapted integration replies
+were posted publicly to U1 Doctor and hanye; no label-audit outreach has been
+sent. See `../EXTERNAL_ACTIONS.md` for current status.
 
 ## Attachments and safety rules
 

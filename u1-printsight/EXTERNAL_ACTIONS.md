@@ -1,9 +1,9 @@
 # External actions requiring owner approval
 
-Status: mixed. The gallery/forum correction was posted on 2026-12-23; no
-audit/integration outreach has been sent and nothing has been purchased. This
-file exists so the remaining frontrunner actions are explicit rather than
-accidentally implied by the repository.
+Status: mixed. The gallery/forum correction and two integration-review
+requests were posted on 2026-12-23; no label-audit outreach has been sent and
+nothing has been purchased. This file exists so the remaining frontrunner
+actions are explicit rather than accidentally implied by the repository.
 
 ## 1. Gallery/forum copy correction — executed; organizer response pending
 
@@ -69,13 +69,13 @@ the maintainer key, task JSONL, provenance, or ground truth.
 
 **Owner choice needed:** recipient and channel. Do not send the maintainer key.
 
-## 5. Send adjacent-builder review packet — needs recipient choice
+## 5. Send adjacent-builder review packet — started; responses pending
 
-**Action:** contact one or two adjacent builders — strongest first candidates
-are U1 Guardian, U1 Doctor, U1 PrintGuard, hanye, or RescueDeck — using the
-send-ready project-specific messages in
-[`outreach/SEND_READY_MESSAGES.md`](outreach/SEND_READY_MESSAGES.md) and the
-packet ZIP.
+**Action taken:** posted concrete integration-review requests with the
+input-only packet on 2026-12-23:
+
+- U1 Doctor: <https://forum.snapmaker.com/t/u1-doctor-owner-readable-evidence-for-every-u1-error-local-read-only/44124/11>
+- hanye, answering their local grading/license/schema/deadline questions: <https://forum.snapmaker.com/t/u1-sponsorship-hanye-local-first-print-farm-monitoring-console/43823/7>
 
 **Cost:** free except builder time.
 
@@ -83,9 +83,9 @@ packet ZIP.
 upstream/benchmark label metadata. The sendable ZIP excludes
 `maintainer_answer_key.jsonl` and includes attribution.
 
-**Owner choice needed:** recipient and whether contact is public forum reply,
-Discord DM, or another channel. Written criticism is enough; a ten-row export is
-a bonus.
+**Remaining choice:** whether to contact additional builders. PrintGuard already
+had a prior general integration comment, so no additional packet follow-up has
+been sent there yet. Written criticism is enough; a ten-row export is a bonus.
 
 ## 6. Vote-window posting — only after voting opens
 
