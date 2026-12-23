@@ -1,14 +1,16 @@
 # External actions requiring owner approval
 
 Status: mixed. The gallery/forum correction, two integration-review requests,
-and one blind label-audit request were posted on 2026-12-23. Nothing has been
-purchased. This file exists so the remaining frontrunner actions are explicit
-rather than accidentally implied by the repository.
+and two blind label-audit requests were posted on 2026-12-23. The correction
+request now embeds the frozen pilot scorecard. Nothing has been purchased.
+This file exists so the remaining frontrunner actions are explicit rather than
+accidentally implied by the repository.
 
 ## 1. Gallery/forum copy correction — executed; organizer response pending
 
 **Action taken:** posted the prepared gallery-card correction in the original
-forum submission topic and tagged `@Zoe_M` on 2026-12-23:
+forum submission topic and tagged `@Zoe_M` on 2026-12-23, then edited that
+reply to embed the frozen pilot scorecard inline:
 <https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/9>
 
 **Cost:** free.
@@ -55,11 +57,17 @@ after blind audit feedback.
 
 Details: [`SEED_EXPANSION_CANDIDATES.md`](SEED_EXPANSION_CANDIDATES.md).
 
-## 4. Send blind label-audit packet — requested; response pending
+## 4. Send blind label-audit packet — requested from two reviewers; responses pending
 
 **Action taken:** posted a public blind-audit request to CrazyIvan in the
 PrintSight thread on 2026-12-23, with the packet attached:
 <https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/10>
+
+Because the submission deadline is close, also posted a transparent fallback/
+second-reviewer request to RepairAndTinker:
+<https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/11>
+If both respond, independent agreement/disagreement is additional validation
+evidence rather than duplicated effort.
 
 **Cost:** free except reviewer time.
 
@@ -67,9 +75,9 @@ PrintSight thread on 2026-12-23, with the packet attached:
 contact sheets, audit-ID-renamed images, and attribution. It does not contain
 the maintainer key, task JSONL, provenance, or ground truth.
 
-**Remaining dependency:** CrazyIvan response. If they decline or do not respond,
-the prepared fallback candidate is RepairAndTinker. Do not send the maintainer
-key.
+**Remaining dependency:** CrazyIvan and/or RepairAndTinker response. Do not
+send the maintainer key until a reviewer explicitly agrees to adjudicate after
+returning blind labels; even then prefer publishing blind responses first.
 
 ## 5. Send adjacent-builder review packet — started; responses pending
 

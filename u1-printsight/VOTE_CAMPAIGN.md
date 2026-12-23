@@ -1,8 +1,10 @@
 # Vote-window operations plan — December 25 to January 3
 
-Status: prepared plan. Nothing has been posted. All tactics here are
-legitimate visibility/community engagement: no vote trading, no duplicate
-accounts, no rewards for votes, and no misleading claims.
+Status: prepared for the owner-approved forum, Discord, Reddit, and X
+channels. No vote-window posts have been made yet. Validation outreach is
+already underway separately. All tactics here are legitimate visibility/
+community engagement: no vote trading, no duplicate accounts, no rewards for
+votes, and no misleading claims.
 
 Direct voting-card link:
 
@@ -85,12 +87,13 @@ Publish only if there is a real technical update to add: statistical intervals,
 scenario slicing, audit packet, or integration critique. Otherwise it looks
 like repetitive promotion.
 
-## Direct outreach priorities
+## Outreach priorities during voting
 
-Before/during the first voting day, send the prepared non-public asks:
-
-1. independent label auditor request;
-2. one or two adjacent-builder integration critique requests.
+The non-public evidence-building asks have already been sent before voting:
+CrazyIvan and RepairAndTinker for blind label review, plus U1 Doctor and hanye
+for integration critique. During the vote window, the priority is to answer
+responses quickly rather than send more cold asks. At most one concise
+follow-up is appropriate for high-value nonresponders.
 
 These are not vote asks. They are evidence-building asks. A critical response
 is still useful and can be publicly acknowledged with permission.

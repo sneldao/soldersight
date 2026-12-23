@@ -1,11 +1,14 @@
 # Public copy refresh — gallery, forum first screen, and metadata
 
-Status: prepared copy. Nothing here has been posted yet. The gallery/card
-correction path identified in the competition thread is to post the revised
-content in the original forum topic and tag `@Zoe_M`; do that only after owner
-review.
+Status: correction request posted on 2026-12-23 at
+<https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/9>
+and updated later that day to embed the frozen pilot scorecard inline. Zoe or
+another organizer still needs to apply the EasyPromos/gallery changes. The
+author cannot edit the original submission post because Discourse now rejects
+it as too old, so the posted correction request is the public source of truth
+unless staff update the first post.
 
-## EasyPromos short brief — 172 words
+## EasyPromos short brief — 168 words
 
 ```text
 Before AI pauses your U1, measure when it is wrong.
