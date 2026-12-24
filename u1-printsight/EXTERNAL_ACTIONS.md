@@ -1,12 +1,15 @@
 # External actions requiring owner approval
 
 Status: mixed. The gallery/forum correction, two integration-review requests,
-and two blind label-audit requests were posted on 2026-12-23. The correction
-request now embeds the frozen pilot scorecard. Nothing has been purchased.
+and two blind label-audit requests were posted on 2026-12-23. On 2026-12-24 the
+organizer applied the revised card brief; the targeted audit requests were
+withdrawn after a community objection to cold-tagging (apology posted, open
+invitation stands). Nothing has been purchased.
+
 This file exists so the remaining frontrunner actions are explicit rather than
 accidentally implied by the repository.
 
-## 1. Gallery/forum copy correction — executed; organizer response pending
+## 1. Gallery/forum copy correction — brief applied by organizer; title tweak requested
 
 **Action taken:** posted the prepared gallery-card correction in the original
 forum submission topic and tagged `@Zoe_M` on 2026-12-23, then edited that
@@ -20,8 +23,16 @@ after the first external integration critique:
 screen, fixes meaningful captions/alt text, and asks whether the visible
 category/tag can correctly say Software rather than “Workflow; Open Source.”
 
-**Remaining dependency:** Zoe/organizer response and any EasyPromos metadata or
-gallery-card update. The original forum post opening has not been rewritten yet.
+**Organizer response 2026-12-24:** Zoe_M applied the revised card brief
+(verified in the live card metadata: benefit-first copy, pilot numbers, GitHub
+link). She noted a 50-character title limit; the entry title still displays as
+plain "U1 PrintSight Eval". A concise follow-up requested the title
+"U1 PrintSight Eval — measure print-failure AI" (45 characters) if still
+possible before the freeze:
+<https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/15>
+
+**Remaining dependency:** possible title update; the original forum post
+opening has not been rewritten (staff-only edit).
 
 ## 2. Small paid reference-frame ablation — skipped for now
 
@@ -58,7 +69,7 @@ after blind audit feedback.
 
 Details: [`SEED_EXPANSION_CANDIDATES.md`](SEED_EXPANSION_CANDIDATES.md).
 
-## 4. Send blind label-audit packet — requested from two reviewers; responses pending
+## 4. Send blind label-audit packet — targeted requests withdrawn after community objection
 
 **Action taken:** posted a public blind-audit request to CrazyIvan in the
 PrintSight thread on 2026-12-23, with the packet attached:
@@ -76,9 +87,21 @@ evidence rather than duplicated effort.
 contact sheets, audit-ID-renamed images, and attribution. It does not contain
 the maintainer key, task JSONL, provenance, or ground truth.
 
-**Remaining dependency:** CrazyIvan and/or RepairAndTinker response. Do not
-send the maintainer key until a reviewer explicitly agrees to adjudicate after
-returning blind labels; even then prefer publishing blind responses first.
+**Community objection 2026-12-24:** CrazyIvan publicly objected to being
+cold-tagged without prior interest in the project ("you must not target
+people"; a general request for volunteers would have been acceptable). Both
+targeted requests were withdrawn with a public apology:
+<https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/14>
+
+**Lesson recorded:** do not cold-tag individual forum members for favors or
+reviews, regardless of their expertise. Open invitations posted generally are
+the acceptable norm in this community.
+
+**Remaining dependency:** none active. The packet in post 10 remains public for
+anyone independently interested, but no further individual audit requests will
+be sent. If a volunteer ever completes blind labels, do not send the maintainer
+key until they explicitly agree to adjudicate after returning blind labels;
+even then prefer publishing blind responses first.
 
 ## 5. Send adjacent-builder review packet — first critique received; hanye response pending
 
