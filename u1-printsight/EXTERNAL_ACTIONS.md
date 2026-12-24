@@ -132,6 +132,13 @@ there yet. Written criticism is enough; a ten-row export is a bonus.
 
 ## 6. Vote-window posting — only after voting opens
 
+**Pre-window visibility action taken 2026-12-24:** quote-posted Orchestrator's
+"current stack" Christmas prompt from the owner's personal X account
+(@UNgethe), tagging @useOrchestrator, @cognition, and @nebiusai with the
+shareable scorecard image and GitHub link — no vote mention, dev-audience
+framing:
+<https://x.com/UNgethe/status/2136223274988089397>
+
 **Action:** execute the channel plan in [`VOTE_CAMPAIGN.md`](VOTE_CAMPAIGN.md)
 using drafts in [`outreach/VOTE_POST_DRAFTS.md`](outreach/VOTE_POST_DRAFTS.md).
 
