@@ -196,3 +196,12 @@ organization identity and budget.
 - Includes dev.to article link + easypromos vote card deep link; tags @snapmaker
 - Note: ego browser was logged into @thisyearnofear; X multi-account switcher used to switch to @UNgethe (no credentials needed — all five user accounts are linked in the switcher)
 - X composer notes: quote composer uses plain textarea "Add a comment"; Repost menu -> Quote flow; paste via keyboard.paste works
+
+## 2026-12-25 — Kaggle Benchmark Fund application PRE-FILLED (not submitted)
+
+- Form: https://services.google.com/fb/forms/kagglebenchmarkpartnership/ — open in ego-browser task space "kaggle fund application" (tab must stay open; form has no save state)
+- All fields filled except: email + confirm email (unknown — owner must add) and reCAPTCHA/Submit (owner completes after review)
+- Pre-filled identity: Udi Ngethe, "Independent researcher / benchmark builder", org "Independent — trustfall.xyz", https://trustfall.xyz, type Other
+- Key answers: exclusivity open-to-discussing; encumbrance No; prior exposure Yes + honest details; ownership Mixed; capability Multimodal + trust/uncertainty calibration; maturity Stage 3; Harbor "Yes, already in Harbor format" (POC-verified judgment call); PII No; budget 55000; timeline <6mo; both ack checkboxes pre-checked
+- Visually verified: org type, exclusivity, encumbrance, prior exposure, ownership, benchmark name, summary, Harbor, PII, budget, timeline. Click-confirmed but not visually verified: capability checkboxes, maturity, ack checkboxes (page screenshot rendering went flaky)
+- Full field values backed up in outreach/kaggle_form_values_backup.json — re-fill is scripted (~3 min) if the tab dies
