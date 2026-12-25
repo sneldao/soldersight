@@ -178,3 +178,17 @@ PrintSight mapping — natural fit:
 - Owner decisions needed: organization identity for the form, budget number,
   whether to mention the Snapmaker contest (probably yes — third-party
   validation in progress is credibility, but framing matters)
+
+## Snapmaker Innovation Fund IP terms — due diligence (2026-12-25)
+
+Verified against the official fund page before answering the Kaggle form's
+encumbrance question "No". The Snapmaker U1 Innovation Fund explicitly states:
+
+- "Keep your IP — open or closed source welcome" (participation benefits)
+- FAQ "Do I keep my IP?" — "Absolutely. We're here to support your work, not
+  take it. Any deeper collaboration would be negotiated with you individually."
+
+Conclusion: the Snapmaker entry grants no exclusivity, IP ownership, or
+model-training rights over PrintSight. Encumbrance answer "No" is correct.
+Contest timeline notes: results announced Jan 14 2027, one-week review
+window, final list Jan 21.
