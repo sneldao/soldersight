@@ -1,7 +1,10 @@
 # Kaggle Benchmark Fund — application draft
 
-Status: **draft for owner review** — nothing submitted; the owner submits the
-form personally at <https://services.google.com/fb/forms/kagglebenchmarkpartnership/>
+Historical drafting notes, not the final form text. Use the
+[reviewed text fields](kaggle_form_values_backup.json) for the
+[partnership application](https://services.google.com/fb/forms/kagglebenchmarkpartnership/).
+The backup omits email, form selections and acknowledgements; it is not a receipt.
+
 Source analysis: [`../KAGGLE_FUND.md`](../KAGGLE_FUND.md)
 
 ## Free-text answers — drafted

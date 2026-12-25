@@ -188,7 +188,11 @@ encumbrance question "No". The Snapmaker U1 Innovation Fund explicitly states:
 - FAQ "Do I keep my IP?" — "Absolutely. We're here to support your work, not
   take it. Any deeper collaboration would be negotiated with you individually."
 
-Conclusion: the Snapmaker entry grants no exclusivity, IP ownership, or
-model-training rights over PrintSight. Encumbrance answer "No" is correct.
+The [Terms of Use](https://www.snapmaker.com/terms-of-use) distinguish
+ownership (7.4) from a broad, irrevocable, nonexclusive, sublicensable license
+for posted content (7.8). The published fund page does not expressly grant
+exclusivity or model-training rights. This is not a guarantee about unlisted
+terms. Disclose the license and keep the planned holdout out of the submission
+to Snapmaker.
 Contest timeline notes: results announced Jan 14 2027, one-week review
 window, final list Jan 21.
