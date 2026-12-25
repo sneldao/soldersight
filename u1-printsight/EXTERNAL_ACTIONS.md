@@ -187,3 +187,12 @@ organization identity and budget.
 - AI disclosure set to "Some AI (AI-assisted)" — honest middle option
 - Zero vote/contest content by design — credibility asset for Kaggle Benchmark Fund application and general distribution
 - Editor automation notes: dev.to tag widget needs insertText + ArrowDown + Enter with highlight verification per tag; NEVER press Backspace in tag input (deletes selected pills); cover image via hidden #cover-image-input file input
+
+## 2026-12-25 — X vote post from @UNgethe (quote of stack post)
+
+- URL: https://x.com/UNgethe/status/2136515631994556789
+- Quote-post of the Dec 24 Orchestrator stack post (2136223274988089397)
+- Text: "new writeup: the AI watching your 3D printer can cry wolf or sleep through the fire — we measured both on real frames, frontier models included <devto> @snapmaker innovation fund voting closes jan 3 — a vote would mean a lot 🎁 <vote link>"
+- Includes dev.to article link + easypromos vote card deep link; tags @snapmaker
+- Note: ego browser was logged into @thisyearnofear; X multi-account switcher used to switch to @UNgethe (no credentials needed — all five user accounts are linked in the switcher)
+- X composer notes: quote composer uses plain textarea "Add a comment"; Repost menu -> Quote flow; paste via keyboard.paste works
