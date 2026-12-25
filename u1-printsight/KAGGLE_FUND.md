@@ -148,14 +148,15 @@ PrintSight mapping — natural fit:
 
 ## Action plan (priority order)
 
-1. **Frontier-VLM pilot run** — run GPT/Gemini/Claude vision through the
-   existing harness (small cost; Nebius/hosted inference). Directly answers
-   the application's "how frontier models fail" question with current data.
-   Biggest evidence-per-dollar item.
-2. **Harbor proof-of-concept port** — package 3–5 tasks in Harbor format using
-   the official starter template; verify oracle=1.0/nop=0.0 locally. Answers
-   the container-format question credibly and de-risks the technical review.
-   Heavy compute (docker builds) should run remotely per workspace rules.
+1. ~~Frontier-VLM pilot run~~ — **DONE 2026-12-25** via Neon AI Gateway
+   ($2.07 + $2.98 ablation): claude-opus-5-6, claude-sonnet-5-6, gemini-4-neon,
+   gpt-6-2-astra, low+high detail arms. Report: `results/seed_frontier_report.md`.
+   Headline: frontier compresses but does not close the tradeoff; detection
+   nears saturation while exact diagnosis still discriminates.
+2. ~~Harbor proof-of-concept port~~ — **DONE 2026-12-25**: 5 tasks in
+   `harbor/tasks/`, lint-clean, oracle=1.0/nop=0.0 verified on Modal.
+   See `harbor/README.md` for architecture mapping, verification table, and
+   open co-design questions (agentic vision access is the central one).
 3. **Scaling & budget design** — task-count target, data-collection plan
    (print farms, U1 owners, controlled induction), annotation/adjudication
    pipeline, per-task pricing, budget ask in the $20k–$100k frame.

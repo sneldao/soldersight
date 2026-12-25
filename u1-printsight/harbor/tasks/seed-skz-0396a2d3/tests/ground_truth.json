@@ -1,0 +1,5 @@
+{
+  "defect_type": "underextrusion",
+  "severity": "recoverable",
+  "action": "inspect"
+}

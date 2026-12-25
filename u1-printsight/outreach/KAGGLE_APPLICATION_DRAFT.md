@@ -106,9 +106,13 @@ Source analysis: [`../KAGGLE_FUND.md`](../KAGGLE_FUND.md)
 
 ## Answers that are facts, not drafting choices
 
-- Harbor format: honestly "Not yet containerized" today — a Harbor proof of
-  concept is in progress (see KAGGLE_FUND.md action plan); if the POC lands
-  before submission, this becomes "Containerized, not yet Harbor" or better
+- Harbor format: **proof of concept complete 2026-12-25** — 5 representative
+  tasks packaged in canonical Harbor layout, lint-clean, oracle=1.0/nop=0.0
+  verified on Modal (`harbor/README.md`). Honest form answer: "Containerized
+  (e.g., Docker), not yet Harbor" undersells it; a working port exists and
+  full packaging is mechanical scaling work. Recommend answering
+  "Containerized, not yet Harbor" with the POC described in the summary, or
+  completing full packaging before submitting if time allows
 - Maturity: Stage 3 — Testing; the frontier-VLM pilot run (GPT/Gemini/Claude
   vision through the existing harness) is the planned upgrade evidence
 - Target capability: Multimodal (vision)
