@@ -1,10 +1,15 @@
 # Vote-window posts — owner-approved channel set
 
-Status: voting opened 2026-12-25. Posted on 2026-12-25: r/snapmaker
-(https://www.reddit.com/r/snapmaker/comments/1ytd31e/) and Discord #u1-printer
-in Snapmaker Official (Christmas-nudge variant, 15:38 UTC). X held for owner
-review of account choice (@trustfallxyz vs @UNgethe). Forum canonical post
-pending owner confirmation. Vote mechanics now confirmed live: the entry pins
+Status: voting opened 2026-12-25. Posted on 2026-12-25: forum canonical post
+(https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/19),
+r/snapmaker (https://www.reddit.com/r/snapmaker/comments/1ytd31e/), and Discord
+#u1-printer in Snapmaker Official (Christmas-nudge variant). X held for owner
+review of account choice (@trustfallxyz vs @UNgethe).
+
+Operational note: the Discourse composer UI intermittently renders as a broken
+empty shell. Reliable workaround used for post 19: POST /posts as JSON
+({raw, topic_id, nested_post: true}) via page-context fetch with the
+X-CSRF-Token meta value, authenticated by the logged-in browser session. Vote mechanics now confirmed live: the entry pins
 first at the deep link, ballots require exactly 3 entries, then CONTINUE and
 account verification; one ballot per verified account.
 
