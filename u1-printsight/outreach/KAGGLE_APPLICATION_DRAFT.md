@@ -95,14 +95,33 @@ Source analysis: [`../KAGGLE_FUND.md`](../KAGGLE_FUND.md)
 > failure induction on owned hardware, contributor network — will be owned
 > outright or collected under agreements granting the necessary rights.
 
-### Budget rationale (frame — exact number is an owner decision)
+### Budget rationale — DECIDED 2026-12-25: ~$55k, costed as follows
 
-> Budget primarily funds data collection and ground truth: controlled failure
-> induction runs (filament, machine time, operator hours), print-farm and
-> printer-owner data partnerships, expert annotation with multi-rater
-> adjudication and measured inter-rater agreement, and Harbor packaging +
-> validation engineering. Typical-partnership range $20k–$100k understood;
-> a per-task pricing structure consistent with fund guardrails is expected.
+> **$25k — controlled failure data collection.** The core asset: a
+> never-published holdout corpus with hardware-controlled ground truth.
+> Controlled failure induction runs (spaghetti, detachment, underextrusion,
+> first-layer and adhesion failures) across multiple machines, materials and
+> lighting conditions; filament and consumables; machine time; operator hours
+> for staging, monitoring and capture. Physical data collection is slow and
+> unglamorous — precisely why it is under-supplied and precisely what funding
+> is for.
+>
+> **$12k — independent expert adjudication.** Multiple expert annotators per
+> item with measured inter-rater agreement, disagreement resolution, and
+> documented adjudication trails. This is what turns pilot labels into
+> gold-standard ground truth, and the single largest scientific-credibility
+> upgrade over the existing seed.
+>
+> **$13k — benchmark engineering.** Full Harbor packaging at scale, temporal
+> and multi-frame task types, harness hardening, public/private split
+> infrastructure, leaderboard validation support.
+>
+> **$5k — evaluation runs and contingency.** Frontier-model evaluation passes
+> as new models release (inference benefits from the fund reduce this need);
+> contingency for hardware replacement and collection setbacks.
+>
+> Typical-partnership range $20k–$100k understood; a per-task pricing
+> structure consistent with fund guardrails is expected.
 
 ## Answers that are facts, not drafting choices
 
@@ -120,14 +139,19 @@ Source analysis: [`../KAGGLE_FUND.md`](../KAGGLE_FUND.md)
 - Timeline: Less than 6 months
 - Funding/IP encumbrance: No
 
-## Owner decisions still needed
+## Owner decisions — RESOLVED 2026-12-25
 
-1. **Organization identity** — the form requires org name/website/type
-   (options: for-profit startup / commercial eval vendor / Other). Individual
-   builder vs project entity (trustfallxyz?) — your call.
-2. **Budget number** within the typical $20k–$100k band.
-3. Whether/how to mention the Snapmaker U1 Innovation Fund entry (third-party
-   validation in progress; probably worth one sentence in the summary).
+1. **Organization identity** — DECIDED: apply as an **individual** (Udi
+   Ngethe). Form org-type answer: "Other" (individual researcher/builder).
+   trustfall.xyz may be referenced as the project home in narrative text but
+   the applicant is the individual.
+2. **Budget number** — DECIDED: **~$55k**, costed breakdown above.
+3. Whether/how to mention the Snapmaker U1 Innovation Fund entry — still open,
+   recommendation: one sentence in the summary as third-party validation in
+   progress (community-nominated evidence of ecosystem demand).
+4. Timeline — currently drafted as "Less than 6 months". Defensible if
+   controlled induction runs machines in parallel; 6–12 months is the safer
+   answer if collection slips. Minor open choice — confirm at submission time.
 4. ~~Frontier-VLM pilot run~~ — DONE 2026-12-25: claude-opus-5-6,
    claude-sonnet-5-6, gemini-4-neon, gpt-6-2-astra run through the frozen
    harness via the Neon AI Gateway (total cost $2.07; both Claudes were in
