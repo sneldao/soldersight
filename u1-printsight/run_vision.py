@@ -266,7 +266,10 @@ def create_completion(
             if (
                 use_json_format
                 and exc.status_code == 400
-                and "json" in str(exc).lower()
+                and (
+                    "json" in str(exc).lower()
+                    or "structured output" in str(exc).lower()
+                )
             ):
                 use_json_format = False
                 continue

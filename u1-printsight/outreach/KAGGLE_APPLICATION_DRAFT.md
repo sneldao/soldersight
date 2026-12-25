@@ -32,19 +32,33 @@ Source analysis: [`../KAGGLE_FUND.md`](../KAGGLE_FUND.md)
 > fire risk — so the benchmark reports the full operating point rather than
 > collapsing it into one accuracy number.
 >
-> The pilot already shows frontier-adjacent models failing in structurally
-> different ways: one model missed 5 of 23 print-kill interventions while
-> almost never false-alarming; another caught every print-kill but
-> false-alarmed on 18% of healthy frames, mostly by misreading intentional
-> sparse geometry. Single-number accuracy ranks the first model "better" —
-> for deployment it is merely *differently wrong*. A benchmark that exposes
-> this tradeoff is the missing infrastructure for an entire emerging product
-> category.
+> The pilot has now been run against six VLMs including current frontier
+> flagships (run 2026-12-25, frozen ledgers in the repo). The findings cut
+> both ways in exactly the way a useful benchmark should:
+>
+> - **Mid-tier open VLMs fail structurally and asymmetrically**: one missed
+>   5/23 print-kill interventions while almost never false-alarming; another
+>   caught every print-kill but false-alarmed on 18% of healthy frames.
+>   Single-number accuracy ranks the first model better — for deployment it
+>   is merely *differently wrong*.
+> - **Frontier models compress the tradeoff but do not close it**: the best
+>   flagship (Gemini 4 Neon) reached zero false alarms and zero missed
+>   print-kills on detection — yet still scored only 0.869 exact accuracy
+>   because defect-type and severity diagnosis remain wrong even when
+>   detection is right, and it is 4-5x slower (23 s/frame) than alternatives,
+>   which matters for always-on monitoring. Claude Sonnet 5.6 leads exact
+>   accuracy at 0.918 but still missed 1/23 print-kills. No evaluated model
+>   is deployable-blind; the measurement remains necessary at the frontier.
+> - **The pilot is visibly saturating for detection while exact diagnosis
+>   still discriminates** — precisely the saturation dynamic the fund exists
+>   to stay ahead of. Scaling to harder tasks (temporal sequences, hard
+>   negatives, multi-event progressions, private holdout) is the proposed
+>   work.
 >
 > Grading is fully deterministic (exact-match over a versioned schema; no
 > LLM-as-judge). Evidence is frozen and reproducible: predictions, run
-> provenance, and cost accounting are committed ledgers. The current 61-task
-> public pilot has been externally critiqued and revised once already.
+> provenance, and cost accounting are committed ledgers. The public pilot
+> has been externally critiqued and revised once already.
 
 ### Task count & splits
 
@@ -110,6 +124,10 @@ Source analysis: [`../KAGGLE_FUND.md`](../KAGGLE_FUND.md)
 2. **Budget number** within the typical $20k–$100k band.
 3. Whether/how to mention the Snapmaker U1 Innovation Fund entry (third-party
    validation in progress; probably worth one sentence in the summary).
-4. Whether to spend on the frontier-VLM pilot run before submitting
-   (GPT-5.x/Gemini/Claude vision inference — small cost, large evidentiary
-   value for "how frontier models fail").
+4. ~~Frontier-VLM pilot run~~ — DONE 2026-12-25: claude-opus-5-6,
+   claude-sonnet-5-6, gemini-4-neon, gpt-6-2-astra run through the frozen
+   harness via the Neon AI Gateway (total cost $2.07; both Claudes were in
+   a free-inference promotion). Ledgers: `results/seed_*-neon_predictions.jsonl`,
+   combined report `results/seed_frontier_report.md`. These are post-freeze
+   extension evidence for the application, NOT part of the frozen Snapmaker
+   submission metrics.
