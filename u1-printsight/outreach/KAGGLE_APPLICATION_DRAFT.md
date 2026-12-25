@@ -1,0 +1,115 @@
+# Kaggle Benchmark Fund — application draft
+
+Status: **draft for owner review** — nothing submitted; the owner submits the
+form personally at <https://services.google.com/fb/forms/kagglebenchmarkpartnership/>
+Source analysis: [`../KAGGLE_FUND.md`](../KAGGLE_FUND.md)
+
+## Free-text answers — drafted
+
+### Links demonstrating evaluation expertise
+
+> github.com/sneldao/soldersight — two deterministic evaluation artifacts:
+> (1) `u1-printsight/`: a 61-task vision benchmark for 3D-print failure
+> detection with frozen evidence ledgers, reproducible deterministic grading,
+> statistical group-robustness analysis, and an externally critiqued schema;
+> (2) the SolderSight PCB-inspection eval work in the same monorepo. Both use
+> exact-match deterministic grading with no LLM-as-judge.
+
+### Benchmark summary (the core free-text answer)
+
+> PrintSight measures whether vision-language models can supervise physical
+> manufacturing — specifically, whether they correctly identify print-kill
+> failures, recoverable defects, and healthy-but-unusual geometry in live
+> FFF 3D-printer camera frames, at an operating point a print farm could
+> actually deploy.
+>
+> The capability is economically real and currently unmeasured: printers are
+> increasingly multi-day unattended machines, and every major VLM vendor's
+> models are being embedded into monitoring products today with no public
+> measurement of either failure direction. The two error directions are
+> asymmetric in cost — a false alarm wastes machine-hours and trains operators
+> to disable the system; a missed print-kill forfeits the print and creates
+> fire risk — so the benchmark reports the full operating point rather than
+> collapsing it into one accuracy number.
+>
+> The pilot already shows frontier-adjacent models failing in structurally
+> different ways: one model missed 5 of 23 print-kill interventions while
+> almost never false-alarming; another caught every print-kill but
+> false-alarmed on 18% of healthy frames, mostly by misreading intentional
+> sparse geometry. Single-number accuracy ranks the first model "better" —
+> for deployment it is merely *differently wrong*. A benchmark that exposes
+> this tradeoff is the missing infrastructure for an entire emerging product
+> category.
+>
+> Grading is fully deterministic (exact-match over a versioned schema; no
+> LLM-as-judge). Evidence is frozen and reproducible: predictions, run
+> provenance, and cost accounting are committed ledgers. The current 61-task
+> public pilot has been externally critiqued and revised once already.
+
+### Task count & splits
+
+> Target: 500+ tasks across at least 6 failure classes (spaghetti, stringing,
+> underextrusion, detachment, blobbing, clean hard-negatives), multiple
+> printers/cameras/materials, single-frame and temporal frame-pair/group
+> modalities. Split: the existing validated 61-task seed plus a portion of
+> new collection as the public split (~30%); a large private holdout (~70%)
+> of newly collected, never-published frames with hardware-controlled ground
+> truth.
+
+### Prior exposure answer (yes-branch explanation)
+
+> The current 61-task pilot seed is public on GitHub, and its upstream frames
+> were already public in a HuggingFace dataset before this project began. It
+> is offered as the *public* split only. All tasks planned for the private
+> holdout split will be newly collected, never-published data — funded
+> collection is the core of this proposal. No part of the benchmark has been
+> sold or licensed to any AI model developer.
+
+### Exclusivity scope & commercial terms
+
+> Open to discussing leaderboard/platform exclusivity for the private holdout
+> benchmark. The pre-existing public pilot seed (already public prior to any
+> Kaggle discussions) should remain public as the benchmark's open split;
+> we see this as an asset — it demonstrates methodology and allows community
+> scrutiny — rather than a conflict.
+
+### Data ownership
+
+> Mixed: the current public pilot is built from licensed third-party sources
+> (CC BY 4.0 / CC BY-SA 4.0, attribution preserved in provenance ledgers).
+> All newly collected holdout data — print-farm partnerships, controlled
+> failure induction on owned hardware, contributor network — will be owned
+> outright or collected under agreements granting the necessary rights.
+
+### Budget rationale (frame — exact number is an owner decision)
+
+> Budget primarily funds data collection and ground truth: controlled failure
+> induction runs (filament, machine time, operator hours), print-farm and
+> printer-owner data partnerships, expert annotation with multi-rater
+> adjudication and measured inter-rater agreement, and Harbor packaging +
+> validation engineering. Typical-partnership range $20k–$100k understood;
+> a per-task pricing structure consistent with fund guardrails is expected.
+
+## Answers that are facts, not drafting choices
+
+- Harbor format: honestly "Not yet containerized" today — a Harbor proof of
+  concept is in progress (see KAGGLE_FUND.md action plan); if the POC lands
+  before submission, this becomes "Containerized, not yet Harbor" or better
+- Maturity: Stage 3 — Testing; the frontier-VLM pilot run (GPT/Gemini/Claude
+  vision through the existing harness) is the planned upgrade evidence
+- Target capability: Multimodal (vision)
+- PII/PHI: No
+- Timeline: Less than 6 months
+- Funding/IP encumbrance: No
+
+## Owner decisions still needed
+
+1. **Organization identity** — the form requires org name/website/type
+   (options: for-profit startup / commercial eval vendor / Other). Individual
+   builder vs project entity (trustfallxyz?) — your call.
+2. **Budget number** within the typical $20k–$100k band.
+3. Whether/how to mention the Snapmaker U1 Innovation Fund entry (third-party
+   validation in progress; probably worth one sentence in the summary).
+4. Whether to spend on the frontier-VLM pilot run before submitting
+   (GPT-5.x/Gemini/Claude vision inference — small cost, large evidentiary
+   value for "how frontier models fail").
