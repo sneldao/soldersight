@@ -153,3 +153,26 @@ choices and encourage voters to choose the other two independently.
 A Hacker News Show HN can be retried only after the repository is polished and
 public copy updated. It should be technical, not vote-begging. This is lower
 priority than the gallery correction, audit outreach, and integration critique.
+
+## 8. Kaggle Benchmark Fund — strategy captured, application in preparation
+
+**Research completed 2026-12-25.** The $5M Kaggle Benchmark Fund (with Google
+DeepMind, launched 2026-12-08, rolling applications, decisions in the new
+year) is an active opportunity and PrintSight fits priority area 4 (Physical
+Engineering — Spatial & Hardware). Full analysis, the verbatim application-form
+questions with our positions, the Harbor packaging requirements, the
+private-holdout contamination constraint, and the action plan live in
+[`KAGGLE_FUND.md`](KAGGLE_FUND.md).
+
+Key strategic consequences:
+
+- HuggingFace publication of the seed is on hold until application strategy
+  is settled (Kaggle exclusivity preference; upstream frames are already
+  public on HF anyway)
+- the private holdout split must be newly collected, never-published data —
+  that is what funding would pay for
+- immediate evidence work: frontier-VLM pilot run + Harbor format proof of
+  concept
+
+**Status:** application not yet drafted; owner decisions needed on
+organization identity and budget.
