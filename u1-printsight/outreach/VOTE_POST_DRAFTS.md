@@ -1,8 +1,12 @@
 # Vote-window posts — owner-approved channel set
 
-Status: prepared on 2026-12-23 for forum, Discord, Reddit, and X. Nothing here
-has been posted. Voting opens after the submission window; do not post these
-until the EasyPromos vote controls are actually live.
+Status: voting opened 2026-12-25. Posted on 2026-12-25: r/snapmaker
+(https://www.reddit.com/r/snapmaker/comments/1ytd31e/) and Discord #u1-printer
+in Snapmaker Official (Christmas-nudge variant, 15:38 UTC). X held for owner
+review of account choice (@trustfallxyz vs @UNgethe). Forum canonical post
+pending owner confirmation. Vote mechanics now confirmed live: the entry pins
+first at the deep link, ballots require exactly 3 entries, then CONTINUE and
+account verification; one ballot per verified account.
 
 Direct vote card:
 
