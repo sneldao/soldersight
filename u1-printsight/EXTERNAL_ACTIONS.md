@@ -176,3 +176,14 @@ Key strategic consequences:
 
 **Status:** application not yet drafted; owner decisions needed on
 organization identity and budget.
+
+## 2026-12-25 — dev.to credibility article published
+
+- URL: https://dev.to/papajams/your-printers-ai-smoke-detector-false-alarms-18-of-the-time-or-misses-1-in-5-fires-pick-one-jnp
+- Account: papajams (dev.to)
+- Title: "Your printer's AI smoke detector false-alarms 18% of the time — or misses 1 in 5 fires. Pick one."
+- Smoke-detector allegory framing; hero illustration (Manus), operating-point chart, confidence-calibration chart
+- Tags: #3dprinting #ai #machinelearning #llm (note: "benchmarks" does not exist as a dev.to tag — substituted #llm)
+- AI disclosure set to "Some AI (AI-assisted)" — honest middle option
+- Zero vote/contest content by design — credibility asset for Kaggle Benchmark Fund application and general distribution
+- Editor automation notes: dev.to tag widget needs insertText + ArrowDown + Enter with highlight verification per tag; NEVER press Backspace in tag input (deletes selected pills); cover image via hidden #cover-image-input file input
