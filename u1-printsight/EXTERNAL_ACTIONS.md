@@ -187,3 +187,8 @@ The initial form prefill on 2026-12-25 was superseded by applicant edits and sub
 - [When 92% Accuracy Isn't Enough: 3D Printer AI](https://www.kaggle.com/code/papajams/when-92-accuracy-isn-t-enough-3d-printer-ai) is public under `papajams`. Kaggle version 1 (`388179133`) ran successfully in 18.9 seconds on CPU with internet off. All three charts rendered.
 - The public notebook uses aggregate scoring statistics, not frame labels or individual predictions. The separate row-level replay remains private: SKZ-derived annotations retain CC BY-SA 4.0 and are not offered under Kaggle's notebook license.
 - Local kernel metadata defaults to private. Use the Kaggle editor to update the public notebook; do not push the private defaults over it.
+
+## Kaggle version 2 and first review drafts
+
+- [PrintSight field notes: visual replay and cost lab](https://www.kaggle.com/code/papajams/when-92-accuracy-isn-t-enough-3d-printer-ai?scriptVersionId=388187522) was published on the existing public notebook. Kaggle showed version 2 of 2, successful in 23.3 seconds on CPU with internet off. Six visuals rendered. Source: [015acab](https://github.com/sneldao/soldersight/commit/015acab). All 42 model metrics and 15 cost scenarios matched the original local replay.
+- Two Gmail drafts only, neither sent: 3DQue on the timing of a missed pause, and HeyPCB support for directions to a hardware review venue. [SolderSight Bench QC](https://heypcb.ai/world/b/2b973eab82ae) was already public. Explore showed a map rather than a Canvas composer, so no new issue or public post was made. No attachments or private board data were included.

@@ -17,7 +17,7 @@ The notebook recomputes metrics from aggregate counts, not individual labels. Fo
 
 The applicant reported [submitting to the Kaggle Benchmark Fund](KAGGLE_FUND.md). No funding decision is recorded. Four U1 positives come from one incident. Labels are not independently adjudicated and this is not a validated hardware controller.
 
-[Preview the visual revision](results/kaggle_field_notes.png) · [Independent review plan](outreach/INDEPENDENT_REVIEW.md). The local notebook is a candidate update, not a record of what is currently live. Run it offline with Python and Matplotlib. To rebuild from the frozen runs, install `nbformat` and run `python3 u1-printsight/make_kaggle_notebook.py` from the repository root, then use the pinned Ruff formatter. Do not push the private-by-default kernel metadata over the public notebook.
+[Preview the visual revision](results/kaggle_field_notes.png) · [Independent review plan](outreach/INDEPENDENT_REVIEW.md). Kaggle version 2 ran in 23.3 seconds and rendered all six visuals; see the [publication record](EXTERNAL_ACTIONS.md). Run it offline with Python and Matplotlib. To rebuild from the frozen runs, install `nbformat` and run `python3 u1-printsight/make_kaggle_notebook.py` from the repository root, then use the pinned Ruff formatter. Do not push the private-by-default kernel metadata over the public notebook.
 
 ![Seed evidence sheet: U1/SKZ hard negatives and positives with the pilot measurement snapshot](results/seed_evidence_sheet.jpg)
 

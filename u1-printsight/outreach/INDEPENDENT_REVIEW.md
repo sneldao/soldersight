@@ -1,6 +1,6 @@
 # Independent review: who should stop the machine?
 
-**Plan only. No new invitations sent.** Seek a counterexample we can publish, not votes, endorsements, funding or an integration sale. Keep three kinds of evidence separate: a blind label return, a challenge to the decision policy, and a reproducible score check. A company reply is not an independent audit.
+**First wave drafted, not sent.** See the [publication and outreach log](../EXTERNAL_ACTIONS.md) before contacting anyone. Seek a counterexample we can publish, not votes, endorsements, funding or an integration sale. Keep three kinds of evidence separate: a blind label return, a challenge to the decision policy, and a reproducible score check. A company reply is not an independent audit.
 
 ## What to send, and to whom
 
