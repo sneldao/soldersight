@@ -1,6 +1,6 @@
 # Independent review: who should stop the machine?
 
-**First wave drafted, not sent.** See the [publication and outreach log](../EXTERNAL_ACTIONS.md) before contacting anyone. Seek a counterexample we can publish, not votes, endorsements, funding or an integration sale. Keep three kinds of evidence separate: a blind label return, a challenge to the decision policy, and a reproducible score check. A company reply is not an independent audit.
+**First wave emailed on 2026-12-26 UTC.** We sent HeyPCB and 3DQue shorter Christmas notes in place of the templates below. See the [outreach log](../EXTERNAL_ACTIONS.md) before contacting anyone. Seek a counterexample we can publish, not votes, endorsements, funding or an integration sale. Keep three kinds of evidence separate: a blind label return, a challenge to the decision policy, and a reproducible score check. A company reply is not an independent audit.
 
 ## What to send, and to whom
 
