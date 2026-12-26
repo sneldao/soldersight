@@ -5,6 +5,8 @@ using the repo's pinned hook. No inference or image access required.
 """
 
 import json
+from collections import Counter, defaultdict
+from math import fsum
 from pathlib import Path
 from textwrap import dedent
 
@@ -31,7 +33,12 @@ def snapshot():
     report = json.loads((ROOT / "results/seed_frontier_report.json").read_text())
     task_ids = {t["task_id"] for t in tasks}
     assert len(task_ids) == len(tasks) == 61
-    predictions, checks = {}, {}
+    summaries, checks = {}, {}
+    critical_groups = {
+        t["group_id"] for t in tasks if t["ground_truth"]["severity"] == "print_kill"
+    }
+    groups = {t["task_id"]: t["group_id"] for t in tasks}
+    actions = ("continue", "inspect", "pause_recommended")
     for name, slug in RUNS.items():
         rows = load_jsonl(ROOT / f"results/seed_{slug}_predictions.jsonl")
         model = rows[0]["model"]
@@ -39,9 +46,24 @@ def snapshot():
             r["model"] == model and r["settings"]["image_detail"] == "low" for r in rows
         )
         assert len(rows) == 61 and {r["task_id"] for r in rows} == task_ids
-        scores = grade_rows(tasks, rows)["metrics"]
+        graded = grade_rows(tasks, rows)
+        scores = graded["metrics"]
         assert scores == report[model] and scores["n_scored"] == 61
-        predictions[name] = {p["task_id"]: p for p in rows}
+        # Publish counts, not source annotations, identifiers or model text.
+        by_group = defaultdict(list)
+        conf = {True: [], False: []}
+        for row in graded["rows"]:
+            by_group[groups[row["task_id"]]].append(row["exact_correct"])
+            conf[row["exact_correct"]].append(row["confidence"])
+        histogram = Counter((sum(g), len(g)) for g in by_group.values())
+        matrix = scores["action_confusion"]
+        summaries[name] = {
+            "groups": sorted((k, n, count) for (k, n), count in histogram.items()),
+            "actions": [[matrix[a].get(b, 0) for b in actions] for a in actions],
+            "alarms": sum(r["false_alarm"] for r in graded["rows"]),
+            "misses": sum(r["missed_print_kill"] for r in graded["rows"]),
+            "confidence_sums": [fsum(conf[k]) for k in (True, False)],
+        }
         checks[name] = (
             scores["exact_accuracy"],
             scores["action_accuracy"],
@@ -52,34 +74,15 @@ def snapshot():
             scores["confidence"]["mean_when_wrong"],
         )
 
-    # Lossless dictionary encoding keeps a task and all six answers on one line.
-    labels, groups, table = {}, {}, []
-
-    def encode(r):
-        triple = (r["defect_type"], r["severity"], r["action"])
-        return labels.setdefault(triple, chr(65 + len(labels)))
-
-    for task in sorted(tasks, key=lambda t: t["task_id"]):
-        tid = task["task_id"]
-        group = groups.setdefault(task["group_id"], len(groups) + 1)
-        fields = [tid, str(group), encode(task["ground_truth"])]
-        for panel in predictions.values():
-            p = panel[tid]
-            fields.append(f"{encode(p)}:{p['confidence']}")
-        table.append(" ".join(fields))
     return "\n".join(
         [
-            "# Columns: task ID, group, truth, then label:confidence in model order.",
-            f"models = {list(RUNS)!r}",
-            "labels = {",
-            *(f"    {v!r}: {k!r}," for k, v in labels.items()),
-            "}",
+            "# Counts from 366 graded predictions. See the scoring key above.",
+            f"critical_group_count = {len(critical_groups)}",
+            f"data = {summaries!r}",
+            "models = list(data)",
             "expected = {",
             *(f"    {k!r}: {v!r}," for k, v in checks.items()),
             "}",
-            'observations = """',
-            *table,
-            '"""',
         ]
     )
 
@@ -106,8 +109,8 @@ def build():
     Four tasks needing inspection complicate the story.
 
     **Run all** on CPU, offline. Edit the three prices in section 3 to try your own
-    tradeoff. No API keys, new model calls or images. This regrades saved outputs;
-    it does not rerun inference or control hardware.
+    tradeoff. No API keys, new model calls or images. This recomputes the scores
+    from aggregate counts, not individual labels. It does not control hardware.
 
     [Public task card]({PUBLIC}/DATASET_CARD.md) · [Saved runs]({PUBLIC}/results) ·
     [Original grader]({PUBLIC}/u1_printsight/grader.py)
@@ -119,49 +122,33 @@ def build():
     the action is right. We also average exact scores within each source group
     and then give all 42 groups equal weight.
 
-    The input cell contains the public labels and 366 structured answers.
-    Inspect any row: `A:0.9` means label A in the dictionary and
-    confidence 0.9. Group IDs are renumbered, preserving membership. The saved
-    report is a cross-check, never an input to the scores.
+    The original grader scored 366 predictions. In the next cell, `groups`
+    lists (exact answers, group size, number of such groups). Each `actions`
+    matrix has required actions down the rows and recommended actions across
+    the columns, both ordered **continue, inspect, pause**. Confidence sums
+    are split into exact matches and errors. `expected` is a cross-check
+    against the published report, not an input to the scores.
     """)
     code(snapshot())
     cells[-1].metadata["jupyter"] = {"source_hidden": True}
     code("""
-    from collections import Counter, defaultdict
-    from statistics import mean
     import math
     import matplotlib.pyplot as plt
 
-    # Here the pilot contains no invalid or missing answers.
-    data = {m: [] for m in models}
-    groups = {}
-    for line in observations.strip().splitlines():
-        tid, group, key, *answers = line.split()
-        assert tid not in groups and len(answers) == len(models)
-        groups[tid] = group
-        for m, answer in zip(models, answers):
-            symbol, confidence = answer.split(':')
-            assert 0 <= float(confidence) <= 1
-            data[m].append((group, labels[key], labels[symbol], float(confidence)))
-    assert len(groups) == 61 and len(set(groups.values())) == 42
-
-    def score(rows):
-        by_group = defaultdict(list)
-        right, wrong = [], []
-        clean = kills = alarms = misses = actions = 0
-        for group, truth, pred, confidence in rows:
-            by_group[group].append(truth == pred)
-            (right if truth == pred else wrong).append(confidence)
-            actions += truth[2] == pred[2]
-            if truth[0] == 'none':
-                clean += 1
-                alarms += pred[0] not in ('none', 'indeterminate') or pred[2] != 'continue'
-            if truth[1] == 'print_kill':
-                kills += 1
-                misses += pred[0] == 'none' or pred[2] != 'pause_recommended'
-        assert (clean, kills) == (34, 23)
-        return (len(right)/len(rows), actions/len(rows), alarms/clean, misses/kills,
-                mean(mean(g) for g in by_group.values()), mean(right), mean(wrong))
+    def score(summary):
+        groups = summary['groups']
+        matrix = summary['actions']
+        clean, inspect, kills = map(sum, matrix)
+        assert (clean, inspect, kills) == (34, 4, 23)
+        n = sum(size * count for _, size, count in groups)
+        ng = sum(count for _, _, count in groups)
+        assert (n, ng) == (61, 42)
+        right = sum(k * count for k, _, count in groups)
+        macro = sum(k / size * count for k, size, count in groups) / ng
+        actions = sum(row[i] for i, row in enumerate(matrix))
+        good, bad = summary['confidence_sums']
+        return (right/n, actions/n, summary['alarms']/clean, summary['misses']/kills,
+                macro, good/right, bad/(n-right))
 
     scores = {m: score(data[m]) for m in models}
     print(f"{'Model':16} {'Exact':>7} {'Action':>7} {'Alarms':>8} {'Misses':>8} {'Group exact':>12}")
@@ -202,8 +189,8 @@ def build():
     plt.show()
 
     for m in models[:2]:
-        counts = Counter(p[2] for _, t, p, _ in data[m] if t[2] == 'inspect')
-        print(m, 'on the four inspect tasks:', dict(counts))
+        counts = dict(zip(('continue', 'inspect', 'pause'), data[m]['actions'][1]))
+        print(m, 'on the four inspect tasks:', counts)
     """)
     md("""
     Gemini's two zeros hide **three wrong actions on four recoverable cases**:
@@ -230,14 +217,11 @@ def build():
     missed_pause = 12
     assert all(math.isfinite(x) and x >= 0 for x in (extra_pause, skipped_inspection, missed_pause))
 
-    def loss(rows, miss_price):
-        matrix = {
-            'continue': (0, 1, extra_pause),
-            'inspect': (skipped_inspection, 0, extra_pause),
-            'pause_recommended': (miss_price, miss_price, 0),
-        }
-        column = {'continue': 0, 'inspect': 1, 'pause_recommended': 2}
-        return sum(matrix[t[2]][column[p[2]]] for _, t, p, _ in rows)
+    def loss(summary, miss_price):
+        prices = [(0, 1, extra_pause), (skipped_inspection, 0, extra_pause),
+                  (miss_price, miss_price, 0)]
+        return sum(n * price for row, costs in zip(summary['actions'], prices)
+                   for n, price in zip(row, costs))
 
     costs = {m: loss(data[m], missed_pause) for m in models}
     print('Loss across this mix of 61 tasks (lower is better):')
@@ -300,8 +284,7 @@ def build():
     for n in (23, 100, 300):
         upper = 1 - .05**(1/n)
         print(f'0/{n}: one-sided 95% upper bound under independence = {upper:.2%}')
-    print('Source groups represented among the 23 critical tasks:',
-          len({g for g, t, _, _ in data[models[0]] if t[1] == 'print_kill'}))
+    print('Source groups represented among the 23 critical tasks:', critical_group_count)
     """)
     md(f"""
     **The independence assumption fails here.** Four U1 positives came from
@@ -322,14 +305,14 @@ def build():
     GPT-6.2 Astra via Neon; Nemotron-3.5-Super-VL and GLM-5.3-Flash via Nebius.
     These are separate hosted runs, not a controlled latency comparison.
 
-    No images, free-text model responses or private holdout examples are included.
-    Frame-level labels were selected, reviewed and encoded from the
+    No images, frame labels, individual model responses or private holdout
+    examples are included. The original evaluation used frames from the
     [Alex Ultra collection](https://huggingface.co/datasets/Alex-Ultra/3d-cli-print-monitoring-frames/tree/4e51f01634fd54ff2a70c9d4158d6e461da83eff).
     `seed-u1` source: Alex Ultra, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
     `seed-skz`: Das Kunststoff-Zentrum (SKZ), project 16IS23050B, via Alex Ultra,
     [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). SKZ-derived
-    annotations remain CC BY-SA 4.0. The [code license](https://github.com/sneldao/soldersight/blob/{REVISION}/LICENSE)
-    does not replace those terms.
+    annotations in the source repository remain CC BY-SA 4.0. The notebook's
+    code license does not replace those terms.
     """)
     for i, cell in enumerate(cells):
         cell.id = f"printsight-{i:02}"

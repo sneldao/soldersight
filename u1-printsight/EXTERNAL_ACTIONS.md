@@ -205,3 +205,10 @@ organization identity and budget.
 - Key answers: exclusivity open-to-discussing; encumbrance No; prior exposure Yes + honest details; ownership Mixed; capability Multimodal + trust/uncertainty calibration; maturity Stage 3; Harbor "Yes, already in Harbor format" (POC-verified judgment call); PII No; budget 55000; timeline <6mo; both ack checkboxes pre-checked
 - Visually verified: org type, exclusivity, encumbrance, prior exposure, ownership, benchmark name, summary, Harbor, PII, budget, timeline. Click-confirmed but not visually verified: capability checkboxes, maturity, ack checkboxes (page screenshot rendering went flaky)
 - Full field values backed up in outreach/kaggle_form_values_backup.json — re-fill is scripted (~3 min) if the tab dies
+
+## Kaggle Benchmark Fund application and public notebook
+
+- The applicant reported submitting the partnership form. The text backup is not a Google receipt.
+- [When 92% Accuracy Isn't Enough: 3D Printer AI](https://www.kaggle.com/code/papajams/when-92-accuracy-isn-t-enough-3d-printer-ai) is public under `papajams`. Kaggle version 1 (`388179133`) ran successfully in 18.9 seconds on CPU with internet off. All three charts rendered.
+- The public notebook uses aggregate scoring statistics, not frame labels or individual predictions. The separate row-level replay remains private: SKZ-derived annotations retain CC BY-SA 4.0 and are not offered under Kaggle's notebook license.
+- Local kernel metadata defaults to private. Use the Kaggle editor to update the public notebook; do not push the private defaults over it.
