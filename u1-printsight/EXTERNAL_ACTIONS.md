@@ -201,3 +201,12 @@ Gmail confirmed both shortened Christmas messages sent, not delivery or a respon
 - 3DQue, "When would you pause a print?": would the same flaw on layer 5 and layer 500 warrant the same action? Linked the Kaggle replay.
 
 Both X profiles showed a Message button. No DMs sent.
+
+## 2026-12-26 UTC - X review outreach from @UNgethe
+
+- Flux and Quilter: one Christmas DM each about the evidence needed for PCB rework and a fair whole-board versus close-up comparison, respectively. Both appeared in outgoing chat history. No delivery, read or endorsement claim.
+- Obico required a verified sender. SimplyPrint's inbox was closed. Neither was messaged. No public tags or alternate accounts used to contact them.
+
+## 2026-12-26 UTC - Kaggle notebook and vote reminder
+
+[@UNgethe's Christmas quote-post](https://x.com/UNgethe/status/2136635547695317132) quotes the [earlier article post](https://x.com/UNgethe/status/2136515631994556789). The public profile showed the @kaggle mention, notebook link and voting card with the three-project reminder and January 3 deadline.
