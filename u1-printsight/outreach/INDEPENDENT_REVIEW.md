@@ -1,6 +1,6 @@
 # Independent review: who should stop the machine?
 
-**First wave emailed on 2026-12-26 UTC.** We sent HeyPCB and 3DQue shorter Christmas notes in place of the templates below. See the [outreach log](../EXTERNAL_ACTIONS.md) before contacting anyone. Seek a counterexample we can publish, not votes, endorsements, funding or an integration sale. Keep three kinds of evidence separate: a blind label return, a challenge to the decision policy, and a reproducible score check. A company reply is not an independent audit.
+**First wave, 2026-12-26 UTC:** HeyPCB emailed; 3DQue email bounced. The [layer 5 vs 500 question](https://discord.com/channels/766125831092568085/766353575210647609/1586221809479458847) is in 3D Print Farms #general. Do not cross-post. See the [outreach log](../EXTERNAL_ACTIONS.md) before contacting anyone. Seek a counterexample we can publish, not votes, endorsements, funding or an integration sale. Keep three kinds of evidence separate: a blind label return, a challenge to the decision policy, and a reproducible score check. A company reply is not an independent audit.
 
 ## What to send, and to whom
 
@@ -22,7 +22,7 @@ These are public routes to check, not introductions or commitments. Use an exist
 | Team | Evidence of fit and first route | Specific question to test |
 | --- | --- | --- |
 | HeyPCB | [KiCad checks and export](https://heypcb.ai/about); [Canvas description](https://heypcb.ai/shipit). Use [Explore](https://heypcb.ai/explore) only if hardware questions are welcome. | With our [Bench QC camera-board concept](../../heypcb/board-brief.md), what checks establish that a suspected open is real and not a reflection? The brief is a design concept, not evidence of hardware performance. |
-| 3DQue | [AutoFarm3D / QuinlyVision](https://www.3dque.com/autofarm3d); [general contact](https://www.3dque.com/): info@3dque.com. | Should a late pause on a nearly complete job cost the same as an early one? Which cost term is missing? |
+| 3DQue | [AutoFarm3D / QuinlyVision](https://www.3dque.com/autofarm3d); [community Discord via Contact Us](https://www.3dque.com/contact-us). Check rules first. The listed email bounced and X blocks this DM request. | Should a late pause on a nearly complete job cost the same as an early one? Which cost term is missing? |
 | Flux | [Design review and contact options](https://www.flux.ai/p/workflows/pcb-design-review); use Partner Inquiries or request routing to engineering review. | What evidence should accompany a proposed correction before an engineer approves it? |
 | Quilter | [Fair benchmark method](https://www.quilter.ai/blog/a-data-driven-look-at-pcb-layout-efficiency-in-2026-quilter-ai-vs-altium-vs-kicad); [feedback route](https://www.quilter.ai/blog/fab-for-free): hello@quilter.ai. | What trial record or matched baseline is missing for a reproducible comparison? |
 | Obico | [False alarms](https://www.obico.io/docs/user-guides/failure-detection-false-alarms/) and [community route](https://www.obico.io/docs/user-guides/contact-us-for-support/). Ask moderators first; not premium support. | When should repeated alerts about the same geometry count as one nuisance incident? |

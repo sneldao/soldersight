@@ -200,7 +200,9 @@ Gmail confirmed both shortened Christmas messages sent, not delivery or a respon
 - HeyPCB support, "A quick question about SolderSight Bench QC": where to ask builders how to distinguish a broken trace from LED glare.
 - 3DQue, "When would you pause a print?": would the same flaw on layer 5 and layer 500 warrant the same action? Linked the Kaggle replay.
 
-Both X profiles showed a Message button. No DMs sent.
+**3DQue email delivery failed.** Google Groups returned a failure notice: the Info group may not exist or may restrict posting. Do not count this as a delivered invitation or retry the same address. X required a verified sender for this request; no DM was sent.
+
+**Community follow-up, 2026-12-26 UTC:** Posted [one question in 3D Print Farms #general](https://discord.com/channels/766125831092568085/766353575210647609/1586221809479458847) via the [official Discord invitation](https://www.3dque.com/contact-us). Would operators pause for the same defect on layer 5 versus layer 500? No links, tags or vote request. This is a community question, not a review by 3DQue.
 
 ## 2026-12-26 UTC - X review outreach from @UNgethe
 
@@ -210,3 +212,9 @@ Both X profiles showed a Message button. No DMs sent.
 ## 2026-12-26 UTC - Kaggle notebook and vote reminder
 
 [@UNgethe's Christmas quote-post](https://x.com/UNgethe/status/2136635547695317132) quotes the [earlier article post](https://x.com/UNgethe/status/2136515631994556789). The public profile showed the @kaggle mention, notebook link and voting card with the three-project reminder and January 3 deadline.
+
+## 2026-12-26 UTC - community follow-up
+
+- [X reply from @UNgethe](https://x.com/UNgethe/status/2136668073843204212): acknowledged the camera and lighting limitation and asked which factor to vary first. See the [proposed controlled comparison](VALIDATION_PROTOCOL.md#proposed-experiment-camera-angle-and-lighting).
+- [Reddit reply](https://www.reddit.com/r/snapmaker/comments/1ytd31e/comment/19uoqa0edynk1/): thanked a commenter who reported voting. This is not a verified ballot count.
+- Liked [SirStormz's reply](https://forum.snapmaker.com/t/u1-doctor-owner-readable-evidence-for-every-u1-error-local-read-only/44124/14). Layer and active-extruder exports with time-source metadata are under consideration for a future U1-DEB version, not a committed integration.
