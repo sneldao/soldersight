@@ -218,3 +218,7 @@ Gmail confirmed both shortened Christmas messages sent, not delivery or a respon
 - [X reply from @UNgethe](https://x.com/UNgethe/status/2136668073843204212): acknowledged the camera and lighting limitation and asked which factor to vary first. See the [proposed controlled comparison](VALIDATION_PROTOCOL.md#proposed-experiment-camera-angle-and-lighting).
 - [Reddit reply](https://www.reddit.com/r/snapmaker/comments/1ytd31e/comment/19uoqa0edynk1/): thanked a commenter who reported voting. This is not a verified ballot count.
 - Liked [SirStormz's reply](https://forum.snapmaker.com/t/u1-doctor-owner-readable-evidence-for-every-u1-error-local-read-only/44124/14). Layer and active-extruder exports with time-source metadata are under consideration for a future U1-DEB version, not a committed integration.
+
+## 2026-12-26 UTC - camera and lighting thread, second exchange
+
+[@planteulerrr replied](https://x.com/planteulerrr/status/2136680569845305685): the spread across models on identical frames is the real number, and the next test should be the same camera with two light setups on one failure set, because light varies between printers and models do not. [@UNgethe confirmed](https://x.com/UNgethe/status/2136870907725701521) the lighting-first design is now in the [validation protocol](VALIDATION_PROTOCOL.md#proposed-experiment-camera-angle-and-lighting) and committed to posting results either way. This is methodological input from one reader, not independent validation.
