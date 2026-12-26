@@ -1,5 +1,7 @@
 # Draft outreach — independent label auditor
 
+For volunteers who have already opted in only. Do not cold-tag or send unsolicited attachments.
+
 Subject/DM: Quick blind audit request for a U1 print-failure benchmark
 
 Hi [name] — I’m working on U1 PrintSight Eval, a small open benchmark for

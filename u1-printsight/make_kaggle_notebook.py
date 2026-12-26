@@ -93,24 +93,73 @@ def build():
     def md(text):
         cells.append(nb.v4.new_markdown_cell(dedent(text).strip()))
 
-    def code(text):
-        cells.append(nb.v4.new_code_cell(dedent(text).strip()))
+    def code(text, *, visible=False):
+        metadata = (
+            {}
+            if visible
+            else {
+                "_kg_hide-input": True,
+                "jupyter": {"source_hidden": True},
+            }
+        )
+        cells.append(nb.v4.new_code_cell(dedent(text).strip(), metadata=metadata))
 
+    code("""
+    import math
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import Polygon, Rectangle
+
+    ink, paper, gray, rule = '#102b38', '#faf8f2', '#455e69', '#d6dedb'
+    teal, red, orange, mint = '#00756a', '#ac3a1e', '#ff8656', '#85e2c0'
+    mono = 'DejaVu Sans Mono'
+    plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':12, 'text.color':ink,
+                         'axes.labelcolor':ink, 'axes.spines.top':False, 'axes.spines.right':False,
+                         'axes.spines.left':False, 'axes.spines.bottom':False, 'axes.facecolor':paper,
+                         'xtick.color':gray, 'ytick.color':gray, 'figure.facecolor':paper,
+                         'figure.dpi':130, 'savefig.facecolor':'auto'})
+
+    # A schematic, not a camera frame: one strand escaping a printed stack.
+    fig = plt.figure(figsize=(10, 3.15), facecolor=ink)
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 100), ylim=(0, 31.5))
+    ax.axis('off')
+    for x in range(60, 101, 3):
+        ax.plot([x,x], [0,32], lw=.45, color='#224353', zorder=0)
+    for y in range(0, 32, 3):
+        ax.plot([60,100], [y,y], lw=.45, color='#224353', zorder=0)
+    ax.text(4,26,'PRINTSIGHT    /    FIELD NOTES     01', family=mono, color=mint, weight='bold')
+    ax.text(4,18.3,'Would you let the', color=paper, fontsize=28, weight='bold')
+    ax.text(4,12.6,'next layer print?', color=paper, fontsize=28, weight='bold')
+    ax.text(4,4.5,'6 MODELS   /   61 TASKS   /   42 GROUPS', family=mono, color=paper)
+    ax.plot([63,97],[4,4], color=paper, lw=2.5)
+    for layer in range(9):
+        y = 4.95 + layer * .94
+        ax.plot([68,83], [y,y], color=mint, lw=4.8, solid_capstyle='round')
+    ax.add_patch(Rectangle((70,26),11,6,facecolor=paper))
+    ax.add_patch(Polygon([(70,25),(81,25),(77,21),(74,21)], color=orange))
+    for x in (72,74,76,78):
+        ax.plot([x,x], [27,31.5], lw=1.8, color=gray)
+    t = [i/1000 for i in range(1001)]
+    xs = [75.5 + 16*u + 5*math.sin(10*math.pi*u)*math.sin(math.pi*u) for u in t]
+    ys = [15 + 4*math.sin(7*math.pi*u)*math.sin(math.pi*u) - 9*u**5 for u in t]
+    ax.plot([75.5]+xs,[21]+ys, color=orange, lw=2.2, solid_capstyle='round')
+    plt.show()
+    """)
     md(f"""
     # When 92% accuracy isn't enough
-    **Six vision models, one 3D printer dilemma: would you let the next layer print?**
+    Imagine a smoke detector that wakes you up for burnt toast and another that
+    sleeps through a fire. Which one would you trust overnight?
 
-    Imagine two smoke detectors. One interrupts breakfast every time you make
-    toast. The other stays quiet when the pan catches fire. A single accuracy
-    score won't tell you which one you bought.
+    **Sonnet 5.6** got 56 of 61 answers exactly right but missed a required pause.
+    **Gemini 4 Neon** got 53 right and caught every required pause. The twist:
+    when the printer needed a human to take a look, Gemini chose the wrong
+    action three times out of four.
 
-    On our pilot, the model with **56/61 exact answers** missed a required pause.
-    Another got **53/61** but caught every required pause. Why not just pick the second?
-    Four tasks needing inspection complicate the story.
+    > **Try it yourself.** Copy & Edit, then Run All. In section 3, change
+    > `missed_pause` from 12 to 4 and rerun the price cell. Watch which model
+    > costs less. The numbers are illustrative, not a printer-control policy.
 
-    **Run all** on CPU, offline. Edit the three prices in section 3 to try your own
-    tradeoff. No API keys, new model calls or images. This recomputes the scores
-    from aggregate counts, not individual labels. It does not control hardware.
+    CPU only, offline. No API keys, inference calls or source images. Expand
+    the folded code for the calculations. The inputs are aggregate counts.
 
     [Public task card]({PUBLIC}/DATASET_CARD.md) · [Saved runs]({PUBLIC}/results) ·
     [Original grader]({PUBLIC}/u1_printsight/grader.py)
@@ -130,11 +179,7 @@ def build():
     against the published report, not an input to the scores.
     """)
     code(snapshot())
-    cells[-1].metadata["jupyter"] = {"source_hidden": True}
     code("""
-    import math
-    import matplotlib.pyplot as plt
-
     def score(summary):
         groups = summary['groups']
         matrix = summary['actions']
@@ -151,11 +196,32 @@ def build():
                 macro, good/right, bad/(n-right))
 
     scores = {m: score(data[m]) for m in models}
-    print(f"{'Model':16} {'Exact':>7} {'Action':>7} {'Alarms':>8} {'Misses':>8} {'Group exact':>12}")
+    assert critical_group_count == 17
     for m, values in scores.items():
         assert tuple(round(x, 3) for x in values) == expected[m], m
-        exact, action, alarm, miss, macro, *_ = values
-        print(f"{m:16} {exact:7.1%} {action:7.1%} {alarm*34:5.0f}/34 {miss*23:5.0f}/23 {macro:11.1%}")
+
+    def plate(index, title, height):
+        fig = plt.figure(figsize=(10, height))
+        fig.text(.035, 1-.36/height, index, family=mono, color=red, weight='bold', size=12)
+        fig.text(.035, 1-.81/height, title, size=18, weight='bold')
+        return fig
+
+    fig = plate('01   /   SCORECARD', 'Right action, wrong diagnosis', 4.45)
+    ax = fig.add_axes([.035,.045,.93,.72], xlim=(0,100), ylim=(-.55,6.55))
+    ax.axis('off')
+    for x, field in zip((0,45,60,78,99), ('MODEL','EXACT','ACTION','GROUP EXACT','EXACT COUNT')):
+        ax.text(x,6,field,ha='left' if x==0 else 'right', family=mono, color=gray, size=11)
+    for i,m in enumerate(models):
+        y = 5-i
+        exact, action, _, _, macro, *_ = scores[m]
+        ax.axhline(y+.6,color=rule,lw=1)
+        ax.text(0,y,m,va='center',weight='bold')
+        ax.barh(y, 13, left=23, height=.29, color=rule)
+        ax.barh(y, 13*exact, left=23, height=.29, color=teal)
+        for x, value in zip((45,60,78,99),
+                            (f'{exact:.1%}',f'{action:.1%}',f'{macro:.1%}',f'{round(exact*61)}/61')):
+            ax.text(x,y,value,va='center',ha='right',family=mono,color=teal if x==45 else ink)
+    plt.show()
     """)
     md("""
     ## 2 / Toast versus fire
@@ -165,32 +231,38 @@ def build():
     fails to recommend a pause. Counts below are tasks, not independent incidents.
     """)
     code("""
-    ink, teal, red, gold, gray = '#172d40', '#00776f', '#bf4528', '#ac6900', '#536677'
-    plt.rcParams.update({'font.size': 11, 'text.color': ink, 'axes.labelcolor': ink,
-                         'axes.spines.top': False, 'axes.spines.right': False,
-                         'axes.spines.left': False, 'axes.spines.bottom': False,
-                         'xtick.color': gray, 'ytick.color': gray, 'figure.dpi': 120})
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10, 4.9), layout='constrained')
-    for panel, index, total, title, color in [
-        (ax, 2, 34, 'False alarms / 34 clean', gold),
-        (bx, 3, 23, 'Missed pauses / 23 critical', red)
-    ]:
-        counts = [round(scores[m][index] * total) for m in models]
-        panel.barh(models, counts, height=.48, color=color)
-        for i, count in enumerate(counts):
-            panel.text(count+.12, i, str(count), va='center', weight='bold')
-        panel.set(xlim=(0, 7), xticks=range(7))
-        panel.invert_yaxis()
-        panel.set_title(title, loc='left', weight='bold', pad=14)
-        panel.tick_params(length=0)
-        panel.set_axisbelow(True)
-        panel.grid(axis='x', color='#e5ebee')
-    bx.tick_params(labelleft=False)
+    fig = plate('02   /   INTERVENTIONS', 'Two ways to be wrong', 5.6)
+    ax = fig.add_axes([.035,.06,.93,.75], xlim=(0,100), ylim=(-1.75,7))
+    ax.axis('off')
+    for x,key,n,title,color in [(24,'alarms',34,'False alarms',teal),(69,'misses',23,'Missed pauses',red)]:
+        ax.text(x,6.35,title,weight='bold',color=color,size=14)
+        for i,m in enumerate(models):
+            y, count = 5.3-i, data[m][key]
+            if x==24:
+                ax.text(0,y,m,weight='bold',va='center')
+            ax.text(x,y,f'{count}/{n}',family=mono,va='center')
+            for j in range(n):
+                ax.add_patch(Rectangle((x+7+j*.92,y-.23),.64,.46,
+                                       color=color if j<count else rule,lw=0))
+    ax.axhline(-.45,color=ink,lw=1)
+    ax.text(0,-1.32,'EACH MARK = ONE TASK   /   FILLED = ERROR   /   ORDER NOT TEMPORAL',family=mono,color=gray,size=11)
     plt.show()
 
-    for m in models[:2]:
-        counts = dict(zip(('continue', 'inspect', 'pause'), data[m]['actions'][1]))
-        print(m, 'on the four inspect tasks:', counts)
+    fig = plate('02B  /   THE FOUR RECOVERABLE CASES', 'When the right call was to inspect', 3.15)
+    ax = fig.add_axes([.035,.09,.93,.58], xlim=(0,100), ylim=(-.6,2.4))
+    ax.axis('off')
+    for j, label in enumerate(['CONTINUE','INSPECT','PAUSE']):
+        x = 36+24*j
+        ax.text(x,1.94,label,ha='center',family=mono,weight='bold',color=teal if j==1 else gray)
+        for i,m in enumerate(models[:2]):
+            if not j:
+                ax.text(0,1-i,m,weight='bold',va='center')
+            count = data[m]['actions'][1][j]
+            fill = (teal if j==1 else red) if count else rule
+            ax.add_patch(Rectangle((x-11,.56-i),22,.88,facecolor=fill))
+            ax.text(x,1-i,str(count),va='center',ha='center',size=16,
+                    weight='bold',color=paper if count else gray)
+    plt.show()
     """)
     md("""
     Gemini's two zeros hide **three wrong actions on four recoverable cases**:
@@ -211,41 +283,59 @@ def build():
     | Pause | Missed pause | Missed pause | 0 |
     """)
     code("""
-    # Change these prices, then run this cell again.
-    extra_pause = 4
-    skipped_inspection = 2
-    missed_pause = 12
-    assert all(math.isfinite(x) and x >= 0 for x in (extra_pause, skipped_inspection, missed_pause))
-
-    def loss(summary, miss_price):
+    def loss(summary, miss_price, extra_pause, skipped_inspection):
         prices = [(0, 1, extra_pause), (skipped_inspection, 0, extra_pause),
                   (miss_price, miss_price, 0)]
         return sum(n * price for row, costs in zip(summary['actions'], prices)
                    for n, price in zip(row, costs))
 
-    costs = {m: loss(data[m], missed_pause) for m in models}
-    print('Loss across this mix of 61 tasks (lower is better):')
-    for m in sorted(models, key=costs.get):
-        print(f'{m:16} {costs[m]:6.2f}')
+    def compare(extra_pause, skipped_inspection, missed_pause):
+        if not all(math.isfinite(x) and x >= 0 for x in (extra_pause, skipped_inspection, missed_pause)):
+            raise ValueError('Use finite, nonnegative costs in inspection units.')
 
-    # Separate lines show the two models in the opening dilemma.
-    tie = loss(data[models[1]], 0) - loss(data[models[0]], 0)
-    assert math.isclose(loss(data[models[0]], tie), loss(data[models[1]], tie))
-    limit = max(20, 1.2 * missed_pause, 1.3 * tie)
-    fig, ax = plt.subplots(figsize=(9, 4.2), layout='constrained')
-    for m, color in zip(models[:2], (teal, red)):
-        ax.plot([0, limit], [loss(data[m], x) for x in [0, limit]], label=m, color=color, lw=3)
-        ax.scatter(missed_pause, costs[m], s=75, color=color, zorder=3)
-    ax.axvline(missed_pause, color=gray, ls=':', label='Your price')
-    ax.set(xlim=(0, limit), xlabel='Price of one missed pause (inspection units)',
-           ylabel='Loss over 61 tasks')
-    ax.set_ylim(bottom=0)
-    ax.set_title(f'The two costs cross at {tie:g} inspection units', loc='left', weight='bold')
-    ax.legend(frameon=False, loc='upper left')
-    ax.grid(axis='y', color='#e5ebee')
-    plt.show()
+        def price(m, x):
+            return loss(data[m], x, extra_pause, skipped_inspection)
+
+        costs = {m: price(m, missed_pause) for m in models}
+        # Sonnet missed one pause to Gemini's zero, so the slopes differ by one.
+        a,b = models[:2]
+        tie = price(b,0) - price(a,0)
+        assert math.isclose(price(a,tie), price(b,tie))
+        limit = max(20, 1.2 * missed_pause, 1.3 * tie)
+        fig = plate('03   /   COST LAB', f'Sonnet and Gemini tie at {tie:g} inspection units per miss', 5.45)
+        ax = fig.add_axes([.09,.20,.52,.50])
+        for m, color, marker in [(a,teal,'o'), (b,red,'s')]:
+            ax.plot([0,limit],[price(m,x) for x in [0,limit]],label=m,color=color,lw=3)
+            ax.scatter(missed_pause,costs[m],marker=marker,s=86,color=color,zorder=4)
+        ax.axvline(missed_pause,color=gray,ls=':',lw=1.5)
+        ax.scatter(tie,price(b,tie),s=170,facecolors='none',edgecolors=ink,lw=1.7,zorder=5)
+        ax.set(xlim=(0,limit),ylabel='Loss over 61 tasks',
+               xlabel='Missed pause price (inspection units)')
+        ax.set_ylim(bottom=0)
+        ax.legend(ncol=2, frameon=False, loc='lower left', bbox_to_anchor=(-.03,1),fontsize=11)
+        ax.grid(axis='y',color=rule)
+        ax.tick_params(length=0,pad=6)
+        ax = fig.add_axes([.65,.125,.32,.64],xlim=(0,1),ylim=(-.6,7))
+        ax.axis('off')
+        ax.add_patch(Rectangle((0,-.6),1,7.6,facecolor=ink))
+        ax.text(.07,6.25,f'YOUR PRICE  /  {missed_pause:g}',family=mono,color=mint,weight='bold')
+        ax.text(.07,5.55,'Loss, lowest first',color=paper,size=11)
+        for i,m in enumerate(sorted(models,key=costs.get)):
+            color = mint if m==a else orange if m==b else paper
+            ax.text(.07,4.5-i*.9,m,color=color,size=11.5)
+            ax.text(.93,4.5-i*.9,f'{costs[m]:.5g}',ha='right',color=color,family=mono,weight='bold')
+        plt.show()
+        return costs
     """)
+    code(
+        """
+    # In units of one unnecessary inspection. Try missed_pause = 4, 8 or 12.
+    costs = compare(extra_pause=4, skipped_inspection=2, missed_pause=12)
+    """,
+        visible=True,
+    )
     md("""
+    The hollow circle marks the tie; the dotted line marks your price.
     With the defaults, Sonnet costs **2 + the missed-pause price** and Gemini
     costs **2 + two extra pauses = 10**. At eight they tie. Below eight
     Sonnet costs less; above eight Gemini does. This is a replay of the pilot
@@ -258,20 +348,24 @@ def build():
     performance of a particular cutoff.
     """)
     code("""
-    fig, ax = plt.subplots(figsize=(9, 4.5), layout='constrained')
+    fig = plate('04   /   CONFIDENCE', 'Even wrong answers can sound certain', 5.2)
+    ax = fig.add_axes([.215,.18,.54,.53])
     for i, m in enumerate(models):
         right, wrong = scores[m][-2:]
-        ax.plot([wrong, right], [i, i], lw=3, color='#cad4db')
-        for x, color, label in [(wrong, red, 'Wrong'), (right, teal, 'Exact')]:
-            ax.scatter(x, i, s=85, color=color, label=label if i == 0 else None, zorder=3)
-        ax.text(.955, i, f'{61-round(61*scores[m][0])} errors', va='center', color=gray)
-    ax.set(yticks=range(len(models)), yticklabels=models, xlim=(.60, 1.035),
+        ax.plot([wrong, right], [i, i], lw=3, color='#afbfbe')
+        for x, color, marker, label, xpos in [(wrong, red, 's','Wrong',1.13), (right, teal, 'o','Exact',1.34)]:
+            ax.scatter(x, i, s=75, marker=marker, color=color, zorder=3)
+            ax.text(xpos, i, f'{x:.3f}', transform=ax.get_yaxis_transform(), va='center',
+                    ha='center', family=mono, color=color, size=11)
+            if not i:
+                ax.text(xpos,1.06,label.upper(), transform=ax.transAxes, ha='center',
+                        family=mono, weight='bold', color=color, size=11)
+    ax.set(yticks=range(len(models)), yticklabels=models, xlim=(.60, 1),
            xticks=[.60, .70, .80, .90, 1], xlabel='Mean stated confidence (zoomed axis)')
-    ax.set_ylim(len(models)-.5, -1)
+    ax.set_ylim(len(models)-.5, -.5)
     ax.tick_params(length=0)
-    ax.legend(ncol=2, loc='upper left', frameon=False)
-    ax.set_title('Even wrong answers can sound certain', loc='left', weight='bold')
-    ax.grid(axis='x', color='#e5ebee')
+    ax.grid(axis='x', color=rule)
+    ax.text(0, 1.06, 'SQUARE = WRONG    /    CIRCLE = EXACT',transform=ax.transAxes, family=mono,size=11,color=gray)
     plt.show()
     """)
     md("""
@@ -280,14 +374,17 @@ def build():
     Then the chance of observing no misses in `n` trials is `(1-p)**n`.
     Solve for the rate where that probability is 5%.
     """)
-    code("""
+    code(
+        """
     for n in (23, 100, 300):
         upper = 1 - .05**(1/n)
-        print(f'0/{n}: one-sided 95% upper bound under independence = {upper:.2%}')
-    print('Source groups represented among the 23 critical tasks:', critical_group_count)
-    """)
+        print(f'0/{n:<3}   {upper:6.2%}   one-sided 95% upper bound if independent')
+    """,
+        visible=True,
+    )
     md(f"""
-    **The independence assumption fails here.** Four U1 positives came from
+    **The independence assumption fails here.** The 23 critical tasks span
+    only 17 source groups. Four U1 positives came from
     one incident. A source group is not guaranteed to be an independent run
     either. The calculation is illustrative, not a confidence bound on this
     printer. All critical tasks are spaghetti, and the four recoverable cases
@@ -296,7 +393,10 @@ def build():
     My next test would hold out entire print runs and reveal frames in time
     order. A monitor should interrupt the right print *before* the damage
     spreads, without stopping a healthy one just because its geometry looks odd.
-    What would a missed pause cost relative to a needless inspection in your shop?
+
+    > **Challenge one assumption.** In the comments, give one case where you
+    > would inspect instead of pausing, or share the three relative costs you
+    > tried and what changed. No customer data or private images needed.
 
     ### Sources and reuse
     [PrintSight v0.2]({PUBLIC}) · [Report]({PUBLIC}/results/seed_frontier_report.md) ·

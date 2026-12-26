@@ -3,8 +3,7 @@
 Status: voting opened 2026-12-25. Posted on 2026-12-25: forum canonical post
 (https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/19),
 r/snapmaker (https://www.reddit.com/r/snapmaker/comments/1ytd31e/), and Discord
-#u1-printer in Snapmaker Official (Christmas-nudge variant). X held for owner
-review of account choice (@trustfallxyz vs @UNgethe).
+#u1-printer in Snapmaker Official (Christmas-nudge variant). The [X quote post](https://x.com/UNgethe/status/2136515631994556789) is live. The drafts below are historical; targeted audit invitations were withdrawn.
 
 Operational note: the Discourse composer UI intermittently renders as a broken
 empty shell. Reliable workaround used for post 19: POST /posts as JSON

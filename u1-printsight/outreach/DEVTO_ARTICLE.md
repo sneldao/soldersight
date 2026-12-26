@@ -1,8 +1,6 @@
 # dev.to article — v2 (allegory-driven rewrite)
 
-Status: draft v2 for owner review — incorporates relatable-allegory framing + visual plan
-Target: dev.to. Tags: `ai`, `machinelearning`, `benchmarks`, `3dprinting`
-Cover image: hero illustration (see visual plan)
+Historical draft. [Published article](https://dev.to/papajams/your-printers-ai-smoke-detector-false-alarms-18-of-the-time-or-misses-1-in-5-fires-pick-one-jnp). For current claims use the [six-model report](../results/seed_frontier_report.md): zero missed pauses is not perfect detection, and latency was not measured under matched conditions.
 
 ---
 

@@ -1,10 +1,6 @@
 # Vote-window operations plan — December 25 to January 3
 
-Status: prepared for the owner-approved forum, Discord, Reddit, and X
-channels. No vote-window posts have been made yet. Validation outreach is
-already underway separately. All tactics here are legitimate visibility/
-community engagement: no vote trading, no duplicate accounts, no rewards for
-votes, and no misleading claims.
+Historical plan. Forum, Discord, Reddit and X posts went live; see [publication records](EXTERNAL_ACTIONS.md). This is not a schedule to repost.
 
 Direct voting-card link:
 
@@ -81,24 +77,9 @@ Do not carpet-post. Check current subreddit rules first.
 Use the scorecard image or 15–30 second cutdown. One sentence, one question,
 one link. The goal is click-through to evidence, not a thread full of boilerplate.
 
-### dev.to / long-form update
+### Technical review is separate from voting
 
-Publish only if there is a real technical update to add: statistical intervals,
-scenario slicing, audit packet, or integration critique. Otherwise it looks
-like repetitive promotion.
-
-## Outreach priorities during voting
-
-The non-public evidence-building asks have already been sent before voting:
-CrazyIvan and RepairAndTinker for blind label review, plus U1 Doctor and hanye
-for integration critique. U1 Doctor has already returned substantive criticism
-and the additive v0.3 schema response is implemented; hanye and the blind
-auditors remain pending. During the vote window, the priority is to answer
-responses quickly rather than send more cold asks. At most one concise
-follow-up is appropriate for high-value nonresponders.
-
-These are not vote asks. They are evidence-building asks. A critical response
-is still useful and can be publicly acknowledged with permission.
+The dev.to article is published. SirStormz reviewed the integration schema. The two targeted label requests were withdrawn, not pending. Keep the general volunteer invitation open; do not tag or follow up with individuals. Never combine a review with a vote ask.
 
 ## Response protocol
 

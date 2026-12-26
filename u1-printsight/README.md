@@ -10,17 +10,14 @@ frame — or a frame plus a reference image and telemetry — into a defect type
 severity, recommended action, confidence, and evidence. The grader is code-based
 and deterministic. There is no LLM judge deciding its own benchmark.
 
-**Status, 2026-12-23:** working pre-hardware pilot infrastructure. The schema,
-validator, deterministic grader, self-test, constant baseline, image-difference
-baseline, synthetic fixtures, a **61-task licensed real-image seed corpus
-across 42 source groups**, full pilot-seed results for two hosted vision
-models, a monitor-integration quickstart, group-aware statistical intervals,
-U1 hard-negative scenario slices, a static evidence explorer, a blind
-label-audit packet, an externally critiqued additive v0.3 integration schema,
-and quantified hardware acceptance targets exist. This passes the minimum
-scale gate for a carefully documented pilot, but it is not the target final-scale benchmark, has not been
-validated on owner-controlled U1 hardware, and must not be read as production
-monitoring evidence.
+**Public pilot: 61 tasks, 42 source groups, six models.**
+[Run the Kaggle notebook](https://www.kaggle.com/code/papajams/when-92-accuracy-isn-t-enough-3d-printer-ai) or open the [offline copy](kaggle/printsight.ipynb). Change the cost of a missed pause in section 3. With the other prices fixed at their defaults, Sonnet and Gemini tie at eight unnecessary inspections per missed pause. These are illustrative costs, not measured dollars.
+
+The notebook recomputes metrics from aggregate counts, not individual labels. For row-level evidence see the [six-model report](results/seed_frontier_report.md), [detail comparison](results/seed_detail_ablation_report.md) and [source licenses](tasks/seed/ATTRIBUTION.md). The earlier two-model scorecard below remains the original pilot snapshot. The [Harbor proof of concept](harbor/README.md) covers five tasks, not the entire benchmark.
+
+The applicant reported [submitting to the Kaggle Benchmark Fund](KAGGLE_FUND.md). No funding decision is recorded. Four U1 positives come from one incident. Labels are not independently adjudicated and this is not a validated hardware controller.
+
+[Preview the visual revision](results/kaggle_field_notes.png) · [Independent review plan](outreach/INDEPENDENT_REVIEW.md). The local notebook is a candidate update, not a record of what is currently live. Run it offline with Python and Matplotlib. To rebuild from the frozen runs, install `nbformat` and run `python3 u1-printsight/make_kaggle_notebook.py` from the repository root, then use the pinned Ruff formatter. Do not push the private-by-default kernel metadata over the public notebook.
 
 ![Seed evidence sheet: U1/SKZ hard negatives and positives with the pilot measurement snapshot](results/seed_evidence_sheet.jpg)
 

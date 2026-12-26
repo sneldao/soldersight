@@ -130,7 +130,7 @@ scope acknowledgement was posted back to SirStormz:
 general integration comment, so no additional packet follow-up has been sent
 there yet. Written criticism is enough; a ten-row export is a bonus.
 
-## 6. Vote-window posting — only after voting opens
+## 6. Vote-window posting — forum, Discord, Reddit and X posted
 
 **Pre-window visibility action taken 2026-12-24:** quote-posted Orchestrator's
 "current stack" Christmas prompt from the owner's personal X account
@@ -139,8 +139,7 @@ shareable scorecard image and GitHub link — no vote mention, dev-audience
 framing:
 <https://x.com/UNgethe/status/2136223274988089397>
 
-**Action:** execute the channel plan in [`VOTE_CAMPAIGN.md`](VOTE_CAMPAIGN.md)
-using drafts in [`outreach/VOTE_POST_DRAFTS.md`](outreach/VOTE_POST_DRAFTS.md).
+**Posted:** [forum](https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/19), [Reddit](https://www.reddit.com/r/snapmaker/comments/1ytd31e/), Discord #u1-printer and [X](https://x.com/UNgethe/status/2136515631994556789). Plan in [`VOTE_CAMPAIGN.md`](VOTE_CAMPAIGN.md); drafts in [`outreach/VOTE_POST_DRAFTS.md`](outreach/VOTE_POST_DRAFTS.md) are historical.
 
 **Cost:** free.
 
@@ -154,28 +153,9 @@ A Hacker News Show HN can be retried only after the repository is polished and
 public copy updated. It should be technical, not vote-begging. This is lower
 priority than the gallery correction, audit outreach, and integration critique.
 
-## 8. Kaggle Benchmark Fund — strategy captured, application in preparation
+## 8. Kaggle Benchmark Fund
 
-**Research completed 2026-12-25.** The $5M Kaggle Benchmark Fund (with Google
-DeepMind, launched 2026-12-08, rolling applications, decisions in the new
-year) is an active opportunity and PrintSight fits priority area 4 (Physical
-Engineering — Spatial & Hardware). Full analysis, the verbatim application-form
-questions with our positions, the Harbor packaging requirements, the
-private-holdout contamination constraint, and the action plan live in
-[`KAGGLE_FUND.md`](KAGGLE_FUND.md).
-
-Key strategic consequences:
-
-- HuggingFace publication of the seed is on hold until application strategy
-  is settled (Kaggle exclusivity preference; upstream frames are already
-  public on HF anyway)
-- the private holdout split must be newly collected, never-published data —
-  that is what funding would pay for
-- immediate evidence work: frontier-VLM pilot run + Harbor format proof of
-  concept
-
-**Status:** application not yet drafted; owner decisions needed on
-organization identity and budget.
+See the [proposal and evidence](KAGGLE_FUND.md) and the submission and publication record below.
 
 ## 2026-12-25 — dev.to credibility article published
 
@@ -197,14 +177,9 @@ organization identity and budget.
 - Note: ego browser was logged into @thisyearnofear; X multi-account switcher used to switch to @UNgethe (no credentials needed — all five user accounts are linked in the switcher)
 - X composer notes: quote composer uses plain textarea "Add a comment"; Repost menu -> Quote flow; paste via keyboard.paste works
 
-## 2026-12-25 — Kaggle Benchmark Fund application PRE-FILLED (not submitted)
+## 2026-12-25 — Kaggle Benchmark Fund application prefill
 
-- Form: https://services.google.com/fb/forms/kagglebenchmarkpartnership/ — open in ego-browser task space "kaggle fund application" (tab must stay open; form has no save state)
-- All fields filled except: email + confirm email (unknown — owner must add) and reCAPTCHA/Submit (owner completes after review)
-- Pre-filled identity: Udi Ngethe, "Independent researcher / benchmark builder", org "Independent — trustfall.xyz", https://trustfall.xyz, type Other
-- Key answers: exclusivity open-to-discussing; encumbrance No; prior exposure Yes + honest details; ownership Mixed; capability Multimodal + trust/uncertainty calibration; maturity Stage 3; Harbor "Yes, already in Harbor format" (POC-verified judgment call); PII No; budget 55000; timeline <6mo; both ack checkboxes pre-checked
-- Visually verified: org type, exclusivity, encumbrance, prior exposure, ownership, benchmark name, summary, Harbor, PII, budget, timeline. Click-confirmed but not visually verified: capability checkboxes, maturity, ack checkboxes (page screenshot rendering went flaky)
-- Full field values backed up in outreach/kaggle_form_values_backup.json — re-fill is scripted (~3 min) if the tab dies
+The initial form prefill on 2026-12-25 was superseded by applicant edits and submission. The [text backup](outreach/kaggle_form_values_backup.json) omits email and checkbox states.
 
 ## Kaggle Benchmark Fund application and public notebook
 

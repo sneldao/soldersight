@@ -1,8 +1,6 @@
 # Send-ready outreach messages
 
-Status: prepared send-ready copy. On 2026-12-23, adapted integration replies
-were posted publicly to U1 Doctor and hanye, and a blind-audit request was
-posted publicly to CrazyIvan. See `../EXTERNAL_ACTIONS.md` for current status.
+Historical copy. The named audit requests were withdrawn; do not resend or follow up. See the [action log](../EXTERNAL_ACTIONS.md). Regenerate and inspect packets before use; the ZIPs are not checked in.
 
 ## Attachments and safety rules
 
