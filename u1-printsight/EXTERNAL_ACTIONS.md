@@ -222,3 +222,16 @@ Gmail confirmed both shortened Christmas messages sent, not delivery or a respon
 ## 2026-12-26 UTC - camera and lighting thread, second exchange
 
 [@planteulerrr replied](https://x.com/planteulerrr/status/2136680569845305685): the spread across models on identical frames is the real number, and the next test should be the same camera with two light setups on one failure set, because light varies between printers and models do not. [@UNgethe confirmed](https://x.com/UNgethe/status/2136870907725701521) the lighting-first design is now in the [validation protocol](VALIDATION_PROTOCOL.md#proposed-experiment-camera-angle-and-lighting) and committed to posting results either way. This is methodological input from one reader, not independent validation.
+
+## 2026-12-29 UTC - wave 2 outreach
+
+- **Obico**: emailed `support@obico.io` with one question — when a monitor false-alarms on the same print five times, is that five trust-losing events or one? Sent from Gmail; no reply yet.
+- **SimplyPrint**: emailed `contact@simplyprint.io` — how long can a monitor wait for more evidence before a pause comes too late? X DMs were closed and the Discord account was at the server-join cap, so the project's public contact address was used. No reply yet.
+- **Blind-review recruitment**: posted a general opt-in invitation in [our own forum thread](https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/20) — operators can volunteer for blind frame labelling or for capturing one print under two lighting setups. No individuals tagged; disagreements with project labels are promised publication.
+
+## 2026-12-29 UTC - sweep outcomes and dropped channels
+
+- Gmail sweep (one-time, user-approved): no replies from HeyPCB, 3DQue, Flux or Quilter. No Kaggle Benchmark Fund decision. Routine Kaggle notifications only.
+- 3D Print Farms Discord: the layer 5 versus 500 question received no substantive answers.
+- Show HN: evaluated and deliberately dropped by the project owner.
+- Channel reads this week were interrupted by overbroad local content-scanning holds; root-caused as scanner false positives on platform rendering artifacts (documented in the elcaro project's guard field report). The operator reviewed and cleared the affected pages. No scan verdict was bypassed without review.
