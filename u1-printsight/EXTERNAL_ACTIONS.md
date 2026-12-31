@@ -263,3 +263,35 @@ contenteditable, not a textarea; paste + Cmd+Enter posts reliably where
 synthetic mouse clicks on the Post button do not; images attach via CDP
 `DOM.setFileInputFiles` on the hidden `input[type=file]` — the native file
 chooser never triggers for automation.
+
+## 2026-12-31 — Final canvassing wave (4 avenues, user-approved)
+
+Ballot intel gathered: gallery total 97 votes across 23+ entries (~32 voters at
+pick-3) — small-numbers contest where individual votes matter. PrintSight forum
+thread is #2 in category engagement (149 views/19 replies; leader Purge Ledger
+at 285/19). Vote counts hidden except entries the session voted for.
+
+1. **Forum final post** — live at post #21:
+   https://forum.snapmaker.com/t/u1-printsight-eval-test-print-failure-ai-before-unattended-printing/44960/21
+   New Year greeting, thanks for the criticism, cross-promotion of U1 InterfaceLab
+   and U1 Toolchange Cost Lens (pick-3 coalition dynamic, measurement-tooling
+   kinship), vote reminder, recruitment reiterated. Reaches all subscribed
+   thread repliers (SirStormz, Zoe_M, CrazyIvan, ishita.nanda).
+
+2. **r/snapmaker post** — live:
+   https://www.reddit.com/r/snapmaker/comments/1yy32ts/
+   Results-first framing, vote disclosed transparently. Rules checked first
+   (on-topic, no spam) — 34K weekly visitors, exact voter pool. Reddit submit
+   composer is shadow-DOM web components: fill via native setter + input
+   event, then a real keystroke to flip validation state.
+
+3. **Snapmaker Official Discord** (11,285 members) — joined and posted in
+   #3d-printing: results + open benchmark + disclosed vote link + closing
+   question ("does anyone here actually trust their AI monitor yet?") to
+   invite engagement rather than read as drive-by promo. Rule 3 (links need
+   context) complied with.
+
+4. Cross-promotion woven into the forum post rather than standalone.
+
+The Discord server-cap block from the SimplyPrint attempt did not recur —
+Snapmaker Official joined cleanly.
